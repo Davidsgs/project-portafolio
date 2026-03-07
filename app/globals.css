@@ -53,26 +53,13 @@ section {
 }
 
 /* Gradient Background Progression */
-/* Using smooth transitions between the sections so Swiper glides perfectly */
-
-#hero {
-  background: linear-gradient(to bottom, #0a0014, #1a0b2e);
-}
-
-#about {
-  background: linear-gradient(to bottom, #1a0b2e, #4A00E0);
-}
-
-#transition {
-  background: linear-gradient(to bottom, #4A00E0, #0A34F5);
-}
-
-#value-prop {
-  background: linear-gradient(to bottom, #0A34F5, #00F2FE);
-}
-
+/* Make individual sections transparent to let the wrapper gradient show through */
+#hero,
+#about,
+#transition,
+#value-prop,
 #contact {
-  background: linear-gradient(to bottom, #00F2FE, #0a0014);
+  background: transparent;
 }
 
 /* Generic Layout Utilities */
@@ -161,8 +148,23 @@ Global Swiper Layout
   height: 100vh;
 }
 
+/* Master Continuous Gradient Flow  */
+.global-swiper-container .swiper-wrapper {
+  background: linear-gradient(to bottom,
+      #050814 0%,
+      /* Hero */
+      #1b1952 25%,
+      /* About */
+      #3b176d 50%,
+      /* Transition */
+      #0d5ea6 75%,
+      /* Value Prop */
+      #00F2FE 100%
+      /* Contact */
+    );
+}
+
 .global-swiper-container .swiper-slide {
   height: 100vh;
   width: 100%;
-  /* The sections inside already use min-height: 100vh and flex to center items */
 }

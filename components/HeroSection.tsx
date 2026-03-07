@@ -31,13 +31,15 @@ export default function HeroSection() {
     renderer.setPixelRatio(window.devicePixelRatio);
 
     const size = 60;
-    const divisions = 100;
+    const divisions = 150;
 
     const geometry = new THREE.PlaneGeometry(size, size, divisions, divisions);
 
     const material = new THREE.PointsMaterial({
-      size: 0.07,
+      size: 0.05,
       vertexColors: true,
+      transparent: true,
+      opacity: 0.9,
     });
 
     const positions = geometry.attributes.position;
@@ -48,9 +50,10 @@ export default function HeroSection() {
 
       const mix = (x + size / 2) / size;
 
-      const r = 0.2 + mix * 0.3;
-      const g = 0.3 + mix * 0.7;
-      const b = 1;
+      // Color interpolation: Purple on left to Cyan on right
+      const r = 0.6 - mix * 0.5; // 0.6 -> 0.1
+      const g = 0.1 + mix * 0.7; // 0.1 -> 0.8
+      const b = 0.9;             // Constant high blue
 
       colors.push(r, g, b);
     }
@@ -58,6 +61,11 @@ export default function HeroSection() {
     geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
 
     const mesh = new THREE.Points(geometry, material);
+
+    // Tilt the mesh backwards to give it that 3D ocean-wave perspective
+    mesh.rotation.x = -Math.PI / 3;
+    mesh.position.y = -5; // Move down a bit so the waves rise from the bottom
+
     scene.add(mesh);
 
     const mouse = { x: 0, y: 0 };
@@ -81,16 +89,17 @@ export default function HeroSection() {
         const x = pos.getX(i);
         const y = pos.getY(i);
 
-        const wave = Math.sin(x * 0.4 + time) + Math.cos(y * 0.4 + time);
+        // Smoother, taller waves matching the fluid look of the image
+        const wave = Math.sin(x * 0.2 + time * 0.8) + Math.cos(y * 0.2 + time * 0.8);
 
-        const dx = x - mouse.x * 20;
-        const dy = y - mouse.y * 20;
+        const dx = x - mouse.x * 30;
+        const dy = y - mouse.y * 30;
 
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        const mouseForce = Math.exp(-dist * 0.25) * 3;
+        const mouseForce = Math.exp(-dist * 0.15) * 4;
 
-        pos.setZ(i, wave * 0.6 + mouseForce);
+        pos.setZ(i, wave * 1.5 + mouseForce);
       }
 
       pos.needsUpdate = true;

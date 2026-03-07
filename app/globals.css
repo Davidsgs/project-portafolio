@@ -52,14 +52,33 @@ section {
   /* Content sits above canvas */
 }
 
-/* Gradient Background Progression */
-/* Make individual sections transparent to let the wrapper gradient show through */
-#hero,
-#about,
-#transition,
-#value-prop,
+/* Gradient Background Progression (Interlocking Ends) */
+/* Each section maintains a 80% solid block of color to establish identity, 
+   then the bottom 20% gracefully bleeds into the next section's primary color. */
+
+#hero {
+  /* Starts Dark Blue, holds until 80%, bleeds to Indigo at 100% */
+  background: linear-gradient(to bottom, #050814 0%, #050814 80%, #1b1952 100%);
+}
+
+#about {
+  /* Starts Indigo, holds until 80%, bleeds to Purple at 100% */
+  background: linear-gradient(to bottom, #1b1952 0%, #1b1952 80%, #3b176d 100%);
+}
+
+#transition {
+  /* Starts Purple, holds until 80%, bleeds to Cyan at 100% */
+  background: linear-gradient(to bottom, #3b176d 0%, #3b176d 80%, #0d5ea6 100%);
+}
+
+#value-prop {
+  /* Starts Dark Cyan, holds until 80%, bleeds to Bright Cyan at 100% */
+  background: linear-gradient(to bottom, #0d5ea6 0%, #0d5ea6 80%, #00F2FE 100%);
+}
+
 #contact {
-  background: transparent;
+  /* Returns back to Dark Blue Base from Cyan to wrap up nicely */
+  background: linear-gradient(to bottom, #00F2FE 0%, #00F2FE 20%, #050814 80%, #050814 100%);
 }
 
 /* Generic Layout Utilities */
@@ -150,18 +169,8 @@ Global Swiper Layout
 
 /* Master Continuous Gradient Flow  */
 .global-swiper-container .swiper-wrapper {
-  background: linear-gradient(to bottom,
-      #050814 0%,
-      /* Hero */
-      #1b1952 25%,
-      /* About */
-      #3b176d 50%,
-      /* Transition */
-      #0d5ea6 75%,
-      /* Value Prop */
-      #00F2FE 100%
-      /* Contact */
-    );
+  /* Removed continuous gradient to return control to individual sections */
+  background: transparent;
 }
 
 .global-swiper-container .swiper-slide {

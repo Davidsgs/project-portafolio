@@ -1,0 +1,137 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+
+export default function HeroSection() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    if (!canvasRef.current) return;
+
+    const canvas = canvasRef.current;
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      60,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+
+    camera.position.z = 25;
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+    });
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    const size = 60;
+    const divisions = 100;
+
+    const geometry = new THREE.PlaneGeometry(size, size, divisions, divisions);
+
+    const material = new THREE.PointsMaterial({
+      size: 0.07,
+      vertexColors: true,
+    });
+
+    const positions = geometry.attributes.position;
+    const colors = [];
+
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i);
+
+      const mix = (x + size / 2) / size;
+
+      const r = 0.2 + mix * 0.3;
+      const g = 0.3 + mix * 0.7;
+      const b = 1;
+
+      colors.push(r, g, b);
+    }
+
+    geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+
+    const mesh = new THREE.Points(geometry, material);
+    scene.add(mesh);
+
+    const mouse = { x: 0, y: 0 };
+
+    const onMouseMove = (event: MouseEvent) => {
+      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(event.clientY / window.innerHeight) * 2 - 1; // Correct inverted y logic
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+
+    let time = 0;
+    let animationFrameId: number;
+
+    const animate = () => {
+      animationFrameId = requestAnimationFrame(animate);
+
+      const pos = geometry.attributes.position;
+
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i); // Note: Original script uses this for wave calculation
+
+        const wave = Math.sin(x * 0.4 + time) + Math.cos(y * 0.4 + time);
+
+        // Adjust relative mouse coords for distortion calculation
+        // Fix coordinates distortion by reversing mouse.y correctly.
+        const actualMouseY = -mouse.y;
+        const dx = x - mouse.x * 20;
+        const dy = y - actualMouseY * 20;
+
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        const mouseForce = Math.exp(-dist * 0.25) * 3;
+
+        pos.setZ(i, wave * 0.6 + mouseForce);
+      }
+
+      pos.needsUpdate = true;
+      time += 0.015;
+
+      renderer.render(scene, camera);
+    };
+
+    animate();
+
+    const onResize = () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    };
+
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(animationFrameId);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+    };
+  }, []);
+
+  return (
+    <section id="hero" style={{ height: "100vh", position: "relative", alignItems: "center", padding: 0, overflow: "hidden" }}>
+      {/* Background Canvas */}
+      <canvas id="bg" ref={canvasRef}></canvas>
+
+      {/* Hero Content */}
+      <div className="content">
+        <h1>Mi Portfolio</h1>
+        <p style={{ fontSize: "20px", opacity: 0.8, marginTop: "10px" }}>Software Developer</p>
+      </div>
+    </section>
+  );
+}

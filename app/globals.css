@@ -4,8 +4,8 @@ body {
   padding: 0;
   height: 100%;
   overflow: hidden;
-  /* Lock native scrolling */
-  background: #020617;
+  /* Premium Cyan to Deep Purple Global Gradient */
+  background: radial-gradient(circle at top left, #00F2FE 0%, #0A34F5 45%, #4A00E0 80%, #0F001D 100%);
   color: white;
 }
 
@@ -54,19 +54,19 @@ section {
 
 /* Gradient Background Progression */
 #about {
-  background: linear-gradient(to bottom, #020617, #0f172a);
+  background: transparent;
 }
 
 #transition {
-  background: linear-gradient(to bottom, #0f172a, #1e1b4b);
+  background: transparent;
 }
 
 #value-prop {
-  background: linear-gradient(to bottom, #1e1b4b, #312e81);
+  background: transparent;
 }
 
 #contact {
-  background: linear-gradient(to bottom, #312e81, #0f172a);
+  background: transparent;
 }
 
 /* Generic Layout Utilities */

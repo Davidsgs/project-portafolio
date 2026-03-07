@@ -39,7 +39,8 @@ export default function HeroSection() {
       size: 0.05,
       vertexColors: true,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.8,
+      blending: THREE.AdditiveBlending,
     });
 
     const positions = geometry.attributes.position;
@@ -50,10 +51,10 @@ export default function HeroSection() {
 
       const mix = (x + size / 2) / size;
 
-      // Color interpolation: Purple on left to Cyan on right
-      const r = 0.6 - mix * 0.5; // 0.6 -> 0.1
-      const g = 0.1 + mix * 0.7; // 0.1 -> 0.8
-      const b = 0.9;             // Constant high blue
+      // Color interpolation: Cyan on left to Purple on right exactly like the image
+      const r = 0.0 + mix * 0.3;     // 0.0 (Cyan) -> 0.3 (Purple)
+      const g = 0.95 - mix * 0.95;   // 0.95 (Cyan) -> 0.0 (Purple)
+      const b = 1.0 - mix * 0.2;     // 1.0 (Cyan) -> 0.8 (Purple)
 
       colors.push(r, g, b);
     }

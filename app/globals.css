@@ -4,8 +4,8 @@ body {
   padding: 0;
   height: 100%;
   overflow: hidden;
-  /* Premium Cyan to Deep Purple Global Gradient */
-  background: radial-gradient(circle at top left, #00F2FE 0%, #0A34F5 45%, #4A00E0 80%, #0F001D 100%);
+  /* Clean Dark Base for individual sections to project over */
+  background: #020617;
   color: white;
 }
 
@@ -53,20 +53,26 @@ section {
 }
 
 /* Gradient Background Progression */
+/* Using smooth transitions between the sections so Swiper glides perfectly */
+
+#hero {
+  background: linear-gradient(to bottom, #0a0014, #1a0b2e);
+}
+
 #about {
-  background: transparent;
+  background: linear-gradient(to bottom, #1a0b2e, #4A00E0);
 }
 
 #transition {
-  background: transparent;
+  background: linear-gradient(to bottom, #4A00E0, #0A34F5);
 }
 
 #value-prop {
-  background: transparent;
+  background: linear-gradient(to bottom, #0A34F5, #00F2FE);
 }
 
 #contact {
-  background: transparent;
+  background: linear-gradient(to bottom, #00F2FE, #0a0014);
 }
 
 /* Generic Layout Utilities */

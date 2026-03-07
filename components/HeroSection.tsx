@@ -36,10 +36,10 @@ export default function HeroSection() {
     const geometry = new THREE.PlaneGeometry(size, size, divisions, divisions);
 
     const material = new THREE.PointsMaterial({
-      size: 0.05,
+      size: 0.1, // Increased from 0.05
       vertexColors: true,
       transparent: true,
-      opacity: 0.8,
+      opacity: 1.0, // Solid particle strength, blending handles glow
       blending: THREE.AdditiveBlending,
     });
 

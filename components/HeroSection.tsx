@@ -64,7 +64,7 @@ export default function HeroSection() {
 
     const onMouseMove = (event: MouseEvent) => {
       mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-      mouse.y = -(event.clientY / window.innerHeight) * 2 - 1; // Correct inverted y logic
+      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
     };
 
     window.addEventListener("mousemove", onMouseMove);
@@ -79,15 +79,12 @@ export default function HeroSection() {
 
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i);
-        const y = pos.getY(i); // Note: Original script uses this for wave calculation
+        const y = pos.getY(i);
 
         const wave = Math.sin(x * 0.4 + time) + Math.cos(y * 0.4 + time);
 
-        // Adjust relative mouse coords for distortion calculation
-        // Fix coordinates distortion by reversing mouse.y correctly.
-        const actualMouseY = -mouse.y;
         const dx = x - mouse.x * 20;
-        const dy = y - actualMouseY * 20;
+        const dy = y - mouse.y * 20;
 
         const dist = Math.sqrt(dx * dx + dy * dy);
 

@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "services": "Services",
+    "lab": "Lab",
+    "portfolio": "Portfolio",
+    "process": "Process",
+    "about": "About",
+    "start": "Start Project"
+  },
+  "hero": {
+    "label": "Premium Web Engineering",
+    "title": "Web development with a focus on ",
+    "highlight": "modern design",
+    "titleEnd": " and efficiency.",
+    "description": "We bridge the gap between technical complexity and artistic elegance, crafting digital experiences that perform as beautifully as they look.",
+    "ctaPrimary": "Get in Touch",
+    "ctaSecondary": "View Portfolio"
+  },
+  "about": {
+    "label": "Our Identity",
+    "title": "The Digital Alchemist",
+    "p1": "At Nostra Labs, we believe that code is more than logic—it's a medium for transformation. Like the alchemists of old, we take raw data and disparate concepts, refining them through rigorous engineering and visionary design to create digital gold.",
+    "p2": "Our mission is to empower brands with high-performance web solutions that aren't just functional, but evocative. We minimize technical debt and maximize user impact through clean, scalable architectures and editorial-grade aesthetics.",
+    "stat1": "Performance Score",
+    "stat2": "Global Clients",
+    "stat3": "Years Mastery"
+  },
+  "services": {
+    "label": "Our Offerings",
+    "title": "Core Expertise",
+    "desc": "Specialized services tailored for high-growth tech ventures and premium lifestyle brands.",
+    "s1Title": "Web Development",
+    "s1Desc": "Bespoke web applications built with Next.js, React, and high-performance backend architectures.",
+    "s2Title": "UI/UX Design",
+    "s2Desc": "Editorial design systems that prioritize user psychology and conversion through visual clarity.",
+    "s3Title": "Maintenance",
+    "s3Desc": "Proactive security patches, performance auditing, and 24/7 technical oversight for your assets."
+  },
+  "portfolio": {
+    "label": "Selected Works",
+    "title": "Crafting Digital Excellence"
+  },
+  "contact": {
+    "title": "Let's Build Something Better",
+    "desc": "Have a vision that needs technical mastery? Reach out and let's discuss how we can elevate your digital presence.",
+    "location": "Remote Worldwide",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send Inquiry"
+  },
+  "footer": {
+    "copy": "© 2024 Nostra Labs. The Digital Alchemist."
+  }
+}

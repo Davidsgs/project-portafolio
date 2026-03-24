@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "services": "Servicios",
+    "lab": "Lab",
+    "portfolio": "Portafolio",
+    "process": "Proceso",
+    "about": "Acerca",
+    "start": "Iniciar Proyecto"
+  },
+  "hero": {
+    "label": "Ingeniería Web Premium",
+    "title": "Desarrollo web enfocado en el ",
+    "highlight": "diseño moderno",
+    "titleEnd": " y la eficiencia.",
+    "description": "Cerramos la brecha entre la complejidad técnica y la elegancia visual, creando experiencias digitales que rinden tan hermoso como se ven.",
+    "ctaPrimary": "Contáctanos",
+    "ctaSecondary": "Ver Portafolio"
+  },
+  "about": {
+    "label": "Nuestra Identidad",
+    "title": "Los Alquimistas Digitales",
+    "p1": "En Nostra Labs, creemos que el código es más que lógica—es un medio para la transformación. Al igual que los alquimistas antiguos, tomamos datos crudos y conceptos dispares, refinándolos a través de ingeniería rigurosa y diseño visionario para crear oro digital.",
+    "p2": "Nuestra misión es empoderar a las marcas con soluciones web de alto rendimiento que no solo sean funcionales, sino evocadoras. Minimizamos la deuda técnica y maximizamos el impacto en el usuario mediante arquitecturas limpias y escalables y una estética de nivel editorial.",
+    "stat1": "Puntuación de Rendimiento",
+    "stat2": "Clientes Globales",
+    "stat3": "Años de Maestría"
+  },
+  "services": {
+    "label": "Lo que Ofrecemos",
+    "title": "Nuestra Especialidad",
+    "desc": "Servicios especializados diseñados para negocios tecnológicos en crecimiento y marcas de estilo de vida premium.",
+    "s1Title": "Desarrollo Web",
+    "s1Desc": "Aplicaciones web a medida, construidas con Next.js, React y arquitecturas backend de alto rendimiento.",
+    "s2Title": "Diseño UI/UX",
+    "s2Desc": "Sistemas de diseño editoriales que priorizan la psicología del usuario y la conversión mediante claridad visual.",
+    "s3Title": "Mantenimiento",
+    "s3Desc": "Parches de seguridad proactivos, auditoría de rendimiento y supervisión técnica 24/7 para tus recursos."
+  },
+  "portfolio": {
+    "label": "Trabajos Seleccionados",
+    "title": "Creando Excelencia Digital"
+  },
+  "contact": {
+    "title": "Construyamos Algo Mejor",
+    "desc": "¿Tienes una visión que necesita control técnico? Contáctanos y hablemos sobre cómo podemos elevar tu presencia digital.",
+    "location": "Remoto a Nivel Mundial",
+    "name": "Nombre",
+    "email": "Correo",
+    "message": "Mensaje",
+    "send": "Enviar Consulta"
+  },
+  "footer": {
+    "copy": "© 2024 Nostra Labs. Los Alquimistas Digitales."
+  }
+}

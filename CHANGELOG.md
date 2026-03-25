@@ -1,24 +1,19 @@
 # CHANGELOG
 
-## [1.0.0] - Landing Page Nostra Labs (Multilenguaje + Animaciones)
+## [1.1.0] - Rediseño de Interfaz "Nostra Labs"
 
-### Added
-- **Arquitectura i18n**: Soporte completo y nativo usando App Router (`en` y `es`) con detección mediante middleware.
-- **Diccionarios Dinámicos**: Implementación de traducciones completas para todas las áreas (Hero, About, Services, Portfolio, Contact, Navigation, Footer).
-- **Animaciones Premium**: Integración de `framer-motion` para entrada sincronizada (`fadeIn`, translaciones, offsets).
-- **Fase de Diseño Visual**: Sistema de diseño en Tailwind (`tailwind.config.ts`) con tipografías personalizadas (`Inter`), fondos con `backdrop-blur`, gradientes radiales simulando "nebulosas" corporativas completando un layout `dark-mode` nativo.
-- **Componentes Desacoplados**:
-  - `HeroSection`: Sección inicial con llamada a la acción y visual premium.
-  - `AboutSection`: Estadísticas y visión integradas con layouts grid responsive.
-  - `ServicesSection`: Tarjetas tipo glassmorphism con taglists iterados dinámicos.
-  - `PortfolioSection`: Grilla asimétrica que exhibe 3 mega obras estelares.
-  - `ContactSection`: Formulario redirigido eficientemente a la API WhatsApp nativa (`wa.me`) asegurando conversión rápida y limpia.
-- **Calidad de Código**: Todo reescrito para Typescript, código modularizado y testeable, eliminando dependencias del boilerplate default de Create Next App.
+### Añadido
+- **Tailwind configuration (`tailwind.config.ts`)**: Se extendió la paleta de colores nativa con los tokens específicos de diseño, incluyendo los distintivos `brand-cyan` (`#38F2F2`), `brand-purple`, oscuros para contenedores y de contraste. Se añadió tipografía `Inter` (importada por Next.js).
+- **Traducciones UI (`app/i18n.ts`, `en.json`, `es.json`)**: Ajuste en la copia en inglés para coincidir 1:1 con el diseño propuesto (p. ej., "PREMIUM WEB ENGINEERING", "OUR CORE ETHOS", "The Digital Alchemist").
 
-### Changed
-- Reestructuración fuerte en `/app`. La lógica principal convive dentro de `app/[lang]`.
-- Archivos `.css`: Se eliminó el bulk previo del Next.js standard sustituido por variables CSS directas (`globals.css`) para soporte completo del Theme oscuro y tipografías puras.
-- Refactorización del Tracker y Plan dentro de la memoria del agente.
+### Modificado
+- **Navegación (`components/layout/Navigation.tsx`)**: Reescrito para soportar un fondo oscuro (`surface-dim`) con enlaces centrados y el botón principal en color cyan.
+- **Hero Section (`components/landing/HeroSection.tsx`)**: Rediseño completo para un layout de tipo split de 2 columnas (Texto a la izquierda, Imagen de perfil abstracta/hacker a la derecha). Incorporación de micro-animaciones en los botones.
+- **Acerca de (`components/landing/AboutSection.tsx`)**: Refactorización al layout circular con texto en la parte de "The Digital Alchemist" y el grid inferior con métricas (99.9%, 50+, 08+).
+- **Servicios (`components/landing/ServicesSection.tsx`)**: Ajuste de diseño asimétrico (Texto y descripción en el tope, tarjetas a 3 columnas horizontales en la base), sumando tags cyan pequeños estilo "etiqueta interna" en cada servicio.
+- **Portafolio (`components/landing/PortfolioSection.tsx`)**: Diseño oscuro y cuadriculado para los proyectos. Tarjetas grandes sin margen interno ("Full bleed") en la imagen y bloque inferior superpuesto para títulos (ej. "Nexus Capital").
+- **Contacto y Footer (`components/landing/ContactSection.tsx`, `components/layout/Footer.tsx`)**: Formulario oscuro flotante y rodapié minimalista.
 
 ### Justificación Técnica
-La segmentación en componentes del lado cliente (`"use client"`) y el layout superior renderizado en el servidor nos otorga una robusta arquitectura con **Client Components** solo donde las animaciones e interacciones (`framer-motion` / Formulario de WhatsApp) lo exigen, manteniendo el resto inyectado de servidor en servidor para lograr el puntaje SEO máximo y reducir drásticamente el TTI (Time to Interactive). La redirección mediante Next Middleware asegura que el crawler capture cada idioma en directorios físicos (`/en` y `/es`), cumpliendo y excediendo el standard internacional.
+Estos cambios conforman un refactor puramente visual/estructural de componentes React y CSS sin afectar la estructura subyacente de enrutamiento y estado de la aplicación. Tailwind classes se emplearon directamente para el diseño atómico, garantizando que el diseño fuera ultra-responsivo, aplicando variaciones `md:` y `lg:` según el ancho de pantalla.
+Se adoptó una lógica *mobile-first* en todas las secciones para preservar accesibilidad y legibilidad desde teléfonos hasta resoluciones 4K, haciendo uso activo del plugin `container-queries` añadido en el config.

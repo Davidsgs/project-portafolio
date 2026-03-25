@@ -6,7 +6,9 @@ import ServicesSection from '@/components/landing/ServicesSection';
 import PortfolioSection from '@/components/landing/PortfolioSection';
 import ContactSection from '@/components/landing/ContactSection';
 
-export default async function Page({ params: { lang } }: { params: { lang: 'en' | 'es' } }) {
+export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
+  const resolvedParams = await params;
+  const lang = (resolvedParams.lang === 'es' ? 'es' : 'en') as 'en' | 'es';
   const dict = await getDictionary(lang);
 
   return (

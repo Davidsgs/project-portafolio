@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/postcss": "^4.2.2",
     "@types/three": "^0.183.1",
     "autoprefixer": "^10.4.27",
     "clsx": "^2.1.1",

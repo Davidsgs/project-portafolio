@@ -8,10 +8,8 @@
     "start": "Start Project"
   },
   "hero": {
-    "label": "Premium Web Engineering",
-    "title": "Web development with a focus on ",
-    "highlight": "modern design",
-    "titleEnd": " and efficiency.",
+    "title": "Premium Web Engineering",
+    "subtitle": "Shaping your ideas.",
     "description": "We bridge the gap between technical complexity and artistic elegance, crafting digital experiences that perform as beautifully as they look.",
     "ctaPrimary": "Get in Touch",
     "ctaSecondary": "View Portfolio"
@@ -50,6 +48,6 @@
     "send": "Send Inquiry"
   },
   "footer": {
-    "copy": "© 2024 Nostra Labs. The Digital Alchemist."
+    "copy": "© 2026 Noster Labs. All rights reserved."
   }
 }

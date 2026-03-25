@@ -11,9 +11,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        "noster-dark": "#0B0F14",
+        "noster-accent1": "#4DA3FF",
+        "noster-accent2": "#00D1B2",
+        "noster-surface": "#E6EDF3",
         "brand-purple": "#423F92",
         "brand-blue": "#328BD9",
-        "brand-cyan": "#38F2F2",
+        "brand-cyan": "#4DA3FF",
         "tertiary-fixed": "#e2dfff",
         "secondary-fixed": "#d1e4ff",
         "surface-container": "#231d2b",

@@ -11,7 +11,7 @@ import Footer from '@/components/layout/Footer';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'Nostra Labs - The Digital Alchemist',
+  title: 'Noster Labs - The Digital Alchemist',
   description: 'Premium Web Engineering',
 };
 
@@ -30,11 +30,12 @@ export default async function RootLayout({
   const resolvedParams = await params;
   const lang = (resolvedParams.lang === 'es' ? 'es' : 'en') as 'en' | 'es';
   const dict = await getDictionary(lang);
-  
+
   return (
     <html lang={lang} className="dark">
       <head>
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+        <meta name="apple-mobile-web-app-title" content="Noster" />
       </head>
       <body className={`${inter.variable} bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary`}>
         <div className="fixed inset-0 pointer-events-none z-0">

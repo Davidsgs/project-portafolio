@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [0.2.0] - Paleta de Colores Dark "Noster Labs"
+
+### Añadido
+- **`components/kokonutui/beams-background.tsx`**: BeamsBackground ahora usa los colores exactos de la paleta `#4DA3FF` (azul, 65%) y `#00D1B2` (teal, 35%) vía valores HSL en canvas. Se eliminó el espectro genérico anterior.
+
+### Modificado
+- **`tailwind.config.ts`**: Se añadieron tokens `noster-dark (#0B0F14)`, `noster-accent1 (#4DA3FF)`, `noster-accent2 (#00D1B2)`, `noster-surface (#E6EDF3)` como colores de diseño central.
+- **`app/globals.css`**: Fondo base del documento cambiado a `#0B0F14`. Color de texto base a `#E6EDF3`.
+- **`Navigation.tsx`**: Fondo `#0B0F14`, enlace activo y CTA en `#4DA3FF`, hover con transición.
+- **`HeroSection.tsx`**: Fondo `#0B0F14`, subtítulo en `#4DA3FF` con glow.
+- **`AboutSection.tsx`**: Estadísticas: 99.9% en `#4DA3FF`, 50+ en `#00D1B2`, 08+ en `#E6EDF3`.
+- **`ServicesSection.tsx`**: Cards `#0E1218`, iconos alternados `#4DA3FF`/`#00D1B2`, tags con borde de color según servicio.
+- **`PortfolioSection.tsx`**: Gradientes superpuestos desde `#0B0F14`, labels de proyecto en `#4DA3FF` y `#00D1B2`.
+- **`ContactSection.tsx`**: Glows ambientales duales, inputs con foco `#4DA3FF`, botón submit `#4DA3FF`.
+- **`Footer.tsx`**: Links hover alternados en `#4DA3FF` (Twitter/Github) y `#00D1B2` (LinkedIn).
+
+### Justificación Técnica
+Refactor de identidad visual completa hacia un sistema de color oscuro cohesivo. Se usaron valores HEX directos en los componentes para garantizar fidelidad exacta con la paleta definida. El BeamsBackground mantiene su animación canvas pero reemplaza el espectro HSL genérico por los dos acentos de la marca, creando una experiencia visualmente conectada entre el fondo animado y los componentes de contenido.
+
 ## [1.1.0] - Rediseño de Interfaz "Nostra Labs"
 
 ### Añadido

@@ -8,10 +8,9 @@
     "start": "Iniciar Proyecto"
   },
   "hero": {
-    "label": "Ingeniería Web Premium",
-    "title": "Desarrollo web enfocado en el ",
-    "highlight": "diseño moderno",
-    "titleEnd": " y la eficiencia.",
+    "title": "Ingeniería Web Premium",
+    "subtitle": "Donde tus ideas toman forma.",
+    "cta_primary": "Ponte en contacto",
     "description": "Cerramos la brecha entre la complejidad técnica y la elegancia visual, creando experiencias digitales que rinden tan hermoso como se ven.",
     "ctaPrimary": "Contáctanos",
     "ctaSecondary": "Ver Portafolio"
@@ -50,6 +49,6 @@
     "send": "Enviar Consulta"
   },
   "footer": {
-    "copy": "© 2024 Nostra Labs. Los Alquimistas Digitales."
+    "copy": "© 2026 Noster Labs. Todos los derechos reservados."
   }
 }

@@ -4,7 +4,8 @@
 
 @layer base {
   body {
-    background-color: #1E1826;
+    background-color: #0B0F14;
+    color: #E6EDF3;
     overflow-x: hidden;
   }
 }

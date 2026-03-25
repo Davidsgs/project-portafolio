@@ -67,9 +67,9 @@ const config: Config = {
         "background": "#1E1826"
       },
       fontFamily: {
-        headline: ["var(--font-inter)", "sans-serif"],
-        body: ["var(--font-inter)", "sans-serif"],
-        label: ["var(--font-inter)", "sans-serif"]
+        headline: ["var(--font-poppins)", "sans-serif"],
+        body: ["var(--font-poppins)", "sans-serif"],
+        label: ["var(--font-poppins)", "sans-serif"]
       },
       borderRadius: {
         DEFAULT: "0.125rem",

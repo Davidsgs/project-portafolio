@@ -35,7 +35,7 @@ interface Beam {
 //   #00D1B2 → hsl(173, 100%, 41%)
 const BEAM_COLORS = [
   { h: 210, s: "100%", l: "65%" }, // #4DA3FF – blue accent
-  { h: 173, s: "100%", l: "41%" }, // #00D1B2 – teal accent
+  { h: 246, s: "41%", l: "50%" }, // #584DB4 – teal accent
 ];
 
 function createBeam(width: number, height: number): Beam {

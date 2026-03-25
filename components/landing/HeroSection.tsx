@@ -2,22 +2,37 @@
 import React from 'react';
 import BeamsBackground from '../kokonutui/beams-background';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export default function HeroSection({ dict }: { dict: any }) {
   return (
-    <section className="relative min-h-screen w-full" id="hero">
-      <BeamsBackground className="absolute inset-0 z-0 bg-[#0B0F14]">
-        <div className="flex flex-col items-center justify-center text-center gap-6 z-20">
-          <video
-            src="/videos/logo-video-alt.webm"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-64 h-64 md:w-96 md:h-96 object-contain drop-shadow-[0_0_60px_rgba(77,163,255,0.4)] pointer-events-none"
-          />
-          <h2 className="text-[#4DA3FF] text-xl md:text-3xl font-medium tracking-widest mt-2 uppercase drop-shadow-[0_0_15px_rgba(77,163,255,0.7)]">
-            {dict.subtitle}
-          </h2>
+    <section id="hero">
+      {/* BeamsBackground ya tiene min-h-screen w-full overflow-hidden;
+          no lo ponemos absolute para que no luche con su propio `relative` */}
+      <BeamsBackground intensity="strong">
+        <div className="flex flex-col items-center justify-start w-full mt-[-16vh] md:mt-[-10vh]">
+
+          {/* LOGO ANIMADO
+              mobile  : 92 vw (casi full width)
+              desktop : 65 vw con máximo de ~1100px   */}
+          <div className="w-[92vw] md:w-[65vw] max-w-[1100px]">
+            <video
+              src="/videos/logo-video-alt.webm"
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-auto object-contain [filter:drop-shadow(0_10px_20px_rgba(0,0,0,0.9))_drop-shadow(0_0_80px_rgba(77,163,255,0.35))] pointer-events-none"
+            />
+          </div>
+
+          {/* TEXTO — pegado justo debajo del video */}
+          <div className="w-[92vw] md:w-[65vw] max-w-[1100px] -mt-2 flex justify-center">
+            <p className="text-center text-[#E6EDF3] font-bold tracking-[0.20em] uppercase text-lg md:text-3xl lg:text-6xl">
+              {dict.subtitle}
+              <span className="text-[#4DA3FF] drop-shadow-[0_0_20px_rgba(77,163,255,0.6)]">{dict.subtitle_highlighted}</span>
+            </p>
+          </div>
+
         </div>
       </BeamsBackground>
     </section>

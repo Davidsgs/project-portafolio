@@ -16,7 +16,7 @@ export default function ContactSection({ dict }: { dict: any }) {
   };
 
   return (
-    <section className="py-24 md:py-32 relative z-10 bg-[#0B0F14] border-t border-[#E6EDF3]/5" id="contact">
+    <section className="min-h-screen flex flex-col justify-center py-20 relative z-10 bg-[#0B0F14] border-t border-[#E6EDF3]/5" id="contact">
       {/* Ambient glow */}
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#4DA3FF]/8 blur-[120px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[#00D1B2]/6 blur-[120px] rounded-full pointer-events-none"></div>

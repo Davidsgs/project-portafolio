@@ -1,15 +1,14 @@
 {
   "nav": {
     "services": "Services",
-    "lab": "Lab",
     "portfolio": "Portfolio",
-    "process": "Process",
     "about": "About",
     "start": "Start Project"
   },
   "hero": {
     "title": "Premium Web Engineering",
-    "subtitle": "Shaping your ideas.",
+    "subtitle": "Shaping ",
+    "subtitle_highlighted": "your ideas.",
     "description": "We bridge the gap between technical complexity and artistic elegance, crafting digital experiences that perform as beautifully as they look.",
     "ctaPrimary": "Get in Touch",
     "ctaSecondary": "View Portfolio"

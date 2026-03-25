@@ -31,7 +31,7 @@ export default function ServicesSection({ dict }: { dict: any }) {
   ];
 
   return (
-    <section className="py-24 md:py-32 relative z-10 bg-[#0B0F14]" id="services">
+    <section className="min-h-screen flex flex-col justify-center py-20 relative z-10 bg-[#0B0F14]" id="services">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <motion.div 
           className="flex flex-col mb-16 md:mb-24 items-start"

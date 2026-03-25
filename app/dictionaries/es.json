@@ -1,15 +1,14 @@
 {
   "nav": {
     "services": "Servicios",
-    "lab": "Lab",
     "portfolio": "Portafolio",
-    "process": "Proceso",
     "about": "Acerca",
-    "start": "Iniciar Proyecto"
+    "start": "Contactanos"
   },
   "hero": {
     "title": "Ingeniería Web Premium",
-    "subtitle": "Donde tus ideas toman forma.",
+    "subtitle": "Donde tus ideas ",
+    "subtitle_highlighted": "toman forma.",
     "cta_primary": "Ponte en contacto",
     "description": "Cerramos la brecha entre la complejidad técnica y la elegancia visual, creando experiencias digitales que rinden tan hermoso como se ven.",
     "ctaPrimary": "Contáctanos",

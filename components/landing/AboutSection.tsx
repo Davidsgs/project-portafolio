@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
 
 export default function AboutSection({ dict }: { dict: any }) {
   return (
-    <section className="py-24 md:py-32 relative z-10 bg-[#0B0F14]" id="about">
+    <section className="min-h-screen flex flex-col justify-center py-20 relative z-10 bg-[#0B0F14]" id="about">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
         <motion.div 
           className="flex justify-center md:justify-start order-2 md:order-1 relative"

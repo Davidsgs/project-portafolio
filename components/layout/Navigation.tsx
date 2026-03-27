@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 function scrollTo(id: string) {
@@ -9,6 +9,21 @@ function scrollTo(id: string) {
 }
 
 export default function Navigation({ dict }: { dict: any }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const links = [
     { id: 'services', label: dict.services },
     { id: 'portfolio', label: dict.portfolio },
@@ -16,11 +31,16 @@ export default function Navigation({ dict }: { dict: any }) {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 w-full z-50 bg-white/5 backdrop-blur-md border-b border-white/5 overflow-hidden">
-      <div className="flex justify-between items-center px-4 md:px-12 py-4 max-w-[1440px] mx-auto w-full">
+    <nav
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 overflow-hidden ${scrolled
+        ? 'bg-transparent backdrop-blur-md border-b border-transparent'
+        : 'bg-transparent border-b border-transparent'
+        }`}
+    >
+      <div className={`flex justify-between items-center px-4 md:px-12 max-w-[1440px] mx-auto w-full transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}>
 
         {/* Logo */}
-        <Link href="/" className="flex items-center shrink-0">
+        <Link href="/" onClick={() => scrollTo('hero')} className="flex items-center shrink-0">
           <img src="/images/logotipo-alter-tzr.svg" alt="Noster Labs" className="h-8 md:h-10 w-auto" />
         </Link>
 

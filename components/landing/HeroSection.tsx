@@ -5,7 +5,7 @@ import BeamsBackground from '../kokonutui/beams-background';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export default function HeroSection({ dict }: { dict: any }) {
   return (
-    <section id="hero">
+    <section id="hero" className="relative sticky top-0 z-0">
       {/* BeamsBackground ya tiene min-h-screen w-full overflow-hidden;
           no lo ponemos absolute para que no luche con su propio `relative` */}
       <BeamsBackground intensity="strong">
@@ -35,6 +35,9 @@ export default function HeroSection({ dict }: { dict: any }) {
 
         </div>
       </BeamsBackground>
+
+      {/* Gradient transition to ServicesSection */}
+      <div className="absolute bottom-0 left-0 w-full h-[15vh] md:h-[25vh] bg-gradient-to-t from-[#0B0F14] to-transparent pointer-events-none z-10" />
     </section>
   );
 }

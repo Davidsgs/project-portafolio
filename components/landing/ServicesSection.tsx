@@ -73,6 +73,8 @@ export default function ServicesSection({ dict }: { dict: any }) {
           items={services}
           eyebrow={dict.label}
           heading={dict.title}
+          viewMoreText={dict.viewMore}
+          viewLessText={dict.viewLess}
           className="bg-transparent dark:bg-transparent"
         />
       </div>

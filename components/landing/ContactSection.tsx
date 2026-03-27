@@ -20,7 +20,7 @@ export default function ContactSection({ dict }: { dict: any }) {
       {/* Ambient glow */}
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#4DA3FF]/8 blur-[120px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[#00D1B2]/6 blur-[120px] rounded-full pointer-events-none"></div>
-      
+
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -44,8 +44,8 @@ export default function ContactSection({ dict }: { dict: any }) {
             </span>
           </div>
         </motion.div>
-        
-        <motion.form 
+
+        <motion.form
           onSubmit={handleSendWhatsApp}
           className="bg-[#0E1218] p-8 md:p-12 rounded-2xl border border-[#E6EDF3]/5"
           initial={{ opacity: 0, x: 50 }}
@@ -56,38 +56,38 @@ export default function ContactSection({ dict }: { dict: any }) {
           <div className="space-y-8">
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#E6EDF3]/40 mb-2">{dict.name}</label>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 required
                 value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="w-full bg-transparent border-b border-[#E6EDF3]/10 pb-4 text-[#E6EDF3] focus:outline-none focus:border-[#4DA3FF] transition-colors placeholder:text-[#E6EDF3]/20 font-light" 
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full bg-transparent border-b border-[#E6EDF3]/10 pb-4 text-[#E6EDF3] focus:outline-none focus:border-[#4DA3FF] transition-colors placeholder:text-[#E6EDF3]/20 font-light"
                 placeholder="John Doe"
               />
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#E6EDF3]/40 mb-2">{dict.email}</label>
-              <input 
-                type="email" 
+              <input
+                type="email"
                 required
                 value={formData.email}
-                onChange={(e) => setFormData({...formData, email: e.target.value})}
-                className="w-full bg-transparent border-b border-[#E6EDF3]/10 pb-4 text-[#E6EDF3] focus:outline-none focus:border-[#4DA3FF] transition-colors placeholder:text-[#E6EDF3]/20 font-light" 
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full bg-transparent border-b border-[#E6EDF3]/10 pb-4 text-[#E6EDF3] focus:outline-none focus:border-[#4DA3FF] transition-colors placeholder:text-[#E6EDF3]/20 font-light"
                 placeholder="john@example.com"
               />
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#E6EDF3]/40 mb-2">{dict.message}</label>
-              <textarea 
-                rows={4} 
+              <textarea
+                rows={4}
                 required
                 value={formData.message}
-                onChange={(e) => setFormData({...formData, message: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 className="w-full bg-transparent border-b border-[#E6EDF3]/10 pb-4 text-[#E6EDF3] focus:outline-none focus:border-[#4DA3FF] transition-colors resize-none placeholder:text-[#E6EDF3]/20 font-light"
                 placeholder="Tell us about your project..."
               ></textarea>
             </div>
-            <button 
+            <button
               type="submit"
               className="w-full bg-[#4DA3FF] text-[#0B0F14] py-5 rounded-xl font-bold tracking-wider text-sm shadow-[0_0_20px_rgba(77,163,255,0.25)] hover:shadow-[0_0_35px_rgba(77,163,255,0.45)] hover:bg-[#6db8ff] transition-all flex items-center justify-center gap-3 uppercase"
             >

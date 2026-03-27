@@ -26,6 +26,8 @@
     "label": "Our Services",
     "title": "We drive your growth",
     "desc": "We combine product, technology and marketing to scale digital businesses fast and sustainably.",
+    "viewMore": "View more",
+    "viewLess": "View less",
     "s1Title": "Product Design",
     "s1Desc": "From zero to a validated product, built for traction from day one.",
     "s2Title": "Tech Partner",
@@ -47,7 +49,20 @@
   },
   "portfolio": {
     "label": "Selected Works",
-    "title": "Crafting Digital Excellence"
+    "title": "Crafting Digital Excellence",
+    "pasSolutions": {
+      "description": "Landing page for client in the construction/demolition area.",
+      "category": "Landing Page"
+    },
+    "cuentasClaras": {
+      "description": "Local tool for managing and splitting shared expenses in a group.",
+      "category": "Web Application"
+    },
+    "yourDesign": {
+      "title": "Your Website",
+      "description": "Be part of our Partners and create your application.",
+      "category": "This place is for you."
+    }
   },
   "contact": {
     "title": "Let's Build Something Better",

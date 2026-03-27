@@ -11,7 +11,7 @@ export default async function Page({ params }: { params: Promise<{ lang: 'en' | 
   const dict = await getDictionary(lang);
 
   return (
-    <main className="flex flex-col flex-grow relative w-full pt-16">
+    <main className="flex flex-col flex-grow relative w-full">
       <HeroSection dict={dict.hero} />
       <ServicesSection dict={dict.services} />
       <PortfolioSection dict={dict.portfolio} />

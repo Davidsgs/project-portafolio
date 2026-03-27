@@ -27,6 +27,8 @@
     "label": "Nuestros Servicios",
     "title": "Impulsamos tu crecimiento",
     "desc": "Combinamos producto, tecnología y marketing para escalar negocios digitales de forma rápida y sostenible.",
+    "viewMore": "Ver más",
+    "viewLess": "Ver menos",
     "s1Title": "Diseño de Producto",
     "s1Desc": "De cero a producto validado, creamos productos enfocados en tracción desde el día uno.",
     "s2Title": "Socio Tecnológico",
@@ -48,7 +50,20 @@
   },
   "portfolio": {
     "label": "Trabajos Seleccionados",
-    "title": "Creando Excelencia Digital"
+    "title": "Creando Excelencia Digital",
+    "pasSolutions": {
+      "description": "Landing page para cliente del area de construcción/demoliciones.",
+      "category": "Landing Page"
+    },
+    "cuentasClaras": {
+      "description": "Herramienta local para la gestión y división de gastos compartidos en grupo.",
+      "category": "Aplicación Web"
+    },
+    "yourDesign": {
+      "title": "Tu Página Web",
+      "description": "Se parte de nuestros Partners y crea tu aplicación.",
+      "category": "Este lugar es para ti."
+    }
   },
   "contact": {
     "title": "Construyamos Algo Mejor",

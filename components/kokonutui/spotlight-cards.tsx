@@ -128,7 +128,7 @@ function Card({ item, dimmed, onHoverStart, onHoverEnd }: CardProps) {
         opacity: dimmed ? 0.5 : 1,
       }}
       className={cn(
-        "group relative flex flex-col gap-5 overflow-hidden rounded-2xl border p-6",
+        "group relative flex flex-col gap-5 overflow-hidden rounded-2xl border p-6 h-full",
         // Forced dark for our theme
         "border-[#E6EDF3]/5 bg-[#0E1218] shadow-none",
         "transition-[border-color] duration-300",
@@ -211,6 +211,8 @@ export interface SpotlightCardsProps {
   items?: SpotlightItem[];
   eyebrow?: string;
   heading?: string;
+  viewMoreText?: string;
+  viewLessText?: string;
   className?: string;
 }
 
@@ -218,9 +220,12 @@ export default function SpotlightCards({
   items = DEFAULT_ITEMS,
   eyebrow = "Features",
   heading = "Everything you need",
+  viewMoreText = "Ver más",
+  viewLessText = "Ver menos",
   className,
 }: SpotlightCardsProps) {
   const [hoveredTitle, setHoveredTitle] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   return (
     <div
@@ -241,16 +246,53 @@ export default function SpotlightCards({
 
       {/* Card grid */}
       <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6">
-        {items.map((item) => (
-          <Card
-            dimmed={hoveredTitle !== null && hoveredTitle !== item.title}
-            item={item}
-            key={item.title}
-            onHoverEnd={() => setHoveredTitle(null)}
-            onHoverStart={() => setHoveredTitle(item.title)}
-          />
+        {/* First 4 items */}
+        {items.slice(0, 4).map((item) => (
+          <div key={item.title} className="h-full block">
+            <Card
+              dimmed={hoveredTitle !== null && hoveredTitle !== item.title}
+              item={item}
+              onHoverEnd={() => setHoveredTitle(null)}
+              onHoverStart={() => setHoveredTitle(item.title)}
+            />
+          </div>
         ))}
+
+        {/* Remaining items wrapper */}
+        {items.length > 4 && (
+          <div 
+            className={cn(
+              "grid md:contents transition-all duration-500 ease-in-out",
+              showAll ? "grid-rows-[1fr] opacity-100 mt-0" : "grid-rows-[0fr] opacity-0 -mt-6 pointer-events-none"
+            )}
+          >
+            <div className="overflow-hidden min-h-0 md:contents flex flex-col gap-6">
+              {items.slice(4).map((item) => (
+                <div key={item.title} className="h-full block">
+                  <Card
+                    dimmed={hoveredTitle !== null && hoveredTitle !== item.title}
+                    item={item}
+                    onHoverEnd={() => setHoveredTitle(null)}
+                    onHoverStart={() => setHoveredTitle(item.title)}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Mobile Show More Button */}
+      {items.length > 4 && (
+        <div className="mt-10 flex justify-center md:hidden">
+          <button
+            onClick={() => setShowAll(!showAll)}
+            className="px-8 py-3 rounded-full border border-[#E6EDF3]/10 bg-[#0E1218] text-[#E6EDF3] text-sm font-medium transition-colors hover:bg-[#E6EDF3]/5"
+          >
+            {showAll ? viewLessText : viewMoreText}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

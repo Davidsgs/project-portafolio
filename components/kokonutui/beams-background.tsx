@@ -179,7 +179,7 @@ export default function BeamsBackground({
   return (
     <div
       className={cn(
-        "relative min-h-screen w-full overflow-hidden bg-[#0B0F14]",
+        "relative min-h-screen w-full bg-[#0B0F14]",
         className
       )}
     >

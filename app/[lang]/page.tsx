@@ -20,10 +20,10 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       <ScrollBar />
       <HeroSection dict={dict.hero} heroStyle="video" />
       <ServicesSection dict={dict.services} />
+      <ContactSection dict={dict.contact} />
       <PortfolioSection dict={dict.portfolio} />
       <AboutSection dict={dict.about} />
       <TeamSection dict={dict.team} />
-      <ContactSection dict={dict.contact} />
       <WhatsAppButton />
     </main>
   );

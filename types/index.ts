@@ -32,6 +32,7 @@ export interface Dictionary {
   portfolio: {
     label: string;
     title: string;
+    marqueeWords: string[];
     items: {
       title: string;
       cat: string;

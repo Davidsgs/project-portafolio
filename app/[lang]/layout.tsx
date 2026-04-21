@@ -9,11 +9,10 @@ import type { Locale } from '@/types';
 const poppins = Poppins({ weight: ['300', '400', '500', '600', '700'], subsets: ['latin'], variable: '--font-poppins' });
 
 export const metadata: Metadata = {
-  title: 'Noster Labs - The Digital Alchemist',
-  description: 'Premium Web Engineering',
+  title: 'Noster Labs | Digital Products Studio',
+  description: 'High-end digital products, where code meets design.',
 };
 
-// Next.js 14+ best practices for static paths
 export function generateStaticParams() {
   return [{ lang: 'en' }, { lang: 'es' }];
 }

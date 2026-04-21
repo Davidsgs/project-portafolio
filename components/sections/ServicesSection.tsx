@@ -20,15 +20,15 @@ export function ServicesSection({ dict, accentColor = "#4DA3FF", cardRadius = 12
   const shown = showAll ? items : items.slice(0, 6);
 
   return (
-    <section 
-      id="services" 
-      className="relative z-10 py-20 min-h-screen bg-[#0B0F14]"
+    <section
+      id="services"
+      className="relative z-10 py-20 min-h-screen bg-[#0B0F14] rounded-t-[30px] md:rounded-t-[40px] shadow-[0_-20px_40px_rgba(0,0,0,0.5)] border-t border-white/5"
     >
       <div className="max-w-[1440px] mx-auto px-[clamp(20px,4vw,48px)]">
-        
+
         <div className="text-center mb-14 flex flex-col items-center gap-3.5">
           <FadeIn>
-            <span 
+            <span
               className="font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase"
               style={{ color: accentColor }}
             >
@@ -45,25 +45,25 @@ export function ServicesSection({ dict, accentColor = "#4DA3FF", cardRadius = 12
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {shown.map((item, i) => (
             <FadeIn key={item.title + i} delay={(i % 6) * 0.1}>
-              <SpotlightCard 
+              <SpotlightCard
                 item={item}
                 dimmed={hovered !== null && hovered !== item.title + i}
                 onEnter={() => setHovered(item.title + i)}
                 onLeave={() => setHovered(null)}
-                radius={cardRadius} 
+                radius={cardRadius}
               />
             </FadeIn>
           ))}
         </div>
 
         <div className="mt-9 flex justify-center">
-          <button 
+          <button
             onClick={() => setShowAll(!showAll)}
             className="py-2.5 px-7 rounded-full border border-white/10 bg-[#0E1218] text-[#E6EDF3]/70 text-[13px] font-medium cursor-pointer transition-colors duration-200 flex items-center gap-2 hover:bg-white/5"
           >
             {showAll ? dict.viewLess : dict.viewMore}
-            <ChevronDown 
-              size={16} 
+            <ChevronDown
+              size={16}
               className="transition-transform duration-300"
               style={{ transform: showAll ? 'rotate(180deg)' : 'none' }}
             />

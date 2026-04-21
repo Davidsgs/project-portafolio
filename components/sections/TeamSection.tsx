@@ -68,9 +68,9 @@ export function TeamSection({ dict }: TeamSectionProps) {
 
         {/* Mobile horizontal scroll */}
         {isMobile && (
-          <div className="flex md:hidden gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2">
+          <div className="flex md:hidden gap-4 overflow-x-auto overflow-y-hidden snap-x snap-mandatory hide-scrollbar py-6 -my-6 px-1">
             {members.map((m, i) => (
-              <div key={m.name} className="snap-start flex-[0_0_78vw] max-w-[300px] h-auto flex flex-col">
+              <div key={m.name} className="snap-start flex-[0_0_88vw] max-w-[360px] h-auto flex flex-col">
                 <TeamCard member={m} index={i} />
               </div>
             ))}

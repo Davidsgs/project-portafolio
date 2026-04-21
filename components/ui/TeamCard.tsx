@@ -71,8 +71,8 @@ export function TeamCard({ member, index }: TeamCardProps) {
     >
       <div 
         className={cn(
-          "relative overflow-hidden flex flex-row h-full p-7 pb-6 rounded-[20px] bg-[#0E1218] border transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          hov ? "border-white/15 -translate-y-1" : "border-white/5 translate-y-0"
+          "relative overflow-hidden flex flex-row h-full p-5 md:p-7 md:pb-6 rounded-[20px] bg-[#0E1218] border transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          hov ? "border-white/15 -translate-y-2" : "border-white/5 translate-y-0"
         )}
         style={{
           transform: !isMobile ? `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(${hov ? -4 : 0}px)` : undefined,
@@ -98,9 +98,9 @@ export function TeamCard({ member, index }: TeamCardProps) {
 
         <div className="flex flex-col flex-1 relative z-10">
           {/* Avatar and Name */}
-          <div className="flex items-center gap-3.5 mb-5">
+          <div className="flex items-center gap-3 md:gap-3.5 mb-4 md:mb-5">
             <div 
-              className="w-[52px] h-[52px] shrink-0 rounded-full flex items-center justify-center border transition-shadow duration-300"
+              className="w-[42px] h-[42px] md:w-[52px] md:h-[52px] shrink-0 rounded-full flex items-center justify-center border transition-shadow duration-300"
               style={{ 
                 background: `linear-gradient(135deg, ${member.color}30, ${member.color}10)`,
                 borderColor: `${member.color}40`,
@@ -108,18 +108,18 @@ export function TeamCard({ member, index }: TeamCardProps) {
               }}
             >
               <span 
-                className="font-poppins text-[15px] font-extrabold tracking-tight"
+                className="font-poppins text-[13px] md:text-[15px] font-extrabold tracking-tight"
                 style={{ color: member.color }}
               >
                 {member.avatar}
               </span>
             </div>
             <div>
-              <div className="text-[15px] font-bold text-[#E6EDF3] leading-snug mb-1">
+              <div className="text-[14px] md:text-[15px] font-bold text-[#E6EDF3] leading-snug mb-0.5 md:mb-1">
                 {member.name}
               </div>
               <div 
-                className="font-space-grotesk text-[10px] font-bold tracking-[0.14em] uppercase"
+                className="font-space-grotesk text-[9px] md:text-[10px] font-bold tracking-[0.14em] uppercase"
                 style={{ color: member.color }}
               >
                 {member.role}
@@ -128,7 +128,7 @@ export function TeamCard({ member, index }: TeamCardProps) {
           </div>
 
           {/* Bio */}
-          <p className="text-[13px] font-light text-[#E6EDF3]/50 leading-[1.65] flex-1 mb-5">
+          <p className="text-[12px] md:text-[13px] font-light text-[#E6EDF3]/50 leading-[1.65] flex-1 mb-4 md:mb-5">
             {member.bio}
           </p>
 
@@ -140,7 +140,7 @@ export function TeamCard({ member, index }: TeamCardProps) {
                 href={url} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-[30px] h-[30px] rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/40 no-underline transition-all duration-200"
+                className="w-[28px] h-[28px] md:w-[30px] md:h-[30px] rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/40 no-underline transition-all duration-200"
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = `${member.color}18`;
                   e.currentTarget.style.borderColor = `${member.color}40`;
@@ -159,11 +159,14 @@ export function TeamCard({ member, index }: TeamCardProps) {
         </div>
 
         {/* Right Side Image */}
-        <div className="hidden sm:block ml-4 w-[110px] lg:w-[130px] shrink-0 relative z-10 rounded-xl overflow-hidden border border-white/5 bg-[#0B0F14]/50">
+        <div className="ml-3 md:ml-4 w-[90px] sm:w-[110px] lg:w-[130px] shrink-0 relative z-10 rounded-xl overflow-hidden border border-white/5 bg-[#0B0F14]/50">
           <img 
             src={member.image || '/images/team/valen.png'} 
             alt={member.name}
-            className="w-full h-full object-cover opacity-85 transition-all duration-500 hover:opacity-100 hover:scale-105"
+            className={cn(
+              "w-full h-full object-cover transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              hov ? "grayscale-0 opacity-100 scale-105" : "grayscale opacity-75 scale-100"
+            )}
             onError={(e) => {
               if (e.currentTarget.src.indexOf('/images/team/valen.png') === -1) {
                 e.currentTarget.src = '/images/team/valen.png';

@@ -80,6 +80,7 @@
   "portfolio": {
     "label": "SELECTED WORKS",
     "title": "Creating Digital Excellence",
+    "marqueeWords": ["CREATIVITY", "TECHNOLOGY", "DESIGN", "PRODUCT", "CODE", "IMPACT", "INNOVATION", "DIGITAL"],
     "items": [
       {
         "title": "PAS Solutions",
@@ -131,13 +132,6 @@
     "service": "Service of interest",
     "message": "Tell us about your project",
     "send": "Send Inquiry",
-    "services_opts": [
-      "Product Design",
-      "Custom Web & Apps",
-      "AI Automation",
-      "Tech Partner",
-      "Other"
-    ],
     "badge1": "Response within 24h",
     "badge2": "NDA available",
     "badge3": "Dedicated team"
@@ -174,15 +168,15 @@
     "body": "A globally distributed team of specialized freelancers, united by a passion for building extraordinary products.",
     "members": [
       {
-        "name": "Valentina Ríos",
-        "role": "Product Designer",
-        "bio": "UX/UI specialist focused on experiences that convert. Works with Figma and design systems.",
-        "avatar": "VR",
+        "name": "David García",
+        "role": "Founder and Software Engineer",
+        "bio": "Founder of Noster Labs, expert in web development and mobile applications with cutting-edge technologies.",
+        "avatar": "DG",
+        "image": "/images/team/david.png",
         "color": "#4DA3FF",
         "links": {
-          "linkedin": "https://linkedin.com",
-          "dribbble": "https://dribbble.com",
-          "behance": "https://behance.net"
+          "linkedin": "https://www.linkedin.com/in/davidsgs/",
+          "github": "https://github.com/Davidsgs"
         }
       },
       {

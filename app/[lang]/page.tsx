@@ -18,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   return (
     <main className="flex flex-col flex-grow relative w-full">
       <ScrollBar />
-      <HeroSection dict={dict.hero} />
+      <HeroSection dict={dict.hero} heroStyle="video" />
       <ServicesSection dict={dict.services} />
       <PortfolioSection dict={dict.portfolio} />
       <AboutSection dict={dict.about} />

@@ -22,6 +22,7 @@ interface TeamCardProps {
     role: string;
     bio: string;
     avatar: string;
+    image?: string;
     color: string;
     links: Record<string, string>;
   };
@@ -70,7 +71,7 @@ export function TeamCard({ member, index }: TeamCardProps) {
     >
       <div 
         className={cn(
-          "relative overflow-hidden flex flex-col gap-0 h-full p-7 pb-6 rounded-[20px] bg-[#0E1218] border transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "relative overflow-hidden flex flex-row h-full p-7 pb-6 rounded-[20px] bg-[#0E1218] border transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]",
           hov ? "border-white/15 -translate-y-1" : "border-white/5 translate-y-0"
         )}
         style={{
@@ -95,64 +96,80 @@ export function TeamCard({ member, index }: TeamCardProps) {
           }} 
         />
 
-        {/* Avatar and Name */}
-        <div className="relative z-10 flex items-center gap-3.5 mb-5">
-          <div 
-            className="w-[52px] h-[52px] shrink-0 rounded-full flex items-center justify-center border transition-shadow duration-300"
-            style={{ 
-              background: `linear-gradient(135deg, ${member.color}30, ${member.color}10)`,
-              borderColor: `${member.color}40`,
-              boxShadow: hov ? `0 0 20px ${member.color}30` : 'none'
-            }}
-          >
-            <span 
-              className="font-poppins text-[15px] font-extrabold tracking-tight"
-              style={{ color: member.color }}
-            >
-              {member.avatar}
-            </span>
-          </div>
-          <div>
-            <div className="text-[15px] font-bold text-[#E6EDF3] leading-snug mb-1">
-              {member.name}
-            </div>
+        <div className="flex flex-col flex-1 relative z-10">
+          {/* Avatar and Name */}
+          <div className="flex items-center gap-3.5 mb-5">
             <div 
-              className="font-space-grotesk text-[10px] font-bold tracking-[0.14em] uppercase"
-              style={{ color: member.color }}
+              className="w-[52px] h-[52px] shrink-0 rounded-full flex items-center justify-center border transition-shadow duration-300"
+              style={{ 
+                background: `linear-gradient(135deg, ${member.color}30, ${member.color}10)`,
+                borderColor: `${member.color}40`,
+                boxShadow: hov ? `0 0 20px ${member.color}30` : 'none'
+              }}
             >
-              {member.role}
+              <span 
+                className="font-poppins text-[15px] font-extrabold tracking-tight"
+                style={{ color: member.color }}
+              >
+                {member.avatar}
+              </span>
             </div>
+            <div>
+              <div className="text-[15px] font-bold text-[#E6EDF3] leading-snug mb-1">
+                {member.name}
+              </div>
+              <div 
+                className="font-space-grotesk text-[10px] font-bold tracking-[0.14em] uppercase"
+                style={{ color: member.color }}
+              >
+                {member.role}
+              </div>
+            </div>
+          </div>
+
+          {/* Bio */}
+          <p className="text-[13px] font-light text-[#E6EDF3]/50 leading-[1.65] flex-1 mb-5">
+            {member.bio}
+          </p>
+
+          {/* Social Links */}
+          <div className="flex flex-wrap gap-2">
+            {Object.entries(member.links).map(([platform, url]) => (
+              <a 
+                key={platform} 
+                href={url} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-[30px] h-[30px] rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/40 no-underline transition-all duration-200"
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = `${member.color}18`;
+                  e.currentTarget.style.borderColor = `${member.color}40`;
+                  e.currentTarget.style.color = member.color;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(230,237,243,0.04)';
+                  e.currentTarget.style.borderColor = 'rgba(230,237,243,0.08)';
+                  e.currentTarget.style.color = 'rgba(230,237,243,0.4)';
+                }}
+              >
+                {SOCIAL_ICONS[platform] || <span className="text-[9px] font-bold">{platform[0].toUpperCase()}</span>}
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* Bio */}
-        <p className="relative z-10 text-[13px] font-light text-[#E6EDF3]/50 leading-[1.65] flex-1 mb-5">
-          {member.bio}
-        </p>
-
-        {/* Social Links */}
-        <div className="relative z-10 flex flex-wrap gap-2">
-          {Object.entries(member.links).map(([platform, url]) => (
-            <a 
-              key={platform} 
-              href={url} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="w-[30px] h-[30px] rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/40 no-underline transition-all duration-200"
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = `${member.color}18`;
-                e.currentTarget.style.borderColor = `${member.color}40`;
-                e.currentTarget.style.color = member.color;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(230,237,243,0.04)';
-                e.currentTarget.style.borderColor = 'rgba(230,237,243,0.08)';
-                e.currentTarget.style.color = 'rgba(230,237,243,0.4)';
-              }}
-            >
-              {SOCIAL_ICONS[platform] || <span className="text-[9px] font-bold">{platform[0].toUpperCase()}</span>}
-            </a>
-          ))}
+        {/* Right Side Image */}
+        <div className="hidden sm:block ml-4 w-[110px] lg:w-[130px] shrink-0 relative z-10 rounded-xl overflow-hidden border border-white/5 bg-[#0B0F14]/50">
+          <img 
+            src={member.image || '/images/team/valen.png'} 
+            alt={member.name}
+            className="w-full h-full object-cover opacity-85 transition-all duration-500 hover:opacity-100 hover:scale-105"
+            onError={(e) => {
+              if (e.currentTarget.src.indexOf('/images/team/valen.png') === -1) {
+                e.currentTarget.src = '/images/team/valen.png';
+              }
+            }}
+          />
         </div>
       </div>
     </div>

@@ -73,7 +73,7 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
             className="flex items-center no-underline"
           >
             <img 
-              src="/logo.svg" // Replace with actual logo path, will handle fallback below
+              src="/logo.svg" 
               alt="Noster Labs" 
               className="h-[30px] md:h-[36px] w-auto transition-all duration-300"
               style={{ height: scrolled ? 30 : 36 }}

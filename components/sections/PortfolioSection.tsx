@@ -42,7 +42,7 @@ export function PortfolioSection({
   return (
     <section 
       id="portfolio" 
-      className="relative z-10 py-[100px] overflow-hidden"
+      className="relative z-10 py-[100px] overflow-hidden bg-[#0B0F14]"
     >
       <div className="max-w-[1440px] mx-auto px-[clamp(20px,4vw,48px)]">
         <div className="flex flex-col items-center gap-3.5 mb-12">

@@ -13,7 +13,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
   return (
     <section 
       id="hero" 
-      className="relative h-screen flex items-center justify-center overflow-hidden bg-[#0B0F14]"
+      className="sticky top-0 z-[1] h-screen flex items-center justify-center overflow-hidden bg-[#0B0F14]"
     >
       <BeamsCanvas />
       
@@ -43,7 +43,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
         {heroStyle === 'video' ? (
           <FadeIn delay={0.2} className="w-[min(88vw,820px)] mb-0">
             <video 
-              src="/assets/logo-video-alt.webm" 
+              src="/videos/logo-video-alt.webm" 
               autoPlay 
               loop 
               muted 

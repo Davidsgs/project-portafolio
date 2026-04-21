@@ -30,13 +30,13 @@ export default async function RootLayout({
   const dict = await getDictionary(lang);
 
   return (
-    <html lang={lang} className="dark overflow-x-hidden">
+    <html lang={lang} className="dark overflow-x-clip">
       <head>
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
       </head>
-      <body className={`${poppins.variable} bg-[#0B0F14] text-[#E6EDF3] font-body selection:bg-[#4DA3FF]/30 overflow-x-hidden`}>
-        <div className="fixed inset-0 pointer-events-none z-0">
+      <body className={`${poppins.variable} bg-[#0B0F14] text-[#E6EDF3] font-body selection:bg-[#4DA3FF]/30 overflow-x-clip`}>
+        <div className="fixed inset-0 pointer-events-none z-[50] mix-blend-screen">
           <div className="nebula-glow bg-brand-purple w-[800px] h-[800px] -top-[200px] -left-[200px]"></div>
           <div className="nebula-glow bg-brand-blue w-[600px] h-[600px] top-[20%] -right-[100px]"></div>
           <div className="nebula-glow bg-brand-cyan w-[700px] h-[700px] top-[50%] -left-[150px]"></div>

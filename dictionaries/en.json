@@ -21,25 +21,94 @@
     "viewMore": "View all services",
     "viewLess": "View less",
     "items": [
-      { "icon": "drafting-compass", "color": "#4DA3FF", "title": "Product Design", "desc": "Zero to validated product. We create products focused on traction from day one." },
-      { "icon": "handshake", "color": "#00D1B2", "title": "Tech Partner", "desc": "Strategic extension of your team. We prioritize and execute technology aligned with your growth." },
-      { "icon": "code-2", "color": "#584DB4", "title": "Custom Web & Apps", "desc": "High-performance platforms built to scale. Fast, custom, ready for real demand." },
-      { "icon": "bot", "color": "#584DB4", "title": "AI Automation", "desc": "Less manual work. AI systems designed to optimize operations and scale efficiency." },
-      { "icon": "monitor-cog", "color": "#4DA3FF", "title": "Internal Systems", "desc": "Simplify your operations. Custom systems that bring visibility, control and speed." },
-      { "icon": "chart-line", "color": "#00D1B2", "title": "Growth Technology", "desc": "Marketing, data and tech in one growth engine. Measurable, scalable, repeatable." },
-      { "icon": "refresh-cw", "color": "#00D1B2", "title": "Maintenance & Evolution", "desc": "Keep your product at its best. Migrations, updates and continuous improvements." },
-      { "icon": "shield-check", "color": "#584DB4", "title": "Security", "desc": "Protect your product and users. Audits to detect risks and strengthen your systems." },
-      { "icon": "sparkles", "color": "#4DA3FF", "title": "Brand Design", "desc": "Modern identities that stand out and connect. Designed to generate real impact." }
+      {
+        "icon": "drafting-compass",
+        "color": "#4DA3FF",
+        "title": "Product Design",
+        "desc": "Zero to validated product. We create products focused on traction from day one."
+      },
+      {
+        "icon": "handshake",
+        "color": "#00D1B2",
+        "title": "Tech Partner",
+        "desc": "Strategic extension of your team. We prioritize and execute technology aligned with your growth."
+      },
+      {
+        "icon": "code-2",
+        "color": "#584DB4",
+        "title": "Custom Web & Apps",
+        "desc": "High-performance platforms built to scale. Fast, custom, ready for real demand."
+      },
+      {
+        "icon": "bot",
+        "color": "#584DB4",
+        "title": "AI Automation",
+        "desc": "Less manual work. AI systems designed to optimize operations and scale efficiency."
+      },
+      {
+        "icon": "monitor-cog",
+        "color": "#4DA3FF",
+        "title": "Internal Systems",
+        "desc": "Simplify your operations. Custom systems that bring visibility, control and speed."
+      },
+      {
+        "icon": "chart-line",
+        "color": "#00D1B2",
+        "title": "Growth Technology",
+        "desc": "Marketing, data and tech in one growth engine. Measurable, scalable, repeatable."
+      },
+      {
+        "icon": "refresh-cw",
+        "color": "#00D1B2",
+        "title": "Maintenance & Evolution",
+        "desc": "Keep your product at its best. Migrations, updates and continuous improvements."
+      },
+      {
+        "icon": "shield-check",
+        "color": "#584DB4",
+        "title": "Security",
+        "desc": "Protect your product and users. Audits to detect risks and strengthen your systems."
+      },
+      {
+        "icon": "sparkles",
+        "color": "#4DA3FF",
+        "title": "Brand Design",
+        "desc": "Modern identities that stand out and connect. Designed to generate real impact."
+      }
     ]
   },
   "portfolio": {
     "label": "SELECTED WORKS",
     "title": "Creating Digital Excellence",
     "items": [
-      { "title": "PAS Solutions", "cat": "Landing Page · 2026", "desc": "Premium landing page for a leading construction and demolition company.", "link": "https://www.pasoluciones.com.ar", "img": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80" },
-      { "title": "Cuentas Claras", "cat": "Web App · 2025", "desc": "PWA for managing and splitting shared group expenses.", "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/", "img": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=700&q=80" },
-      { "title": "Your Project Here", "cat": "This spot is yours.", "desc": "Join our partners and build your next application with us.", "img": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=700&q=80", "placeholder": true },
-      { "title": "Your Project Here", "cat": "This spot is yours.", "desc": "Join our partners and build your next application with us.", "img": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=700&q=80", "placeholder": true }
+      {
+        "title": "PAS Solutions",
+        "cat": "Landing Page · 2026",
+        "desc": "Premium landing page for a leading construction and demolition company.",
+        "link": "https://www.pasoluciones.com.ar",
+        "img": "/images/portfolio/pas-solutions.webp"
+      },
+      {
+        "title": "Cuentas Claras",
+        "cat": "Web App · 2025",
+        "desc": "PWA for managing and splitting shared group expenses.",
+        "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
+        "img": "/images/portfolio/cuentas-claras.webp"
+      },
+      {
+        "title": "Your Project Here",
+        "cat": "This spot is yours.",
+        "desc": "Join our partners and build your next application with us.",
+        "img": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=700&q=80",
+        "placeholder": true
+      },
+      {
+        "title": "Your Project Here",
+        "cat": "This spot is yours.",
+        "desc": "Join our partners and build your next application with us.",
+        "img": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=700&q=80",
+        "placeholder": true
+      }
     ]
   },
   "about": {
@@ -62,7 +131,13 @@
     "service": "Service of interest",
     "message": "Tell us about your project",
     "send": "Send Inquiry",
-    "services_opts": ["Product Design", "Custom Web & Apps", "AI Automation", "Tech Partner", "Other"],
+    "services_opts": [
+      "Product Design",
+      "Custom Web & Apps",
+      "AI Automation",
+      "Tech Partner",
+      "Other"
+    ],
     "badge1": "Response within 24h",
     "badge2": "NDA available",
     "badge3": "Dedicated team"
@@ -71,11 +146,26 @@
     "tagline": "The Digital Alchemists",
     "copy": "© 2026 Noster Labs. All rights reserved.",
     "links": [
-      {"label": "Services", "hash": "#services"},
-      {"label": "Portfolio", "hash": "#portfolio"},
-      {"label": "About", "hash": "#about"},
-      {"label": "Team", "hash": "#team"},
-      {"label": "Contact", "hash": "#contact"}
+      {
+        "label": "Services",
+        "hash": "#services"
+      },
+      {
+        "label": "Portfolio",
+        "hash": "#portfolio"
+      },
+      {
+        "label": "About",
+        "hash": "#about"
+      },
+      {
+        "label": "Team",
+        "hash": "#team"
+      },
+      {
+        "label": "Contact",
+        "hash": "#contact"
+      }
     ]
   },
   "team": {
@@ -83,12 +173,76 @@
     "title": "The ones who make the magic.",
     "body": "A globally distributed team of specialized freelancers, united by a passion for building extraordinary products.",
     "members": [
-      { "name": "Valentina Ríos", "role": "Product Designer", "bio": "UX/UI specialist focused on experiences that convert. Works with Figma and design systems.", "avatar": "VR", "color": "#4DA3FF", "links": { "linkedin": "https://linkedin.com", "dribbble": "https://dribbble.com", "behance": "https://behance.net" } },
-      { "name": "Matías Gómez", "role": "Full-Stack Engineer", "bio": "High-performance web solution architect. Next.js, Node.js and cloud native.", "avatar": "MG", "color": "#00D1B2", "links": { "linkedin": "https://linkedin.com", "github": "https://github.com" } },
-      { "name": "Lucía Fernández", "role": "AI & Automation Lead", "bio": "Builds AI agents and pipelines that eliminate repetitive work and scale operations.", "avatar": "LF", "color": "#584DB4", "links": { "linkedin": "https://linkedin.com", "github": "https://github.com", "twitter": "https://twitter.com" } },
-      { "name": "Santiago Molina", "role": "Backend Engineer", "bio": "Specialized in REST/GraphQL APIs, microservices, and relational/non-relational databases.", "avatar": "SM", "color": "#4DA3FF", "links": { "linkedin": "https://linkedin.com", "github": "https://github.com" } },
-      { "name": "Camila Torres", "role": "Growth & Marketing Tech", "bio": "Connects technology with growth strategy. Analytics, technical SEO and marketing automation.", "avatar": "CT", "color": "#00D1B2", "links": { "linkedin": "https://linkedin.com", "twitter": "https://twitter.com", "instagram": "https://instagram.com" } },
-      { "name": "Andrés Vega", "role": "Brand & Visual Designer", "bio": "Creates brand identities that stand out. Specialist in motion design and visual systems.", "avatar": "AV", "color": "#584DB4", "links": { "linkedin": "https://linkedin.com", "dribbble": "https://dribbble.com", "instagram": "https://instagram.com" } }
+      {
+        "name": "Valentina Ríos",
+        "role": "Product Designer",
+        "bio": "UX/UI specialist focused on experiences that convert. Works with Figma and design systems.",
+        "avatar": "VR",
+        "color": "#4DA3FF",
+        "links": {
+          "linkedin": "https://linkedin.com",
+          "dribbble": "https://dribbble.com",
+          "behance": "https://behance.net"
+        }
+      },
+      {
+        "name": "Matías Gómez",
+        "role": "Full-Stack Engineer",
+        "bio": "High-performance web solution architect. Next.js, Node.js and cloud native.",
+        "avatar": "MG",
+        "color": "#00D1B2",
+        "links": {
+          "linkedin": "https://linkedin.com",
+          "github": "https://github.com"
+        }
+      },
+      {
+        "name": "Lucía Fernández",
+        "role": "AI & Automation Lead",
+        "bio": "Builds AI agents and pipelines that eliminate repetitive work and scale operations.",
+        "avatar": "LF",
+        "color": "#584DB4",
+        "links": {
+          "linkedin": "https://linkedin.com",
+          "github": "https://github.com",
+          "twitter": "https://twitter.com"
+        }
+      },
+      {
+        "name": "Santiago Molina",
+        "role": "Backend Engineer",
+        "bio": "Specialized in REST/GraphQL APIs, microservices, and relational/non-relational databases.",
+        "avatar": "SM",
+        "color": "#4DA3FF",
+        "links": {
+          "linkedin": "https://linkedin.com",
+          "github": "https://github.com"
+        }
+      },
+      {
+        "name": "Camila Torres",
+        "role": "Growth & Marketing Tech",
+        "bio": "Connects technology with growth strategy. Analytics, technical SEO and marketing automation.",
+        "avatar": "CT",
+        "color": "#00D1B2",
+        "links": {
+          "linkedin": "https://linkedin.com",
+          "twitter": "https://twitter.com",
+          "instagram": "https://instagram.com"
+        }
+      },
+      {
+        "name": "Andrés Vega",
+        "role": "Brand & Visual Designer",
+        "bio": "Creates brand identities that stand out. Specialist in motion design and visual systems.",
+        "avatar": "AV",
+        "color": "#584DB4",
+        "links": {
+          "linkedin": "https://linkedin.com",
+          "dribbble": "https://dribbble.com",
+          "instagram": "https://instagram.com"
+        }
+      }
     ]
   }
 }

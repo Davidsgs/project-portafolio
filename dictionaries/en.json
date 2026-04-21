@@ -11,8 +11,8 @@
     "h1a": "The",
     "h1b": "Digital",
     "h1c": "Alchemists.",
-    "body": "We transform raw concepts and data into high-performance digital experiences. Rigorous engineering. Visionary design.",
-    "cta1": "Start a project",
+    "body": "We transform your idea into a functional digital product with the best experience.",
+    "cta1": "Let's start working",
     "cta2": "View portfolio"
   },
   "services": {
@@ -80,19 +80,28 @@
   "portfolio": {
     "label": "SELECTED WORKS",
     "title": "Creating Digital Excellence",
-    "marqueeWords": ["CREATIVITY", "TECHNOLOGY", "DESIGN", "PRODUCT", "CODE", "IMPACT", "INNOVATION", "DIGITAL"],
+    "marqueeWords": [
+      "CREATIVITY",
+      "TECHNOLOGY",
+      "DESIGN",
+      "PRODUCT",
+      "CODE",
+      "IMPACT",
+      "INNOVATION",
+      "DIGITAL"
+    ],
     "items": [
       {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",
-        "desc": "Premium landing page for a leading construction and demolition company.",
+        "desc": "Modern landing page for a company in the drilling services sector, focused on user conversion.",
         "link": "https://www.pasoluciones.com.ar",
         "img": "/images/portfolio/pas-solutions.webp"
       },
       {
         "title": "Cuentas Claras",
         "cat": "Web App · 2025",
-        "desc": "PWA for managing and splitting shared group expenses.",
+        "desc": "Progressive Web App for managing and splitting shared group expenses.",
         "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
         "img": "/images/portfolio/cuentas-claras.webp"
       },
@@ -115,29 +124,28 @@
   "about": {
     "label": "OUR IDENTITY",
     "title": "Where technical complexity meets visual elegance.",
-    "p1": "At Noster Labs, we believe code is more than logic — it's a medium for transformation. Like ancient alchemists, we take raw data and disparate concepts, refining them through rigorous engineering and visionary design to create digital gold.",
-    "p2": "Our mission: empower brands with high-performance web solutions that are not only functional, but evocative.",
+    "p1": "At Noster Labs, we believe code is more than logic — it's a medium for transformation. We are a digital engineering studio formed by specialized freelancers, passionate about building exceptional products.",
+    "p2": "Each project is an opportunity to innovate. We combine creativity, precision engineering, and a results-oriented mindset to create solutions that make a difference.",
     "stat1": "PERFORMANCE",
-    "stat2": "GLOBAL CLIENTS",
-    "stat3": "YEARS OF MASTERY",
+    "stat2": "INTERNATIONAL CLIENTS",
+    "stat3": "YEARS OF EXPERIENCE",
     "cta": "Learn our process"
   },
   "contact": {
     "label": "LET'S TALK",
-    "title": "Let's build something better.",
-    "desc": "Do you have a vision that needs technical execution? Write to us and let's talk about how we can elevate your digital presence.",
+    "title": "Let's build something together.",
+    "desc": "Do you have a vision that needs execution? Send us a message and let's talk about how we can take your idea to the next level.",
     "location": "Worldwide Remote",
     "name": "Full name",
     "email": "Email address",
-    "service": "Service of interest",
     "message": "Tell us about your project",
-    "send": "Send Inquiry",
-    "badge1": "Response within 24h",
-    "badge2": "NDA available",
-    "badge3": "Dedicated team"
+    "placeholder": "Write here your questions or project details...",
+    "send": "Send Message",
+    "badge1": "Response within 24 business hours",
+    "badge2": "Confidentiality from the first minute",
+    "badge3": "Team with experience"
   },
   "footer": {
-    "tagline": "The Digital Alchemists",
     "copy": "© 2026 Noster Labs. All rights reserved.",
     "links": [
       {

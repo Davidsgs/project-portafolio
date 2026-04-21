@@ -59,10 +59,9 @@ export interface Dictionary {
     location: string;
     name: string;
     email: string;
-    service: string;
     message: string;
+    placeholder: string;
     send: string;
-    services_opts: string[];
     badge1: string;
     badge2: string;
     badge3: string;

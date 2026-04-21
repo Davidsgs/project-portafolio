@@ -11,8 +11,8 @@
     "h1a": "Los",
     "h1b": "Alquimistas",
     "h1c": "Digitales.",
-    "body": "Transformamos conceptos dispares y datos crudos en experiencias digitales de alto rendimiento. Ingeniería rigurosa. Diseño visionario.",
-    "cta1": "Empezar proyecto",
+    "body": "Transformamos tu idea en un producto digital funcional y con la mejor experiencia.",
+    "cta1": "Empecemos a trabajar",
     "cta2": "Ver portafolio"
   },
   "services": {
@@ -79,20 +79,29 @@
   },
   "portfolio": {
     "label": "TRABAJOS SELECCIONADOS",
-    "title": "Creando Excelencia Digital",
-    "marqueeWords": ["CREATIVIDAD", "TECNOLOGÍA", "DISEÑO", "PRODUCTO", "CÓDIGO", "IMPACTO", "INNOVACIÓN", "DIGITAL"],
+    "title": "Creando Cosas Increíbles",
+    "marqueeWords": [
+      "CREATIVIDAD",
+      "TECNOLOGÍA",
+      "DISEÑO",
+      "PRODUCTO",
+      "CÓDIGO",
+      "IMPACTO",
+      "INNOVACIÓN",
+      "DIGITAL"
+    ],
     "items": [
       {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",
-        "desc": "Landing page premium para empresa líder en construcción y demoliciones.",
+        "desc": "Landing page moderna para empresa de servicios de perforaciones, orientada a la conversión del usuario.",
         "link": "https://www.pasoluciones.com.ar",
         "img": "/images/portfolio/pas-solutions.webp"
       },
       {
         "title": "Cuentas Claras",
         "cat": "Aplicación Web · 2025",
-        "desc": "PWA para gestión y división de gastos compartidos en grupos.",
+        "desc": "Aplicación web progresiva para la gestión de gastos entre amigos.",
         "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
         "img": "/images/portfolio/cuentas-claras.webp"
       },
@@ -115,29 +124,28 @@
   "about": {
     "label": "NUESTRA IDENTIDAD",
     "title": "Donde la complejidad técnica encuentra la elegancia visual.",
-    "p1": "En Noster Labs creemos que el código es más que lógica — es un medio para la transformación. Como los alquimistas antiguos, tomamos datos crudos y conceptos dispares, refinándolos a través de ingeniería rigurosa y diseño visionario para crear oro digital.",
-    "p2": "Nuestra misión: empoderar marcas con soluciones web de alto rendimiento que no solo funcionen, sino que evoquen.",
+    "p1": "En Noster Labs creemos que el código es más que lógica — es un medio para la transformación. Somos un estudio de ingeniería digital formado por freelancers especializados, apasionados por construir productos excepcionales.",
+    "p2": "Cada proyecto es una oportunidad para innovar. Combinamos creatividad, ingeniería de precisión y una mentalidad orientada a resultados para crear soluciones que marcan la diferencia.",
     "stat1": "RENDIMIENTO",
-    "stat2": "CLIENTES GLOBALES",
-    "stat3": "AÑOS DE MAESTRÍA",
+    "stat2": "CLIENTES INTERNACIONALES",
+    "stat3": "AÑOS DE EXPERIENCIA",
     "cta": "Conocé nuestro proceso"
   },
   "contact": {
     "label": "HABLEMOS",
-    "title": "Construyamos algo mejor.",
-    "desc": "¿Tenés una visión que necesita ejecución técnica? Escribinos y hablemos sobre cómo podemos elevar tu presencia digital.",
+    "title": "Construyamos algo juntos",
+    "desc": "¿Tenés una visión que necesita ejecución? Escribinos y hablemos sobre cómo podemos llevar tu idea al siguiente nivel.",
     "location": "Remoto a Nivel Mundial",
     "name": "Nombre completo",
     "email": "Correo electrónico",
-    "service": "Servicio de interés",
     "message": "Contanos sobre tu proyecto",
-    "send": "Enviar Consulta",
-    "badge1": "Respuesta en menos de 24hs",
-    "badge2": "NDA disponible",
-    "badge3": "Equipo dedicado"
+    "placeholder": "Escribí acá tus dudas o detalles del proyecto...",
+    "send": "Enviar Mensaje",
+    "badge1": "Respuesta en menos de 24hs hábiles",
+    "badge2": "Confidencialidad desde el primer minuto",
+    "badge3": "Equipo con experiencia"
   },
   "footer": {
-    "tagline": "Los Alquimistas Digitales",
     "copy": "© 2026 Noster Labs. Todos los derechos reservados.",
     "links": [
       {

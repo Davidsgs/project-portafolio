@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import '../globals.css';
 import { getDictionary } from '../i18n';
-import Navigation from '@/components/layout/Navigation';
-import Footer from '@/components/layout/Footer';
+import { Navigation } from '@/components/layout/Navigation';
+import { Footer } from '@/components/layout/Footer';
+import type { Locale } from '@/types';
 
 const poppins = Poppins({ weight: ['300', '400', '500', '600', '700'], subsets: ['latin'], variable: '--font-poppins' });
 
@@ -22,15 +23,17 @@ export default async function RootLayout({
   params
 }: {
   children: React.ReactNode;
-  params: Promise<{ lang: 'en' | 'es' }>;
+  params: Promise<{ lang: string }>;
 }) {
   const resolvedParams = await params;
-  const dict = await getDictionary(resolvedParams.lang);
+  const lang = resolvedParams.lang as Locale;
+  const dict = await getDictionary(lang);
 
   return (
-    <html lang={resolvedParams.lang} className="dark overflow-x-hidden">
+    <html lang={lang} className="dark overflow-x-hidden">
       <head>
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
       </head>
       <body className={`${poppins.variable} bg-[#0B0F14] text-[#E6EDF3] font-body selection:bg-[#4DA3FF]/30 overflow-x-hidden`}>
         <div className="fixed inset-0 pointer-events-none z-0">
@@ -40,7 +43,7 @@ export default async function RootLayout({
           <div className="nebula-glow bg-brand-purple w-[800px] h-[800px] bottom-[10%] right-[0px]"></div>
         </div>
 
-        <Navigation dict={dict.nav} />
+        <Navigation dict={dict.nav} lang={lang} />
         {children}
         <Footer dict={dict.footer} />
       </body>

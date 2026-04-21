@@ -1,71 +1,176 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @next/next/no-img-element */
-"use client";
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
+'use client';
 
-function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import type { Dictionary, Locale } from '@/types';
+import { cn } from '@/lib/utils';
+
+interface NavigationProps {
+  dict: Dictionary['nav'];
+  lang: Locale;
+  accentColor?: string;
 }
 
-export default function Navigation({ dict }: { dict: any }) {
+export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const links = [
-    { id: 'services', label: dict.services },
-    { id: 'portfolio', label: dict.portfolio },
-    { id: 'about', label: dict.about },
-  ];
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileOpen]);
+
+  const scrollToSection = (id: string) => {
+    setMobileOpen(false);
+    const el = document.getElementById(id.replace('#', ''));
+    if (el) { 
+      const y = el.getBoundingClientRect().top + window.scrollY - 80; 
+      window.scrollTo({ top: y, behavior: 'smooth' }); 
+    }
+  };
+
+  const toggleLanguage = () => {
+    const nextLocale = lang === 'es' ? 'en' : 'es';
+    // Logic to change locale path (depends on Next.js i18n setup)
+    // Assuming simple path structure like /es or /en
+    const newPath = pathname.replace(`/${lang}`, `/${nextLocale}`);
+    router.push(newPath);
+  };
+
+  const navLinks = Object.entries(dict).filter(([k]) => k !== 'start');
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 overflow-hidden ${scrolled
-        ? 'bg-transparent backdrop-blur-md border-b border-transparent'
-        : 'bg-transparent border-b border-transparent'
-        }`}
-    >
-      <div className={`flex justify-between items-center px-4 md:px-12 max-w-[1440px] mx-auto w-full transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}>
+    <>
+      <nav 
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          scrolled 
+            ? "bg-[#0B0F14]/85 backdrop-blur-[16px] border-b border-white/5" 
+            : "bg-transparent border-b border-transparent"
+        )}
+      >
+        <div 
+          className="flex justify-between items-center max-w-[1440px] mx-auto transition-all duration-350 px-[clamp(20px,4vw,48px)]"
+          style={{ padding: scrolled ? '12px clamp(20px,4vw,48px)' : '18px clamp(20px,4vw,48px)' }}
+        >
+          {/* Logo */}
+          <a 
+            href="#" 
+            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            className="flex items-center no-underline"
+          >
+            <img 
+              src="/logo.svg" // Replace with actual logo path, will handle fallback below
+              alt="Noster Labs" 
+              className="h-[30px] md:h-[36px] w-auto transition-all duration-300"
+              style={{ height: scrolled ? 30 : 36 }}
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+                if (e.currentTarget.nextSibling) {
+                  (e.currentTarget.nextSibling as HTMLElement).style.display = 'block';
+                }
+              }}
+            />
+            <span className="hidden font-space-grotesk text-[14px] font-bold tracking-[0.1em] text-[#E6EDF3]">
+              NOSTER LABS
+            </span>
+          </a>
 
-        {/* Logo */}
-        <Link href="/" onClick={() => scrollTo('hero')} className="flex items-center shrink-0">
-          <img src="/images/logotipo-alter-tzr.svg" alt="Noster Labs" className="h-8 md:h-10 w-auto" />
-        </Link>
+          {/* Desktop Nav */}
+          <div className="hidden md:flex gap-8 items-center font-space-grotesk">
+            {navLinks.map(([key, label]) => (
+              <button 
+                key={key} 
+                onClick={() => scrollToSection(key)}
+                className="bg-transparent border-none cursor-pointer text-[11px] font-semibold tracking-[0.12em] uppercase text-[#E6EDF3]/60 transition-colors duration-200 py-1 hover:text-[#4DA3FF]"
+                style={{ '--hover-color': accentColor } as React.CSSProperties}
+                onMouseEnter={(e) => e.currentTarget.style.color = accentColor}
+                onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(230,237,243,0.6)'}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
 
-        {/* Nav links — desktop only */}
-        <div className="hidden md:flex items-center gap-8 font-['Space_Grotesk',sans-serif] tracking-widest uppercase text-xs font-semibold">
-          {links.map(({ id, label }) => (
-            <button
-              key={id}
-              onClick={() => scrollTo(id)}
-              className="text-[#E6EDF3]/70 hover:text-[#4DA3FF] transition-colors duration-200 cursor-pointer"
+          <div className="flex gap-2.5 items-center">
+            {/* Language Toggle */}
+            <Link
+              href={`/${lang === 'es' ? 'en' : 'es'}`}
+              className="bg-transparent border border-white/10 cursor-pointer text-[10px] font-bold tracking-[0.12em] text-[#E6EDF3]/45 py-1.5 px-2.5 rounded-full transition-all duration-200 font-space-grotesk hover:border-white/30 hover:text-[#E6EDF3] no-underline"
             >
-              {label}
+              {lang === 'es' ? 'EN' : 'ES'}
+            </Link>
+
+            {/* CTA */}
+            <button 
+              className="hidden md:block bg-[#4DA3FF] text-[#0B0F14] py-[9px] px-[22px] rounded-full border-none cursor-pointer text-[12px] font-bold tracking-[0.06em] font-poppins transition-all duration-200 hover:scale-105"
+              style={{ background: accentColor }}
+              onClick={() => scrollToSection('contact')}
+              onMouseEnter={(e) => e.currentTarget.style.boxShadow = `0 0 22px ${accentColor}55`}
+              onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
+            >
+              {dict.start}
+            </button>
+
+            {/* Hamburger */}
+            <button 
+              className="md:hidden bg-transparent border-none cursor-pointer flex flex-col gap-[5px] p-2 z-[60]"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Menu"
+            >
+              {[0, 1, 2].map((i) => (
+                <span 
+                  key={i} 
+                  className="block w-[22px] h-[2px] bg-[#E6EDF3] rounded-[2px] transition-all duration-300"
+                  style={{
+                    transform: mobileOpen 
+                      ? (i === 0 ? 'rotate(45deg) translate(5px,5px)' : i === 2 ? 'rotate(-45deg) translate(5px,-5px)' : 'none') 
+                      : 'none',
+                    opacity: mobileOpen && i === 1 ? 0 : 1
+                  }} 
+                />
+              ))}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div className="md:hidden fixed inset-0 top-0 bg-[#0B0F14]/98 backdrop-blur-[20px] z-[45] flex flex-col items-center justify-center gap-10 animate-[menu-slide_0.25s_cubic-bezier(0.16,1,0.3,1)_forwards]">
+          {navLinks.map(([key, label]) => (
+            <button 
+              key={key} 
+              onClick={() => scrollToSection(key)}
+              className="bg-transparent border-none cursor-pointer text-[28px] font-extrabold tracking-[-0.01em] text-[#E6EDF3] font-poppins transition-colors duration-200"
+              onMouseEnter={(e) => e.currentTarget.style.color = accentColor}
+              onMouseLeave={(e) => e.currentTarget.style.color = '#E6EDF3'}
+            >
+              {label as string}
             </button>
           ))}
+          <button 
+            onClick={() => scrollToSection('contact')}
+            className="text-[#0B0F14] py-[14px] px-[36px] rounded-full border-none cursor-pointer text-[14px] font-bold tracking-[0.06em] font-poppins mt-3"
+            style={{ background: accentColor }}
+          >
+            {dict.start}
+          </button>
         </div>
-
-        {/* CTA — visible mobile + desktop */}
-        <button
-          onClick={() => scrollTo('contact')}
-          className="bg-[#4DA3FF] text-[#0B0F14] px-3 py-1.5 md:px-6 md:py-2.5 rounded-full font-bold text-xs md:text-sm hover:scale-105 hover:shadow-[0_0_20px_rgba(77,163,255,0.4)] transition-all shrink-0 cursor-pointer"
-        >
-          {dict.start}
-        </button>
-
-      </div>
-    </nav>
+      )}
+    </>
   );
 }

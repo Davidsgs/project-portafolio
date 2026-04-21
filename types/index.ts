@@ -1,0 +1,87 @@
+export type Locale = 'es' | 'en';
+
+export interface Dictionary {
+  nav: {
+    services: string;
+    portfolio: string;
+    about: string;
+    contact: string;
+    start: string;
+  };
+  hero: {
+    eyebrow: string;
+    h1a: string;
+    h1b: string;
+    h1c: string;
+    body: string;
+    cta1: string;
+    cta2: string;
+  };
+  services: {
+    label: string;
+    title: string;
+    viewMore: string;
+    viewLess: string;
+    items: {
+      icon: string;
+      color: string;
+      title: string;
+      desc: string;
+    }[];
+  };
+  portfolio: {
+    label: string;
+    title: string;
+    items: {
+      title: string;
+      cat: string;
+      desc: string;
+      link?: string;
+      img: string;
+      placeholder?: boolean;
+    }[];
+  };
+  about: {
+    label: string;
+    title: string;
+    p1: string;
+    p2: string;
+    stat1: string;
+    stat2: string;
+    stat3: string;
+    cta: string;
+  };
+  contact: {
+    label: string;
+    title: string;
+    desc: string;
+    location: string;
+    name: string;
+    email: string;
+    service: string;
+    message: string;
+    send: string;
+    services_opts: string[];
+    badge1: string;
+    badge2: string;
+    badge3: string;
+  };
+  footer: {
+    tagline: string;
+    copy: string;
+    links: { label: string; hash: string }[];
+  };
+  team: {
+    label: string;
+    title: string;
+    body: string;
+    members: {
+      name: string;
+      role: string;
+      bio: string;
+      avatar: string;
+      color: string;
+      links: Record<string, string>;
+    }[];
+  };
+}

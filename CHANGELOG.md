@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [0.3.0] - Corrección de Build y Soporte i18n Estricto
+
+### Añadido
+- **`dictionaries/index.ts`**: Lógica robusta para sanitización de diccionarios locales (`JSON.parse(JSON.stringify(m.default || m))`), solucionando incompatibilidades con los Proxies de módulo en Turbopack (Next.js 15).
+
+### Modificado
+- **`app/i18n.ts`**: Se re-exportó `getDictionary` desde la nueva configuración de diccionarios estrictos para asegurar compatibilidad de Server Components con la estructura de hidratación.
+- **`app/[lang]/layout.tsx` & `app/[lang]/page.tsx`**: Soporte estricto para `params` asíncronos con el tipo `Promise<{ lang: string }>`, solucionando errores de tipado de ruta dinámica durante el proceso de compilación de Next.js 15.
+- **`components/layout/Footer.tsx`**: Eliminación del handler `onError` sobre el tag de imagen. Al ser un Server Component, propiciar interactividad de cliente lanzaba un fallo de serialización al generar la build estática.
+
+### Justificación Técnica
+Resolución de errores bloqueantes del compilador estático (prerenderización) causados por el manejo de objetos dinámicos de Turbopack para i18n, los cambios en los tipados de parámetros asíncronos en las últimas versiones del App Router de Next.js, y validación estricta de EventHandlers pasados dentro de un Server Component (RSC). La app ahora finaliza su compilación a producción (SSR/SSG) con Exit code 0, lista para desplegarse.
+
 ## [0.2.0] - Paleta de Colores Dark "Noster Labs"
 
 ### Añadido

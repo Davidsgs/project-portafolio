@@ -73,15 +73,23 @@ export function BeamsCanvas() {
     }
 
     // Defer the heavy initial math and canvas rendering so it doesn't block main thread on load
-    initTimeout = setTimeout(() => {
+    let idleId: number;
+    const initCanvas = () => {
       resize();
       draw();
-    }, 150);
+    };
+
+    if ('requestIdleCallback' in window) {
+      idleId = requestIdleCallback(initCanvas, { timeout: 1000 });
+    } else {
+      initTimeout = setTimeout(initCanvas, 300);
+    }
 
     window.addEventListener('resize', resize, { passive: true });
     
     return () => {
-      clearTimeout(initTimeout);
+      if (initTimeout) clearTimeout(initTimeout);
+      if (idleId && 'cancelIdleCallback' in window) cancelIdleCallback(idleId);
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
     };

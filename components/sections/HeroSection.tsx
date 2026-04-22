@@ -41,9 +41,10 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
 
         {/* Video logo OR text heading */}
         {heroStyle === 'video' ? (
-          <FadeIn delay={0} priority={true} className="w-[min(88vw,820px)] mb-0">
+          <div className="w-[min(88vw,820px)] mb-0">
             <video 
               src="/videos/logo-video-alt.webm" 
+              poster="/logo.svg"
               autoPlay 
               loop 
               muted 
@@ -56,9 +57,9 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
             <h1 className="hidden">
               {dict.h1a} {dict.h1b} {dict.h1c}
             </h1>
-          </FadeIn>
+          </div>
         ) : (
-          <FadeIn delay={0} priority={true} className="text-center mb-4">
+          <div className="text-center mb-4">
             <h1 className="text-[clamp(3.2rem,8vw,6.5rem)] font-black text-[#E6EDF3] tracking-[-0.03em] leading-[0.95] text-balance">
               {dict.h1a}{' '}
               <span 
@@ -68,7 +69,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
               </span>
               {' '}{dict.h1c}
             </h1>
-          </FadeIn>
+          </div>
         )}
 
         {/* Subtitle */}

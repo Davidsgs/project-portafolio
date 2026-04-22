@@ -47,7 +47,6 @@ export function BeamsCanvas() {
     function draw() {
       if (!canvas || !ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.filter = 'blur(35px)';
       beams.forEach(b => {
         b.y -= b.speed; b.pulse += b.ps;
         if (b.y + b.len < -100) Object.assign(b, makeBeam());
@@ -81,7 +80,7 @@ export function BeamsCanvas() {
   return (
     <canvas 
       ref={canvasRef} 
-      className="absolute inset-0 blur-[12px] pointer-events-none" 
+      className="absolute inset-0 blur-[45px] pointer-events-none" 
     />
   );
 }

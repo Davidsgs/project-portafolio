@@ -1,6 +1,3 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import type { Dictionary } from '@/types';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { TeamCard } from '@/components/ui/TeamCard';
@@ -10,15 +7,6 @@ interface TeamSectionProps {
 }
 
 export function TeamSection({ dict }: TeamSectionProps) {
-  const [isMobile, setIsMobile] = useState(true);
-  
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
   const members = dict.members;
 
   return (
@@ -58,24 +46,20 @@ export function TeamSection({ dict }: TeamSectionProps) {
         </div>
 
         {/* Desktop grid */}
-        {!isMobile && (
-          <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {members.map((m, i) => (
-              <TeamCard key={m.name} member={m} index={i} />
-            ))}
-          </div>
-        )}
+        <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {members.map((m, i) => (
+            <TeamCard key={m.name} member={m} index={i} />
+          ))}
+        </div>
 
         {/* Mobile horizontal scroll */}
-        {isMobile && (
-          <div className="flex md:hidden gap-4 overflow-x-auto overflow-y-hidden snap-x snap-mandatory hide-scrollbar py-6 -my-6 px-1">
-            {members.map((m, i) => (
-              <div key={m.name} className="snap-start flex-[0_0_88vw] max-w-[360px] h-auto flex flex-col">
-                <TeamCard member={m} index={i} />
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="flex md:hidden gap-4 overflow-x-auto overflow-y-hidden snap-x snap-mandatory hide-scrollbar py-6 -my-6 px-1">
+          {members.map((m, i) => (
+            <div key={m.name} className="snap-start flex-[0_0_88vw] max-w-[360px] h-auto flex flex-col">
+              <TeamCard member={m} index={i} />
+            </div>
+          ))}
+        </div>
         
       </div>
     </section>

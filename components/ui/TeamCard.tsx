@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useCallback, useEffect } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/utils';
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
@@ -34,26 +34,21 @@ export function TeamCard({ member, index }: TeamCardProps) {
   const vis = useInView(ref, 0.1);
   const [hov, setHov] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-  }, []);
 
   const onMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (isMobile) return;
+    if (window.innerWidth < 768) return;
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width;
     const ny = (e.clientY - r.top) / r.height;
     setTilt({ rx: (ny - 0.5) * -10, ry: (nx - 0.5) * 10 });
-  }, [isMobile]);
+  }, []);
 
   const delay = (index % 3) * 0.12;
 
   const onEnterCard = () => { setHov(true); };
-  const onLeaveCard = () => { setHov(false); if (!isMobile) setTilt({ rx: 0, ry: 0 }); };
+  const onLeaveCard = () => { setHov(false); if (window.innerWidth >= 768) setTilt({ rx: 0, ry: 0 }); };
 
   return (
     <div
@@ -75,7 +70,7 @@ export function TeamCard({ member, index }: TeamCardProps) {
           hov ? "border-white/15 -translate-y-2" : "border-white/5 translate-y-0"
         )}
         style={{
-          transform: !isMobile ? `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(${hov ? -4 : 0}px)` : undefined,
+          transform: tilt.rx !== 0 || tilt.ry !== 0 ? `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(${hov ? -4 : 0}px)` : `translateY(${hov ? -4 : 0}px)`,
         }}
       >
         {/* Accent glow */}

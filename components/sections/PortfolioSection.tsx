@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { Dictionary } from '@/types';
 import { PortfolioCard } from '@/components/ui/PortfolioCard';
 import { FadeIn } from '@/components/ui/FadeIn';
@@ -22,14 +22,6 @@ export function PortfolioSection({
   showMarquee = true
 }: PortfolioSectionProps) {
   const [idx, setIdx] = useState(0);
-  const [isMobile, setIsMobile] = useState(true);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const items = dict.items;
   const maxIdx = Math.max(0, items.length - 3);
@@ -62,63 +54,59 @@ export function PortfolioSection({
         </div>
 
         {/* Desktop carousel */}
-        {!isMobile && (
-          <div className="relative hidden md:block">
-            {idx > 0 && (
-              <button
-                onClick={prev}
-                className="absolute left-[-28px] top-[40%] -translate-y-1/2 z-[5] w-[44px] h-[44px] bg-[#0E1218] border border-white/10 rounded-full cursor-pointer text-[#E6EDF3] flex items-center justify-center transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:bg-white/5 hover:border-white/25"
-              >
-                <ChevronLeft size={20} />
-              </button>
-            )}
-            {idx < maxIdx && (
-              <button
-                onClick={next}
-                className="absolute right-[-28px] top-[40%] -translate-y-1/2 z-[5] w-[44px] h-[44px] bg-[#0E1218] border border-white/10 rounded-full cursor-pointer text-[#E6EDF3] flex items-center justify-center transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:bg-white/5 hover:border-white/25"
-              >
-                <ChevronRight size={20} />
-              </button>
-            )}
-            <div className="overflow-hidden">
-              <div
-                className="flex gap-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                style={{ transform: `translateX(calc(-${idx * (100 / 3)}% - ${idx * 8}px))` }}
-              >
-                {items.map((item, i) => (
-                  <div key={i} className="flex-[0_0_calc(33.333%-16px)]">
-                    <PortfolioCard item={item} accentColor={tealColor} radius={cardRadius} />
-                  </div>
-                ))}
-              </div>
-            </div>
-            {/* Dots */}
-            <div className="mt-6 flex justify-center gap-2">
-              {Array.from({ length: maxIdx + 1 }).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setIdx(i)}
-                  className="h-2 rounded-full border-none cursor-pointer transition-all duration-300 p-0"
-                  style={{
-                    width: i === idx ? 20 : 8,
-                    background: i === idx ? accentColor : 'rgba(230,237,243,0.15)'
-                  }}
-                />
+        <div className="relative hidden md:block">
+          {idx > 0 && (
+            <button
+              onClick={prev}
+              className="absolute left-[-28px] top-[40%] -translate-y-1/2 z-[5] w-[44px] h-[44px] bg-[#0E1218] border border-white/10 rounded-full cursor-pointer text-[#E6EDF3] flex items-center justify-center transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:bg-white/5 hover:border-white/25"
+            >
+              <ChevronLeft size={20} />
+            </button>
+          )}
+          {idx < maxIdx && (
+            <button
+              onClick={next}
+              className="absolute right-[-28px] top-[40%] -translate-y-1/2 z-[5] w-[44px] h-[44px] bg-[#0E1218] border border-white/10 rounded-full cursor-pointer text-[#E6EDF3] flex items-center justify-center transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:bg-white/5 hover:border-white/25"
+            >
+              <ChevronRight size={20} />
+            </button>
+          )}
+          <div className="overflow-hidden">
+            <div
+              className="flex gap-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{ transform: `translateX(calc(-${idx * (100 / 3)}% - ${idx * 8}px))` }}
+            >
+              {items.map((item, i) => (
+                <div key={i} className="flex-[0_0_calc(33.333%-16px)]">
+                  <PortfolioCard item={item} accentColor={tealColor} radius={cardRadius} />
+                </div>
               ))}
             </div>
           </div>
-        )}
-
-        {/* Mobile scroll snap */}
-        {isMobile && (
-          <div className="flex md:hidden gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2">
-            {items.map((item, i) => (
-              <div key={i} className="snap-start flex-[0_0_82vw] max-w-[360px]">
-                <PortfolioCard item={item} accentColor={tealColor} radius={cardRadius} />
-              </div>
+          {/* Dots */}
+          <div className="mt-6 flex justify-center gap-2">
+            {Array.from({ length: maxIdx + 1 }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setIdx(i)}
+                className="h-2 rounded-full border-none cursor-pointer transition-all duration-300 p-0"
+                style={{
+                  width: i === idx ? 20 : 8,
+                  background: i === idx ? accentColor : 'rgba(230,237,243,0.15)'
+                }}
+              />
             ))}
           </div>
-        )}
+        </div>
+
+        {/* Mobile scroll snap */}
+        <div className="flex md:hidden gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2">
+          {items.map((item, i) => (
+            <div key={i} className="snap-start flex-[0_0_82vw] max-w-[360px]">
+              <PortfolioCard item={item} accentColor={tealColor} radius={cardRadius} />
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Marquee */}

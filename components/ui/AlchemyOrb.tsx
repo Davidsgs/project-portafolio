@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useInView } from '@/hooks/useInView';
 
 interface AlchemyOrbProps {
   accent: string;
@@ -11,8 +12,11 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouse = useRef({ x: 0, y: 0, inside: false });
   const animRef = useRef<number | null>(null);
+  const isVisible = useInView(canvasRef, 0.0);
 
   useEffect(() => {
+    if (!isVisible) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     
@@ -30,9 +34,8 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
     ctx.scale(dpr, dpr);
 
     const cx = SIZE / 2, cy = SIZE / 2, R = SIZE * 0.38;
-    const N = isMobile ? 120 : 220; // Reduced particles for mobile
+    const N = isMobile ? 120 : 220;
 
-    // Generate particles on sphere surface
     const particles = Array.from({ length: N }, (_, i) => {
       const phi = Math.acos(1 - 2 * (i + 0.5) / N);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
@@ -46,13 +49,12 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
       };
     });
 
-    // Ring particles
     const rings = [0.25, 0.55, 0.85].map(frac => ({
       angle: Math.random() * Math.PI * 2,
       speed: (0.002 + Math.random() * 0.003) * (Math.random() > 0.5 ? 1 : -1),
       tilt: (Math.random() - 0.5) * 0.6,
       r: R * frac + R * 0.15,
-      count: Math.floor((18 + frac * 24) * (isMobile ? 0.6 : 1)), // Reduced for mobile
+      count: Math.floor((18 + frac * 24) * (isMobile ? 0.6 : 1)),
       colorFrac: frac,
     }));
 
@@ -77,7 +79,6 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
       ctx.clearRect(0, 0, SIZE, SIZE);
       t += 0.016;
 
-      // Mouse influence on rotation speed (only if not mobile)
       if (mouse.current.inside && !isMobile) {
         const dx = (mouse.current.x - cx) / cx;
         const dy = (mouse.current.y - cy) / cy;
@@ -93,7 +94,6 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
       const sinX = Math.sin(rot.x), cosX = Math.cos(rot.x);
       const sinY = Math.sin(rot.y), cosY = Math.cos(rot.y);
 
-      // Outer glow
       const glowR = R * (1 + 0.06 * Math.sin(t * 0.7));
       const grd = ctx.createRadialGradient(cx, cy, glowR * 0.5, cx, cy, glowR * 1.4);
       grd.addColorStop(0, accent + '14');
@@ -104,7 +104,6 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
       ctx.arc(cx, cy, glowR * 1.4, 0, Math.PI * 2);
       ctx.fill();
 
-      // Inner core
       const coreGrd = ctx.createRadialGradient(cx - R*0.2, cy - R*0.2, 0, cx, cy, R * 0.75);
       coreGrd.addColorStop(0, accent + '18');
       coreGrd.addColorStop(0.5, 'rgba(66,63,146,0.10)');
@@ -114,20 +113,18 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
       ctx.arc(cx, cy, R * 0.75, 0, Math.PI * 2);
       ctx.fill();
 
-      // Outer ring border
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
       ctx.strokeStyle = accent + '18';
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Project & sort particles
       const projected = particles.map(p => {
         const x1 = p.ox * cosY + p.oz * sinY;
         const z1 = -p.ox * sinY + p.oz * cosY;
         const y2 = p.oy * cosX - z1 * sinX;
         const z2 = p.oy * sinX + z1 * cosX;
-        const depth = (z2 + 1) / 2; // 0..1
+        const depth = (z2 + 1) / 2;
         const px = cx + x1 * R;
         const py = cy + y2 * R;
 
@@ -144,7 +141,6 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
         return { px, py, depth, alpha, size: p.size * (0.4 + depth * 0.6) * (mouse.current.inside ? boost * 0.7 : 0.85), col };
       }).sort((a, b) => a.depth - b.depth);
 
-      // Draw particles
       projected.forEach(({ px, py, alpha, size, col }) => {
         ctx.globalAlpha = Math.min(alpha, 0.95);
         ctx.fillStyle = col;
@@ -153,7 +149,6 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
         ctx.fill();
       });
 
-      // Draw rings
       rings.forEach(ring => {
         ring.angle += ring.speed;
         ctx.globalAlpha = 1;
@@ -202,7 +197,7 @@ export function AlchemyOrb({ accent, teal }: AlchemyOrbProps) {
         canvas.removeEventListener('mousemove', onMove);
       }
     };
-  }, [accent, teal]);
+  }, [accent, teal, isVisible]);
 
   return (
     <canvas 

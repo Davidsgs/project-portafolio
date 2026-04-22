@@ -1,11 +1,15 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useInView } from '@/hooks/useInView';
 
 export function BeamsCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const isVisible = useInView(canvasRef, 0);
 
   useEffect(() => {
+    if (!isVisible) return;
+    
     const canvas = canvasRef.current;
     if (!canvas) return;
     
@@ -15,6 +19,7 @@ export function BeamsCanvas() {
     const COLORS = [{ h: 210, s: '100%', l: '65%' }, { h: 246, s: '41%', l: '50%' }];
     let beams: any[] = [];
     let raf: number;
+    let initTimeout: ReturnType<typeof setTimeout>;
     const isMobile = window.innerWidth < 768;
     const beamCount = isMobile ? 16 : 28;
 
@@ -47,7 +52,6 @@ export function BeamsCanvas() {
     function draw() {
       if (!canvas || !ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.filter = 'blur(35px)';
       beams.forEach(b => {
         b.y -= b.speed; b.pulse += b.ps;
         if (b.y + b.len < -100) Object.assign(b, makeBeam());
@@ -68,20 +72,25 @@ export function BeamsCanvas() {
       raf = requestAnimationFrame(draw);
     }
 
-    resize();
+    // Defer the heavy initial math and canvas rendering so it doesn't block main thread on load
+    initTimeout = setTimeout(() => {
+      resize();
+      draw();
+    }, 150);
+
     window.addEventListener('resize', resize, { passive: true });
-    draw();
     
     return () => {
-      cancelAnimationFrame(raf);
+      clearTimeout(initTimeout);
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [isVisible]);
 
   return (
     <canvas 
       ref={canvasRef} 
-      className="absolute inset-0 blur-[12px] pointer-events-none" 
+      className="absolute inset-0 blur-[45px] pointer-events-none" 
     />
   );
 }

@@ -9,6 +9,7 @@ interface FadeInProps extends React.HTMLAttributes<HTMLDivElement> {
   delay?: number;
   direction?: 'up' | 'left' | 'right' | 'none';
   threshold?: number;
+  priority?: boolean;
 }
 
 export function FadeIn({ 
@@ -17,9 +18,11 @@ export function FadeIn({
   direction = 'up', 
   threshold = 0.12,
   className,
+  priority = false,
   ...props 
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
+  // We only run the IntersectionObserver if not priority
   const visible = useInView(ref, threshold);
 
   const directionClasses = {
@@ -28,6 +31,32 @@ export function FadeIn({
     right: 'translate-x-10',
     none: ''
   };
+
+  // For LCP elements, we bypass JS execution entirely to start rendering/animating at parse time
+  if (priority) {
+    const translateY = direction === 'up' ? '40px' : '0';
+    const translateX = direction === 'left' ? '-40px' : direction === 'right' ? '40px' : '0';
+    const transformStart = direction === 'none' ? 'none' : `translate(${translateX}, ${translateY})`;
+    
+    return (
+      <div
+        className={cn(className)}
+        style={{ 
+          animation: `fadeInPriority 1000ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}s both`,
+          ...props.style
+        }}
+        {...props}
+      >
+        <style dangerouslySetInnerHTML={{__html: `
+          @keyframes fadeInPriority {
+            from { opacity: 0; transform: ${transformStart}; }
+            to { opacity: 1; transform: translate(0, 0); }
+          }
+        `}} />
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div

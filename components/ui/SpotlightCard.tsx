@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useCallback, useEffect } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 // Need lucide-react, assume it's installed or we will use it
 import { icons } from 'lucide-react';
@@ -22,21 +22,16 @@ export function SpotlightCard({ item, dimmed, onEnter, onLeave, radius = 12 }: S
   const cardRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [glowing, setGlowing] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-  }, []);
 
   const onMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (isMobile) return;
+    if (window.innerWidth < 768) return;
     const el = cardRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width;
     const ny = (e.clientY - r.top) / r.height;
     setTilt({ rx: (ny - 0.5) * -8, ry: (nx - 0.5) * 8 });
-  }, [isMobile]);
+  }, []);
 
   const onEnterCard = () => { 
     setGlowing(true); 
@@ -44,7 +39,7 @@ export function SpotlightCard({ item, dimmed, onEnter, onLeave, radius = 12 }: S
   };
   
   const onLeaveCard = () => { 
-    if (!isMobile) setTilt({ rx: 0, ry: 0 }); 
+    if (window.innerWidth >= 768) setTilt({ rx: 0, ry: 0 }); 
     setGlowing(false); 
     if (onLeave) onLeave(); 
   };
@@ -66,7 +61,7 @@ export function SpotlightCard({ item, dimmed, onEnter, onLeave, radius = 12 }: S
       )}
       style={{ 
         borderRadius: radius,
-        transform: !isMobile ? `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${dimmed ? 0.97 : 1})` : undefined
+        transform: tilt.rx !== 0 || tilt.ry !== 0 ? `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${dimmed ? 0.97 : 1})` : `scale(${dimmed ? 0.97 : 1})`
       }}
       onMouseMove={onMove} 
       onMouseEnter={onEnterCard} 

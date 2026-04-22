@@ -109,14 +109,14 @@
         "title": "Tu Proyecto Aquí",
         "cat": "Este lugar es tuyo.",
         "desc": "Sé parte de nuestros partners y construí tu próxima aplicación con nosotros.",
-        "img": "/images/portfolio/your-app.jpeg",
+        "img": "/images/portfolio/your-app.webp",
         "placeholder": true
       },
       {
         "title": "Tu Proyecto Aquí",
         "cat": "Este lugar es tuyo.",
         "desc": "Sé parte de nuestros partners y construí tu próxima aplicación con nosotros.",
-        "img": "/images/portfolio/your-app.jpeg",
+        "img": "/images/portfolio/your-app.webp",
         "placeholder": true
       }
     ]
@@ -178,69 +178,11 @@
         "role": "Fundador y Software Engineer",
         "bio": "Fundador de Noster Labs, experto en desarrollo web y aplicaciones móviles con tecnologías de vanguardia.",
         "avatar": "DG",
-        "image": "/images/team/david.png",
+        "image": "/images/team/david.webp",
         "color": "#4DA3FF",
         "links": {
           "linkedin": "https://www.linkedin.com/in/davidsgs/",
           "github": "https://github.com/Davidsgs"
-        }
-      },
-      {
-        "name": "Matías Gómez",
-        "role": "Full-Stack Engineer",
-        "bio": "Arquitecto de soluciones web de alta performance. Next.js, Node.js y cloud nativo.",
-        "avatar": "MG",
-        "color": "#00D1B2",
-        "links": {
-          "linkedin": "https://linkedin.com",
-          "github": "https://github.com"
-        }
-      },
-      {
-        "name": "Lucía Fernández",
-        "role": "AI & Automation Lead",
-        "bio": "Construye agentes y pipelines de IA que eliminan trabajo repetitivo y escalan operaciones.",
-        "avatar": "LF",
-        "color": "#584DB4",
-        "links": {
-          "linkedin": "https://linkedin.com",
-          "github": "https://github.com",
-          "twitter": "https://twitter.com"
-        }
-      },
-      {
-        "name": "Santiago Molina",
-        "role": "Backend Engineer",
-        "bio": "Especializado en APIs REST/GraphQL, microservicios y bases de datos relacionales y no relacionales.",
-        "avatar": "SM",
-        "color": "#4DA3FF",
-        "links": {
-          "linkedin": "https://linkedin.com",
-          "github": "https://github.com"
-        }
-      },
-      {
-        "name": "Camila Torres",
-        "role": "Growth & Marketing Tech",
-        "bio": "Conecta tecnología con estrategia de crecimiento. Analytics, SEO técnico y automatización de marketing.",
-        "avatar": "CT",
-        "color": "#00D1B2",
-        "links": {
-          "linkedin": "https://linkedin.com",
-          "twitter": "https://twitter.com",
-          "instagram": "https://instagram.com"
-        }
-      },
-      {
-        "name": "Andrés Vega",
-        "role": "Brand & Visual Designer",
-        "bio": "Crea identidades de marca que destacan. Especialista en motion design y sistemas visuales.",
-        "avatar": "AV",
-        "color": "#584DB4",
-        "links": {
-          "linkedin": "https://linkedin.com",
-          "dribbble": "https://dribbble.com",
-          "instagram": "https://instagram.com"
         }
       }
     ]

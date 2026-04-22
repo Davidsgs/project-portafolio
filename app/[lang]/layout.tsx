@@ -3,8 +3,10 @@ import { Poppins } from 'next/font/google';
 import '../globals.css';
 import { getDictionary } from '../i18n';
 import { Navigation } from '@/components/layout/Navigation';
-import { Footer } from '@/components/layout/Footer';
 import type { Locale } from '@/types';
+import dynamic from 'next/dynamic';
+
+const Footer = dynamic(() => import('@/components/layout/Footer').then(mod => mod.Footer));
 
 const poppins = Poppins({ weight: ['300', '400', '500', '600', '700'], subsets: ['latin'], variable: '--font-poppins' });
 

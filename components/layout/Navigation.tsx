@@ -75,6 +75,7 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
             <img 
               src="/logo.svg" 
               alt="Noster Labs" 
+              fetchPriority="high"
               className="h-[30px] md:h-[36px] w-auto transition-all duration-300"
               style={{ height: scrolled ? 30 : 36 }}
               onError={(e) => {

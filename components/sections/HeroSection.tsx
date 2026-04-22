@@ -48,6 +48,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
               loop 
               muted 
               playsInline
+              preload="auto"
               className="w-full h-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none block"
               style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
             />

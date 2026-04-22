@@ -1,5 +1,10 @@
 # Noster Labs - Portfolio & Agency Website
 
+![Status](https://img.shields.io/badge/State-Production-success?style=for-the-badge)
+![Vercel](https://img.shields.io/badge/Vercel-Deployed-black?style=for-the-badge&logo=vercel)
+![Next.js](https://img.shields.io/badge/Next.js-App_Router-black?style=for-the-badge&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue?style=for-the-badge&logo=typescript)
+
 Welcome to the official repository for **Noster Labs**, a premium digital engineering studio portfolio. Built with modern web technologies, the site focuses on high performance, impeccable design, fluid animations, and a seamless bilingual user experience.
 
 ## 🚀 Key Features

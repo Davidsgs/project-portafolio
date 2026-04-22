@@ -10,7 +10,6 @@ const ServicesSection = dynamic(() => import('@/components/sections/ServicesSect
 const PortfolioSection = dynamic(() => import('@/components/sections/PortfolioSection').then((mod) => mod.PortfolioSection));
 const ContactSection = dynamic(() => import('@/components/sections/ContactSection').then((mod) => mod.ContactSection));
 const TeamSection = dynamic(() => import('@/components/sections/TeamSection').then((mod) => mod.TeamSection));
-const WhatsAppButton = dynamic(() => import('@/components/ui/WhatsAppButton').then((mod) => mod.WhatsAppButton));
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const resolvedParams = await params;
@@ -26,7 +25,6 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
       <PortfolioSection dict={dict.portfolio} />
       <AboutSection dict={dict.about} />
       <TeamSection dict={dict.team} />
-      <WhatsAppButton />
     </main>
   );
 }

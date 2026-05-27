@@ -42,16 +42,25 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
         {/* Video logo OR text heading */}
         {heroStyle === 'video' ? (
           <div className="w-[min(88vw,820px)] mb-0">
-            <video 
-              src="/videos/logo-video-alt.webm" 
+            {/* Mobile: static image for fast LCP */}
+            <img
+              src="/logo.svg"
+              alt="Noster Labs"
+              fetchPriority="high"
+              className="w-full h-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none block md:hidden"
+              style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
+            />
+            {/* Desktop: animated video */}
+            <video
+              src="/videos/logo-video-alt.webm"
               poster="/logo.svg"
-              autoPlay 
-              loop 
-              muted 
+              autoPlay
+              loop
+              muted
               playsInline
               preload="auto"
               {...({ fetchPriority: "high" } as any)}
-              className="w-full h-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none block"
+              className="w-full h-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none hidden md:block"
               style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
             />
             <h1 className="hidden">

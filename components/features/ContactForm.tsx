@@ -37,7 +37,7 @@ export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B
     setTimeout(() => {
       setSending(false);
       setSent(true);
-      const phone = "5491132838255";
+      const phone = "5491173650421";
       const text = encodeURIComponent(`*${form.name}*\n${form.email}\n\n${form.message}`);
       window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
       setTimeout(() => setSent(false), 4000);
@@ -83,7 +83,7 @@ export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B
         </label>
         <input
           type="text"
-          placeholder="John Doe"
+          placeholder="Jhon Mendez"
           value={form.name}
           onChange={e => {
             setForm({ ...form, name: e.target.value });

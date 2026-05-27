@@ -106,11 +106,11 @@
         "img": "/images/portfolio/cuentas-claras.webp"
       },
       {
-        "title": "Tu Proyecto Aquí",
-        "cat": "Este lugar es tuyo.",
-        "desc": "Sé parte de nuestros partners y construí tu próxima aplicación con nosotros.",
-        "img": "/images/portfolio/your-app.webp",
-        "placeholder": true
+        "title": "Aventurate Más",
+        "cat": "Landing Page · 2026",
+        "desc": "Landing page moderna, para emprendimiento de couching personal.",
+        "img": "/images/portfolio/aventurate-mas.webp",
+        "link": "https://aventuratemas.com/"
       },
       {
         "title": "Tu Proyecto Aquí",

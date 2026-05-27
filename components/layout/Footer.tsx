@@ -29,24 +29,6 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
             </a>
           ))}
         </div>
-
-        <div className="flex gap-5 items-center">
-          {[
-            ['Twitter', 'https://twitter.com', '#4DA3FF'],
-            ['LinkedIn', 'https://linkedin.com', '#4DA3FF'],
-            ['GitHub', 'https://github.com', '#00D1B2']
-          ].map(([name, href, hoverCol]) => (
-            <a
-              key={name}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-space-grotesk text-[10px] font-semibold tracking-[0.12em] uppercase text-[#E6EDF3]/25 no-underline transition-colors duration-200 hover:text-white"
-            >
-              {name}
-            </a>
-          ))}
-        </div>
       </div>
 
       <div className="max-w-[1440px] mx-auto py-4 px-[clamp(20px,4vw,48px)] border-t border-white/5 flex justify-center">

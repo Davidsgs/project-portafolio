@@ -106,11 +106,11 @@
         "img": "/images/portfolio/cuentas-claras.webp"
       },
       {
-        "title": "Your Project Here",
-        "cat": "This spot is yours.",
-        "desc": "Join our partners and build your next application with us.",
-        "img": "/images/portfolio/your-app.webp",
-        "placeholder": true
+        "title": "Aventurate Más",
+        "cat": "Landing Page · 2026",
+        "desc": "Modern landing page for a personal coaching startup.",
+        "img": "/images/portfolio/aventurate-mas.webp",
+        "link": "https://aventuratemas.com/"
       },
       {
         "title": "Your Project Here",

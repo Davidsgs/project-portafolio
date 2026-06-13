@@ -102,7 +102,7 @@ export function SpotlightCard({ item, dimmed, onEnter, onLeave, radius = 12 }: S
         <h3 className="text-[15px] font-semibold text-[#E6EDF3] mb-2 leading-tight">
           {item.title}
         </h3>
-        <p className="text-[13px] font-light text-[#E6EDF3]/50 leading-relaxed">
+        <p className="text-[13px] font-light text-[#E6EDF3] leading-relaxed">
           {item.desc}
         </p>
       </div>

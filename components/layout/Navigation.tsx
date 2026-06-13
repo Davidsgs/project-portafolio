@@ -96,10 +96,10 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
               <button 
                 key={key} 
                 onClick={() => scrollToSection(key)}
-                className="bg-transparent border-none cursor-pointer text-[11px] font-semibold tracking-[0.12em] uppercase text-[#E6EDF3]/60 transition-colors duration-200 py-1 hover:text-[#4DA3FF]"
+                className="bg-transparent border-none cursor-pointer text-[11px] font-semibold tracking-[0.12em] uppercase text-[#E6EDF3] transition-colors duration-200 py-1 hover:text-[#4DA3FF]"
                 style={{ '--hover-color': accentColor } as React.CSSProperties}
                 onMouseEnter={(e) => e.currentTarget.style.color = accentColor}
-                onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(230,237,243,0.6)'}
+                onMouseLeave={(e) => e.currentTarget.style.color = '#E6EDF3'}
               >
                 {label}
               </button>
@@ -110,7 +110,7 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
             {/* Language Toggle */}
             <Link
               href={`/${lang === 'es' ? 'en' : 'es'}`}
-              className="bg-transparent border border-white/10 cursor-pointer text-[10px] font-bold tracking-[0.12em] text-[#E6EDF3]/45 py-1.5 px-2.5 rounded-full transition-all duration-200 font-space-grotesk hover:border-white/30 hover:text-[#E6EDF3] no-underline"
+              className="bg-transparent border border-white/10 cursor-pointer text-[10px] font-bold tracking-[0.12em] text-[#E6EDF3] py-1.5 px-2.5 rounded-full transition-all duration-200 font-space-grotesk hover:border-white/30 hover:text-[#E6EDF3] no-underline"
             >
               {lang === 'es' ? 'EN' : 'ES'}
             </Link>

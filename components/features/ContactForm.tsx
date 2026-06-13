@@ -37,7 +37,7 @@ export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B
     setTimeout(() => {
       setSending(false);
       setSent(true);
-      const phone = "5491132838255";
+      const phone = "5491173650421";
       const text = encodeURIComponent(`*${form.name}*\n${form.email}\n\n${form.message}`);
       window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
       setTimeout(() => setSent(false), 4000);
@@ -77,13 +77,13 @@ export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B
       <div className="mb-7">
         <label
           className="block font-space-grotesk text-[9px] font-bold tracking-[0.22em] uppercase mb-2.5 transition-colors"
-          style={{ color: errors.name ? '#ef4444' : 'rgba(230,237,243,0.35)' }}
+          style={{ color: errors.name ? '#ef4444' : '#E6EDF3' }}
         >
           {dict.name}
         </label>
         <input
           type="text"
-          placeholder="John Doe"
+          placeholder="Jhon Mendez"
           value={form.name}
           onChange={e => {
             setForm({ ...form, name: e.target.value });
@@ -103,7 +103,7 @@ export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B
       <div className="mb-7">
         <label
           className="block font-space-grotesk text-[9px] font-bold tracking-[0.22em] uppercase mb-2.5 transition-colors"
-          style={{ color: errors.email ? '#ef4444' : 'rgba(230,237,243,0.35)' }}
+          style={{ color: errors.email ? '#ef4444' : '#E6EDF3' }}
         >
           {dict.email}
         </label>
@@ -130,13 +130,13 @@ export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B
         <div className="flex justify-between items-end mb-2.5">
           <label
             className="block font-space-grotesk text-[9px] font-bold tracking-[0.22em] uppercase transition-colors"
-            style={{ color: errors.message ? '#ef4444' : 'rgba(230,237,243,0.35)' }}
+            style={{ color: errors.message ? '#ef4444' : '#E6EDF3' }}
           >
             {dict.message}
           </label>
           <span
             className="font-space-grotesk text-[9px] font-medium tracking-[0.1em] transition-colors"
-            style={{ color: form.message.length >= MAX_CHARS ? '#ef4444' : 'rgba(230,237,243,0.25)' }}
+            style={{ color: form.message.length >= MAX_CHARS ? '#ef4444' : '#E6EDF3' }}
           >
             {form.message.length} / {MAX_CHARS}
           </span>

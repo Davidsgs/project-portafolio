@@ -34,10 +34,10 @@ export function AboutSection({ dict, accentColor = "#4DA3FF", tealColor = "#00D1
             <h2 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-black tracking-[-0.02em] leading-[1.1] text-[#E6EDF3] mb-8 text-balance">
               {dict.title}
             </h2>
-            <p className="text-[15px] font-light text-[#E6EDF3]/50 leading-[1.75] mb-[18px]">
+            <p className="text-[15px] font-light text-[#E6EDF3] leading-[1.75] mb-[18px]">
               {dict.p1}
             </p>
-            <p className="text-[15px] font-light text-[#E6EDF3]/50 leading-[1.75] mb-11">
+            <p className="text-[15px] font-light text-[#E6EDF3] leading-[1.75] mb-11">
               {dict.p2}
             </p>
 

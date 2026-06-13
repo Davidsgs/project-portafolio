@@ -39,7 +39,7 @@ export function TeamSection({ dict }: TeamSectionProps) {
             </h2>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <p className="text-[16px] font-light text-[#E6EDF3]/45 max-w-[560px] leading-[1.7] text-balance">
+            <p className="text-[16px] font-light text-[#E6EDF3] max-w-[560px] leading-[1.7] text-balance">
               {dict.body}
             </p>
           </FadeIn>

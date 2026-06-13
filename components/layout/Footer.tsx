@@ -23,7 +23,7 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
             <a
               key={link.label}
               href={link.hash}
-              className="bg-transparent border-none cursor-pointer text-[#E6EDF3]/30 transition-colors duration-200 py-1 no-underline hover:text-[#4DA3FF]"
+              className="bg-transparent border-none cursor-pointer text-[#E6EDF3] transition-colors duration-200 py-1 no-underline hover:text-[#4DA3FF]"
             >
               {link.label}
             </a>
@@ -32,7 +32,7 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
       </div>
 
       <div className="max-w-[1440px] mx-auto py-4 px-[clamp(20px,4vw,48px)] border-t border-white/5 flex justify-center">
-        <span className="font-space-grotesk text-[10px] tracking-[0.1em] text-[#E6EDF3]/20">
+        <span className="font-space-grotesk text-[10px] tracking-[0.1em] text-[#E6EDF3]">
           {dict.copy}
         </span>
       </div>

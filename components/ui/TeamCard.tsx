@@ -123,7 +123,7 @@ export function TeamCard({ member, index }: TeamCardProps) {
           </div>
 
           {/* Bio */}
-          <p className="text-[12px] md:text-[13px] font-light text-[#E6EDF3]/50 leading-[1.65] flex-1 mb-4 md:mb-5">
+          <p className="text-[12px] md:text-[13px] font-light text-[#E6EDF3] leading-[1.65] flex-1 mb-4 md:mb-5">
             {member.bio}
           </p>
 
@@ -135,7 +135,7 @@ export function TeamCard({ member, index }: TeamCardProps) {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-[28px] h-[28px] md:w-[30px] md:h-[30px] rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/40 no-underline transition-all duration-200"
+                className="w-[28px] h-[28px] md:w-[30px] md:h-[30px] rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#E6EDF3] no-underline transition-all duration-200"
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = `${member.color}18`;
                   e.currentTarget.style.borderColor = `${member.color}40`;
@@ -144,7 +144,7 @@ export function TeamCard({ member, index }: TeamCardProps) {
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = 'rgba(230,237,243,0.04)';
                   e.currentTarget.style.borderColor = 'rgba(230,237,243,0.08)';
-                  e.currentTarget.style.color = 'rgba(230,237,243,0.4)';
+                  e.currentTarget.style.color = '#E6EDF3';
                 }}
               >
                 {SOCIAL_ICONS[platform] || <span className="text-[9px] font-bold">{platform[0].toUpperCase()}</span>}

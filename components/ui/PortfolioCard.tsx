@@ -54,7 +54,7 @@ export function PortfolioCard({ item, accentColor = "#00D1B2", radius = 12 }: Po
           
           {item.placeholder && (
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="bg-[#0B0F14]/70 border border-white/10 rounded-full px-4 py-2 font-space-grotesk text-[10px] font-bold tracking-[0.15em] text-[#E6EDF3]/50 uppercase">
+              <div className="bg-[#0B0F14]/70 border border-white/10 rounded-full px-4 py-2 font-space-grotesk text-[10px] font-bold tracking-[0.15em] text-[#E6EDF3] uppercase">
                 Próximamente
               </div>
             </div>
@@ -82,7 +82,7 @@ export function PortfolioCard({ item, accentColor = "#00D1B2", radius = 12 }: Po
           <h3 className="text-[17px] font-extrabold text-[#E6EDF3] mb-2 leading-[1.2]">
             {item.title}
           </h3>
-          <p className="text-[13px] font-light text-[#E6EDF3]/50 leading-[1.6]">
+          <p className="text-[13px] font-light text-[#E6EDF3] leading-[1.6]">
             {item.desc}
           </p>
         </div>

@@ -50,7 +50,7 @@ export function ContactSection({
             <h2 className="text-[clamp(2.4rem,5vw,4rem)] font-black tracking-[-0.03em] leading-none text-[#E6EDF3] mb-7 text-balance">
               {dict.title}
             </h2>
-            <p className="text-[16px] font-light text-[#E6EDF3]/50 max-w-[420px] leading-[1.75] mb-12">
+            <p className="text-[16px] font-light text-[#E6EDF3] max-w-[420px] leading-[1.75] mb-12">
               {dict.desc}
             </p>
 
@@ -66,7 +66,7 @@ export function ContactSection({
                   style={{ borderColor: tealColor }} 
                 />
               </div>
-              <span className="font-space-grotesk text-[11px] font-bold tracking-[0.2em] uppercase text-[#E6EDF3]/60">
+              <span className="font-space-grotesk text-[11px] font-bold tracking-[0.2em] uppercase text-[#E6EDF3]">
                 {dict.location}
               </span>
             </div>
@@ -81,7 +81,7 @@ export function ContactSection({
                   >
                     <Icon size={14} color={color} strokeWidth={1.9} />
                   </div>
-                  <span className="text-[13px] font-light text-[#E6EDF3]/50">
+                  <span className="text-[13px] font-light text-[#E6EDF3]">
                     {text}
                   </span>
                 </div>

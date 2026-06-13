@@ -59,7 +59,7 @@ export function ServicesSection({ dict, accentColor = "#4DA3FF", cardRadius = 12
         <div className="mt-9 flex justify-center">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="py-2.5 px-7 rounded-full border border-white/10 bg-[#0E1218] text-[#E6EDF3]/70 text-[13px] font-medium cursor-pointer transition-colors duration-200 flex items-center gap-2 hover:bg-white/5"
+            className="py-2.5 px-7 rounded-full border border-white/10 bg-[#0E1218] text-[#E6EDF3] text-[13px] font-medium cursor-pointer transition-colors duration-200 flex items-center gap-2 hover:bg-white/5"
           >
             {showAll ? dict.viewLess : dict.viewMore}
             <ChevronDown

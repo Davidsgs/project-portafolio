@@ -30,7 +30,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
         
         {/* Eyebrow */}
         <FadeIn delay={0.1} className="mb-6">
-          <span className="inline-flex items-center gap-2.5 font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase text-[#E6EDF3]/45 py-1.5 px-4 rounded-full border border-white/10 bg-white/5">
+          <span className="inline-flex items-center gap-2.5 font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase text-[#E6EDF3] py-1.5 px-4 rounded-full border border-white/10 bg-white/5">
             <span 
               className="w-1.5 h-1.5 rounded-full" 
               style={{ background: accentColor, boxShadow: `0 0 8px ${accentColor}` }} 
@@ -83,7 +83,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
 
         {/* Subtitle */}
         <FadeIn delay={0.35} className="text-center mb-9 max-w-[600px]" style={{ marginTop: heroStyle === 'video' ? 0 : 24 }}>
-          <p className="text-[clamp(1rem,2vw,1.2rem)] font-light text-[#E6EDF3]/50 leading-[1.7] text-balance">
+          <p className="text-[clamp(1rem,2vw,1.2rem)] font-light text-[#E6EDF3] leading-[1.7] text-balance">
             {dict.body}
           </p>
         </FadeIn>

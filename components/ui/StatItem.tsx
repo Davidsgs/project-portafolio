@@ -27,7 +27,7 @@ export function StatItem({ value, label, color }: StatItemProps) {
       >
         {padded}{suffix}
       </div>
-      <div className="font-space-grotesk text-[clamp(8px,1.2vw,9px)] font-bold tracking-[0.22em] uppercase text-[#E6EDF3]/30 leading-[1.4]">
+      <div className="font-space-grotesk text-[clamp(8px,1.2vw,9px)] font-bold tracking-[0.22em] uppercase text-[#E6EDF3] leading-[1.4]">
         {label}
       </div>
     </div>

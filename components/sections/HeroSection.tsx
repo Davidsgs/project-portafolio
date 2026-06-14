@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
 import type { Dictionary } from '@/types';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { BeamsCanvas } from '@/components/ui/BeamsCanvas';
@@ -10,11 +13,64 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' }: HeroSectionProps) {
+  const [videoLoaded, setVideoLoaded] = useState(false);
+  const [mounted, setMounted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoLoaded) {
+      const timer = setTimeout(() => setMounted(false), 500);
+      return () => clearTimeout(timer);
+    }
+  }, [videoLoaded]);
+
+  useEffect(() => {
+    // Check if the video is already loaded from cache
+    if (videoRef.current && videoRef.current.readyState >= 2) {
+      setVideoLoaded(true);
+    }
+
+    // Safety timeout: dismiss loading state after 1.5 seconds anyway
+    const timer = setTimeout(() => {
+      setVideoLoaded(true);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <section 
       id="hero" 
       className="sticky top-0 z-[1] h-screen flex items-center justify-center overflow-hidden bg-[#0B0F14]"
     >
+      {mounted && (
+        <div 
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0F14]/90 backdrop-blur-[16px] transition-all duration-500 ease-out ${
+            videoLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+        >
+          {/* Futuristic Spinner */}
+          <div className="relative w-24 h-24 flex items-center justify-center">
+            <div 
+              className="absolute inset-0 rounded-full border-2 border-t-transparent border-b-transparent animate-spin"
+              style={{ borderColor: `${accentColor}20`, borderTopColor: accentColor, borderBottomColor: accentColor, animationDuration: '1.5s' }}
+            />
+            <div 
+              className="absolute inset-2 rounded-full border border-r-transparent border-l-transparent animate-[spin_1s_linear_infinite_reverse]"
+              style={{ borderColor: '#00D1B2', borderRightColor: 'transparent', borderLeftColor: 'transparent' }}
+            />
+            <div 
+              className="w-4 h-4 rounded-full animate-pulse"
+              style={{ 
+                background: accentColor, 
+                boxShadow: `0 0 20px ${accentColor}, 0 0 40px ${accentColor}` 
+              }}
+            />
+          </div>
+          <span className="mt-6 font-space-grotesk text-[10px] tracking-[0.25em] text-[#E6EDF3]/60 uppercase animate-pulse">
+            Noster Labs
+          </span>
+        </div>
+      )}
       <BeamsCanvas />
       
       {/* Radial overlay */}
@@ -41,28 +97,22 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
 
         {/* Video logo OR text heading */}
         {heroStyle === 'video' ? (
-          <div className="w-[min(88vw,820px)] mb-0">
-            {/* Mobile: static image for fast LCP */}
-            <img
-              src="/logo.svg"
-              alt="Noster Labs"
-              fetchPriority="high"
-              className="w-full h-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none block md:hidden"
-              style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
-            />
-            {/* Desktop: animated video */}
+          <div className="w-[94vw] md:w-[min(88vw,820px)] mb-0">
+            {/* Animated video logo for both Mobile and Desktop */}
             <video
-              src="/videos/logo-video-alt.webm"
-              poster="/logo.svg"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              {...({ fetchPriority: "high" } as any)}
-              className="w-full h-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none hidden md:block"
-              style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
-            />
+               ref={videoRef}
+               src="/videos/logo-video-alt.webm"
+               poster="/logo.svg"
+               autoPlay
+               loop
+               muted
+               playsInline
+               preload="auto"
+               {...({ fetchPriority: "high" } as any)}
+               onLoadedData={() => setVideoLoaded(true)}
+               className="w-full h-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none block"
+               style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
+             />
             <h1 className="hidden">
               {dict.h1a} {dict.h1b} {dict.h1c}
             </h1>
@@ -82,7 +132,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
         )}
 
         {/* Subtitle */}
-        <FadeIn delay={0.35} className="text-center mb-9 max-w-[600px]" style={{ marginTop: heroStyle === 'video' ? 0 : 24 }}>
+        <FadeIn delay={0.35} className="text-center mb-9 max-w-[600px]" style={{ marginTop: heroStyle === 'video' ? 24 : 24 }}>
           <p className="text-[clamp(1rem,2vw,1.2rem)] font-light text-[#E6EDF3] leading-[1.7] text-balance">
             {dict.body}
           </p>

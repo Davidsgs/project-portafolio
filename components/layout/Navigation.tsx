@@ -64,7 +64,7 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
       >
         <div 
           className="flex justify-between items-center max-w-[1440px] mx-auto transition-all duration-350 px-[clamp(20px,4vw,48px)]"
-          style={{ padding: scrolled ? '12px clamp(20px,4vw,48px)' : '18px clamp(20px,4vw,48px)' }}
+          style={{ padding: scrolled ? '16px clamp(20px,4vw,48px)' : '24px clamp(20px,4vw,48px)' }}
         >
           {/* Logo */}
           <a 
@@ -76,8 +76,8 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
               src="/logo.svg" 
               alt="Noster Labs" 
               fetchPriority="high"
-              className="h-[30px] md:h-[36px] w-auto transition-all duration-300"
-              style={{ height: scrolled ? 30 : 36 }}
+              className="h-[20px] md:h-[26px] w-auto transition-all duration-300"
+              style={{ height: scrolled ? 20 : 26 }}
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
                 if (e.currentTarget.nextSibling) {

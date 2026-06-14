@@ -21,7 +21,7 @@ export function BeamsCanvas() {
     let raf: number;
     let initTimeout: ReturnType<typeof setTimeout>;
     const isMobile = window.innerWidth < 768;
-    const beamCount = isMobile ? 16 : 28;
+    const beamCount = isMobile ? 8 : 28;
 
     function resize() {
       if (!canvas || !ctx) return;
@@ -80,7 +80,7 @@ export function BeamsCanvas() {
     };
 
     if ('requestIdleCallback' in window) {
-      idleId = requestIdleCallback(initCanvas, { timeout: 1000 });
+      idleId = requestIdleCallback(initCanvas, { timeout: 2000 });
     } else {
       initTimeout = setTimeout(initCanvas, 300);
     }

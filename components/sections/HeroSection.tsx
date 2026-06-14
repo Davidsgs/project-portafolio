@@ -21,7 +21,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
 
   useEffect(() => {
     if (videoLoaded) {
-      const timer = setTimeout(() => setMounted(false), 500);
+      const timer = setTimeout(() => setMounted(false), 700);
       return () => clearTimeout(timer);
     }
   }, [videoLoaded]);
@@ -46,31 +46,10 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
     >
       {mounted && (
         <div
-          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0F14] transition-all duration-500 ease-out ${videoLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
-            }`}
-        >
-          {/* Futuristic Spinner */}
-          <div className="relative w-24 h-24 flex items-center justify-center">
-            <div
-              className="absolute inset-0 rounded-full border-2 border-t-transparent border-b-transparent animate-spin"
-              style={{ borderColor: `${accentColor}20`, borderTopColor: accentColor, borderBottomColor: accentColor, animationDuration: '1.5s' }}
-            />
-            <div
-              className="absolute inset-2 rounded-full border border-r-transparent border-l-transparent animate-[spin_1s_linear_infinite_reverse]"
-              style={{ borderColor: '#00D1B2', borderRightColor: 'transparent', borderLeftColor: 'transparent' }}
-            />
-            <div
-              className="w-4 h-4 rounded-full animate-pulse"
-              style={{
-                background: accentColor,
-                boxShadow: `0 0 20px ${accentColor}, 0 0 40px ${accentColor}`
-              }}
-            />
-          </div>
-          <span className="mt-6 font-space-grotesk text-[10px] tracking-[0.25em] text-[#E6EDF3]/60 uppercase animate-pulse">
-            Noster Labs
-          </span>
-        </div>
+          className={`fixed inset-0 z-[100] flex items-center justify-center backdrop-blur-xl bg-[#0B0F14]/50 transition-all duration-700 ease-out ${
+            videoLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+        />
       )}
       <BeamsCanvas />
 

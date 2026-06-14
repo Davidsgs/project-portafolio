@@ -90,6 +90,8 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
             <img
               src="/logo.svg"
               alt="Noster Labs"
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto max-h-[14vw] md:max-h-[16vw] lg:max-h-[220px] object-contain opacity-[0.92] group-hover:opacity-100 transition-all duration-300"
             />
           </a>

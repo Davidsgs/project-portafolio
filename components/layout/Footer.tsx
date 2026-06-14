@@ -9,18 +9,12 @@ interface FooterProps {
 
 export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
   return (
-    <footer className="bg-[#0B0F14] relative z-10 overflow-hidden pt-20 pb-10">
+    <footer className="relative z-[60] overflow-hidden pt-20 pb-10 [background:radial-gradient(130%_160%_at_50%_10%,#000_40%,#4DA3FF_100%)]">
       {/* Gradient transition zone at the top of the footer */}
       <div
         className="absolute top-0 left-0 right-0 h-[1px]"
         style={{
           background: `linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%)`
-        }}
-      />
-      <div
-        className="absolute top-0 left-0 right-0 h-[180px] pointer-events-none"
-        style={{
-          background: `linear-gradient(180deg, ${accentColor}0a 0%, rgba(11, 15, 20, 0) 100%)`
         }}
       />
 
@@ -80,17 +74,18 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
         </div>
 
         {/* Large Logo Section */}
-        <div className="border-t border-white/5 pt-12 md:pt-16 pb-8">
+        <div className="border-white/5 pt-12 md:pt-16 pb-8">
           <a
             href="#"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="block w-full transition-all duration-300 hover:scale-[1.005] group cursor-pointer"
+            className="block w-full transition-all duration-300 group cursor-pointer animate-breathe hover:opacity-100"
             aria-label="Volver al inicio"
           >
-            <img
-              src="/logo.svg"
-              alt="Noster Labs"
-              className="w-full h-auto max-h-[14vw] md:max-h-[16vw] lg:max-h-[220px] object-contain opacity-[0.92] group-hover:opacity-100 transition-all duration-300"
+            <div
+              role="img"
+              aria-label="Noster Labs"
+              className="w-full h-[22vw] md:h-[16vw] lg:h-[220px] bg-center bg-no-repeat bg-contain group-hover:scale-[1.005] transition-transform duration-300"
+              style={{ backgroundImage: 'url(/logo.svg)' }}
             />
           </a>
         </div>
@@ -102,20 +97,12 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
           </span>
           <div className="flex gap-6">
             <a
-              href="https://github.com/Davidsgs"
+              href="https://github.com/NosterLabs"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors duration-200 no-underline"
             >
               GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/davidsgs/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors duration-200 no-underline"
-            >
-              LinkedIn
             </a>
           </div>
         </div>

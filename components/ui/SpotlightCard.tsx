@@ -2,8 +2,17 @@
 
 import { useRef, useState, useCallback } from 'react';
 import { cn } from '@/lib/utils';
-// Need lucide-react, assume it's installed or we will use it
-import { icons } from 'lucide-react';
+import {
+  DraftingCompass, Handshake, Code2, Bot, MonitorCog,
+  ChartLine, RefreshCw, ShieldCheck, Sparkles, Box,
+  type LucideProps,
+} from 'lucide-react';
+import type { FC } from 'react';
+
+const ICON_MAP: Record<string, FC<LucideProps>> = {
+  DraftingCompass, Handshake, Code2, Bot, MonitorCog,
+  ChartLine, RefreshCw, ShieldCheck, Sparkles, Box,
+};
 
 interface SpotlightCardProps {
   item: {
@@ -44,10 +53,8 @@ export function SpotlightCard({ item, dimmed, onEnter, onLeave, radius = 12 }: S
     if (onLeave) onLeave(); 
   };
 
-  // Safe icon mapping
-  const IconComponent = (icons as any)[
-    item.icon.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('')
-  ] || icons.Box;
+  const iconKey = item.icon.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+  const IconComponent = ICON_MAP[iconKey] ?? Box;
 
   return (
     <div 

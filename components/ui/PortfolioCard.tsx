@@ -41,9 +41,11 @@ export function PortfolioCard({ item, accentColor = "#00D1B2", radius = 12 }: Po
         className="block no-underline"
       >
         <div className="relative aspect-4/3 overflow-hidden bg-[#0B0F14]">
-          <img 
-            src={item.img} 
-            alt={item.title} 
+          <img
+            src={item.img}
+            alt={item.title}
+            loading="lazy"
+            decoding="async"
             className={cn(
               "w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
               hov ? "scale-105" : "scale-100",

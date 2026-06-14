@@ -52,10 +52,10 @@
         "desc": "Simplificá tus operaciones. Sistemas a medida que aportan visibilidad, control y velocidad."
       },
       {
-        "icon": "chart-line",
+        "icon": "sparkles",
         "color": "#00D1B2",
-        "title": "Tecnología para el Crecimiento",
-        "desc": "Marketing, datos y tecnología en un solo motor de crecimiento. Medible, escalable, repetible."
+        "title": "Diseño de Marca",
+        "desc": "Identidades modernas que destacan y conectan. Pensadas para generar impacto real."
       },
       {
         "icon": "refresh-cw",
@@ -70,10 +70,10 @@
         "desc": "Protegé tu producto y usuarios. Auditorías para detectar riesgos y fortalecer tu sistema."
       },
       {
-        "icon": "sparkles",
+        "icon": "chart-line",
         "color": "#4DA3FF",
-        "title": "Diseño de Marca",
-        "desc": "Identidades modernas que destacan y conectan. Pensadas para generar impacto real."
+        "title": "Tecnología para el Crecimiento",
+        "desc": "Marketing, datos y tecnología en un solo motor de crecimiento. Medible, escalable, repetible."
       }
     ]
   },
@@ -123,9 +123,10 @@
   },
   "about": {
     "label": "NUESTRA IDENTIDAD",
-    "title": "Donde la complejidad técnica encuentra la elegancia visual.",
-    "p1": "En Noster Labs creemos que el código es más que lógica — es un medio para la transformación. Somos un estudio de ingeniería digital formado por freelancers especializados, apasionados por construir productos excepcionales.",
-    "p2": "Cada proyecto es una oportunidad para innovar. Combinamos creatividad, ingeniería de precisión y una mentalidad orientada a resultados para crear soluciones que marcan la diferencia.",
+    "title1": "Tu negocio no necesita un proveedor más:",
+    "title2": "Necesita alguien que lo entienda.",
+    "p1": "Entender un negocio es más que leer un brief. Es involucrarse, hacer las preguntas difíciles y comprometerse con el resultado como si fuera propio.",
+    "p2": "Somos un equipo pequeño y directo — sin intermediarios. Cubrimos marca, software, diseño e IA, trabajando 100% remoto con clientes de todo el mundo. Llegamos al fondo de lo que necesitás y lo construimos.",
     "stat3": "AÑOS DE EXPERIENCIA",
     "cta": "Conocé nuestro proceso"
   },
@@ -145,7 +146,7 @@
   },
   "footer": {
     "tagline": "Los Alquimistas Digitales",
-    "description": "Estudio de ingeniería digital.",
+    "description": "No somos un proveedor más. Somos tu socio tecnologico estratégico.",
     "contactTitle": "Contacto",
     "linksTitle": "Navegación",
     "copy": "© 2026 Noster Labs. Todos los derechos reservados.",

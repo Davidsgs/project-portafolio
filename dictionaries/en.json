@@ -144,6 +144,10 @@
     "badge3": "Team with experience"
   },
   "footer": {
+    "tagline": "The Digital Alchemists",
+    "description": "Digital engineering studio.",
+    "contactTitle": "Contact",
+    "linksTitle": "Navigation",
     "copy": "© 2026 Noster Labs. All rights reserved.",
     "links": [
       {

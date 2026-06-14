@@ -144,6 +144,10 @@
     "badge3": "Equipo con experiencia"
   },
   "footer": {
+    "tagline": "Los Alquimistas Digitales",
+    "description": "Estudio de ingeniería digital.",
+    "contactTitle": "Contacto",
+    "linksTitle": "Navegación",
     "copy": "© 2026 Noster Labs. Todos los derechos reservados.",
     "links": [
       {

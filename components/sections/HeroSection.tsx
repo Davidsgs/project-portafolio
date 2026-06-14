@@ -30,10 +30,10 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
       setVideoLoaded(true);
     }
 
-    // Safety timeout: dismiss loading state after 1.5 seconds anyway
+    // Safety timeout: dismiss loading state after 800ms anyway
     const timer = setTimeout(() => {
       setVideoLoaded(true);
-    }, 1500);
+    }, 800);
     return () => clearTimeout(timer);
   }, []);
 
@@ -44,7 +44,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
     >
       {mounted && (
         <div 
-          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0F14]/90 backdrop-blur-[16px] transition-all duration-500 ease-out ${
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0F14] transition-all duration-500 ease-out ${
             videoLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
         >
@@ -97,7 +97,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
 
         {/* Video logo OR text heading */}
         {heroStyle === 'video' ? (
-          <div className="w-[94vw] md:w-[min(88vw,820px)] mb-0">
+          <div className="w-[94vw] md:w-[min(88vw,820px)] mb-0" style={{ aspectRatio: '400/70' }}>
             {/* Animated video logo for both Mobile and Desktop */}
             <video
                ref={videoRef}
@@ -108,9 +108,11 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
                muted
                playsInline
                preload="auto"
+               width={400}
+               height={70}
                {...({ fetchPriority: "high" } as any)}
                onLoadedData={() => setVideoLoaded(true)}
-               className="w-full h-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none block"
+               className="w-full h-full object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none block"
                style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
              />
             <h1 className="hidden">

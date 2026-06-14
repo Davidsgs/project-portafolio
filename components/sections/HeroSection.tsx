@@ -15,6 +15,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' }: HeroSectionProps) {
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const [mounted, setMounted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -98,23 +99,31 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
         {/* Video logo OR text heading */}
         {heroStyle === 'video' ? (
           <div className="w-[94vw] md:w-[min(88vw,820px)] mb-0" style={{ aspectRatio: '400/70' }}>
-            {/* Animated video logo for both Mobile and Desktop */}
-            <video
-              ref={videoRef}
-              src="/videos/logo-video-alt.webm"
-              poster="/logo.svg"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              width={400}
-              height={70}
-              {...({ fetchPriority: "high" } as any)}
-              onLoadedData={() => setVideoLoaded(true)}
-              className="w-full h-full object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none block"
-              style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
-            />
+            {videoError ? (
+              <img
+                src="/logo.svg"
+                alt="Noster Labs"
+                className="w-full h-full object-contain"
+                style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
+              />
+            ) : (
+              <video
+                ref={videoRef}
+                src="/videos/logo-video-alt.webm"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                width={400}
+                height={70}
+                {...({ fetchPriority: "high" } as any)}
+                onLoadedData={() => setVideoLoaded(true)}
+                onError={() => { setVideoError(true); setVideoLoaded(true); }}
+                className="w-full h-full object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] pointer-events-none block"
+                style={{ filter: `drop-shadow(0 0 80px ${accentColor}40)` }}
+              />
+            )}
             <h1 className="hidden">
               {dict.h1a} {dict.h1b} {dict.h1c}
             </h1>

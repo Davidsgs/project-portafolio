@@ -158,6 +158,8 @@ export function TeamCard({ member, index }: TeamCardProps) {
           <img
             src={member.image || '/images/team/default.webp'}
             alt={member.name}
+            loading="lazy"
+            decoding="async"
             className={cn(
               "w-full h-full object-cover transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
               hov ? "grayscale-0 opacity-100 scale-105" : "grayscale opacity-75 scale-100"

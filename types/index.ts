@@ -44,7 +44,8 @@ export interface Dictionary {
   };
   about: {
     label: string;
-    title: string;
+    title1: string;
+    title2: string;
     p1: string;
     p2: string;
     stat1: string;

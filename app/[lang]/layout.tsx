@@ -35,7 +35,7 @@ export default async function RootLayout({
     <html lang={lang} className="dark overflow-x-clip">
       <head>
         <link rel="preload" href="/logo.svg" as="image" type="image/svg+xml" fetchPriority="high" />
-        <link rel="preload" href="/videos/logo-video-alt.webm" as="video" type="video/webm" media="(min-width: 768px)" />
+        <link rel="preload" href="/videos/logo-video-alt.webm" as="video" type="video/webm" fetchPriority="high" />
       </head>
       <body className={`${poppins.variable} ${spaceGrotesk.variable} bg-[#0B0F14] text-[#E6EDF3] font-body selection:bg-[#4DA3FF]/30 overflow-x-clip select-none`}>
         <div className="fixed inset-0 pointer-events-none z-[50] mix-blend-screen">

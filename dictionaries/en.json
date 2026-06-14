@@ -52,10 +52,10 @@
         "desc": "Simplify your operations. Custom systems that bring visibility, control and speed."
       },
       {
-        "icon": "chart-line",
+        "icon": "sparkles",
         "color": "#00D1B2",
-        "title": "Growth Technology",
-        "desc": "Marketing, data and tech in one growth engine. Measurable, scalable, repeatable."
+        "title": "Brand Design",
+        "desc": "Modern identities that stand out and connect. Designed to generate real impact."
       },
       {
         "icon": "refresh-cw",
@@ -70,10 +70,10 @@
         "desc": "Protect your product and users. Audits to detect risks and strengthen your systems."
       },
       {
-        "icon": "sparkles",
+        "icon": "chart-line",
         "color": "#4DA3FF",
-        "title": "Brand Design",
-        "desc": "Modern identities that stand out and connect. Designed to generate real impact."
+        "title": "Growth Technology",
+        "desc": "Marketing, data and tech in one growth engine. Measurable, scalable, repeatable."
       }
     ]
   },
@@ -123,9 +123,10 @@
   },
   "about": {
     "label": "OUR IDENTITY",
-    "title": "Where technical complexity meets visual elegance.",
-    "p1": "At Noster Labs, we believe code is more than logic — it's a medium for transformation. We are a digital engineering studio formed by specialized freelancers, passionate about building exceptional products.",
-    "p2": "Each project is an opportunity to innovate. We combine creativity, precision engineering, and a results-oriented mindset to create solutions that make a difference.",
+    "title1": "Your business doesn't need another vendor:",
+    "title2": "It needs someone who gets it.",
+    "p1": "Understanding a business means more than reading a brief. It means getting involved, asking the hard questions, and owning the outcome like it's our own.",
+    "p2": "We're a small, direct team — no middlemen. We cover brand, software, design, and AI, working fully remote with clients worldwide. We get to the core of what you need, and we build it.",
     "stat3": "YEARS OF EXPERIENCE",
     "cta": "Learn our process"
   },
@@ -145,7 +146,7 @@
   },
   "footer": {
     "tagline": "The Digital Alchemists",
-    "description": "Digital engineering studio.",
+    "description": "Not just another vendor. Your strategic technology partner.",
     "contactTitle": "Contact",
     "linksTitle": "Navigation",
     "copy": "© 2026 Noster Labs. All rights reserved.",

@@ -1,7 +1,9 @@
 import type { Dictionary } from '@/types';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { StatItem } from '@/components/ui/StatItem';
-import { AlchemyOrb } from '@/components/ui/AlchemyOrb';
+import { TerminalWindow } from '@/components/ui/TerminalWindow';
+import { TypewriterText } from '@/components/ui/TypewriterText';
+import { GradientReveal } from '@/components/ui/GradientReveal';
 
 interface AboutSectionProps {
   dict: Dictionary['about'];
@@ -20,7 +22,7 @@ export function AboutSection({ dict, accentColor = "#4DA3FF", tealColor = "#00D1
 
           {/* Image / Canvas */}
           <FadeIn direction="left" className="flex justify-center md:justify-end">
-            <AlchemyOrb accent={accentColor} teal={tealColor} />
+            <TerminalWindow accent={accentColor} teal={tealColor} />
           </FadeIn>
 
           {/* Text */}
@@ -31,8 +33,21 @@ export function AboutSection({ dict, accentColor = "#4DA3FF", tealColor = "#00D1
             >
               {dict.label}
             </span>
-            <h2 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-black tracking-[-0.02em] leading-[1.1] text-[#E6EDF3] mb-8 text-balance">
-              {dict.title}
+            <h2 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-black tracking-[-0.02em] leading-[1.1] mb-8">
+              <TypewriterText
+                text={dict.title1}
+                as="span"
+                className="block text-[#E6EDF3]"
+                speed={45}
+                cursorColor={accentColor}
+              />
+              <GradientReveal
+                text={dict.title2}
+                className="mt-1 text-center"
+                delay={2.1}
+                fromColor={accentColor}
+                toColor={tealColor}
+              />
             </h2>
             <p className="text-[15px] font-light text-[#E6EDF3] leading-[1.75] mb-[18px]">
               {dict.p1}

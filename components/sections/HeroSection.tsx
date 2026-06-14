@@ -128,7 +128,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
             as="h2"
             className="text-[clamp(1rem,1.8vw,1.4rem)] font-medium text-[#E6EDF3] leading-[1.5] tracking-[0.01em]"
             delay={0.5}
-            wordDelay={0.07}
+            wordDelay={0.13}
           />
         </div>
 

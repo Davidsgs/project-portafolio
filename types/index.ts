@@ -68,6 +68,9 @@ export interface Dictionary {
   };
   footer: {
     tagline: string;
+    description: string;
+    contactTitle: string;
+    linksTitle: string;
     copy: string;
     links: { label: string; hash: string }[];
   };

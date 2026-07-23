@@ -94,9 +94,23 @@
       {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",
-        "desc": "Landing page moderna para empresa de servicios de perforaciones, orientada a la conversión del usuario.",
+        "desc": "Landing page moderna, servicios de perforaciones, orientada a la conversión del usuario.",
         "link": "https://www.pasoluciones.com.ar",
-        "img": "/images/portfolio/pas-solutions.webp"
+        "img": "/images/portfolio/pasoluciones.webp"
+      },
+      {
+        "title": "Luz Masoterapeuta",
+        "cat": "Landing Page · 2026",
+        "desc": "Landing page moderna, masoterapia y capacitación holística.",
+        "img": "/images/portfolio/luzmasoterapeuta.webp",
+        "link": "https://luzmasoterapeuta.com/"
+      },
+      {
+        "title": "Aventurate Más",
+        "cat": "Landing Page · 2026",
+        "desc": "Landing page moderna, emprendimiento de coaching personal.",
+        "img": "/images/portfolio/aventurate-mas.webp",
+        "link": "https://aventuratemas.com/"
       },
       {
         "title": "Cuentas Claras",
@@ -104,13 +118,6 @@
         "desc": "Aplicación web progresiva para la gestión de gastos entre amigos.",
         "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
         "img": "/images/portfolio/cuentas-claras.webp"
-      },
-      {
-        "title": "Aventurate Más",
-        "cat": "Landing Page · 2026",
-        "desc": "Landing page moderna, para emprendimiento de couching personal.",
-        "img": "/images/portfolio/aventurate-mas.webp",
-        "link": "https://aventuratemas.com/"
       },
       {
         "title": "Tu Proyecto Aquí",

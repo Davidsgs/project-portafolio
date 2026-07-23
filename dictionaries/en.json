@@ -96,14 +96,14 @@
         "cat": "Landing Page · 2026",
         "desc": "Modern landing page for a company in the drilling services sector, focused on user conversion.",
         "link": "https://www.pasoluciones.com.ar",
-        "img": "/images/portfolio/pas-solutions.webp"
+        "img": "/images/portfolio/pasoluciones.webp"
       },
       {
-        "title": "Cuentas Claras",
-        "cat": "Web App · 2025",
-        "desc": "Progressive Web App for managing and splitting shared group expenses.",
-        "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
-        "img": "/images/portfolio/cuentas-claras.webp"
+        "title": "Luz Masoterapeuta",
+        "cat": "Landing Page · 2026",
+        "desc": "Modern landing page for a company in the massage therapy and holistic training.",
+        "link": "https://luzmasoterapeuta.com/",
+        "img": "/images/portfolio/luzmasoterapeuta.webp"
       },
       {
         "title": "Aventurate Más",
@@ -111,6 +111,13 @@
         "desc": "Modern landing page for a personal coaching startup.",
         "img": "/images/portfolio/aventurate-mas.webp",
         "link": "https://aventuratemas.com/"
+      },
+      {
+        "title": "Cuentas Claras",
+        "cat": "Web App · 2025",
+        "desc": "Progressive Web App for managing and splitting shared group expenses.",
+        "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
+        "img": "/images/portfolio/cuentas-claras.webp"
       },
       {
         "title": "Your Project Here",

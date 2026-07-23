@@ -187,8 +187,8 @@
     "members": [
       {
         "name": "David García",
-        "role": "Fundador y Software Engineer",
-        "bio": "Fundador de Noster Labs, experto en desarrollo web y aplicaciones móviles con tecnologías de vanguardia.",
+        "role": "Founder & Product Engineer",
+        "bio": "Fundador de Noster Labs, experto en desarrollo de productos digitales con tecnologías de vanguardia.",
         "avatar": "DG",
         "image": "/images/team/david.webp",
         "color": "#4DA3FF",
@@ -196,6 +196,26 @@
           "linkedin": "https://www.linkedin.com/in/davidsgs/",
           "github": "https://github.com/Davidsgs"
         }
+      },
+      {
+        "name": "Rocio Gomez",
+        "role": "Digital Brand & Social Media Strategist",
+        "bio": "Especialista en potenciar la presencia digital de marcas a través de estrategias de contenido, comunidad y redes sociales.",
+        "avatar": "RG",
+        "image": "/images/team/rocio.webp",
+        "color": "#4DA3FF",
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/roo-gomez/"
+        }
+      },
+      {
+        "name": "Jonathan Gutiérrez",
+        "role": "Sales & Client Relations",
+        "bio": "Encargado de generar oportunidades y construir relaciones comerciales sólidas con clientes de todo el mundo.",
+        "avatar": "JG",
+        "image": "/images/team/jonathan.webp",
+        "color": "#4DA3FF",
+        "links": {}
       }
     ]
   }

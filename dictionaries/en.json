@@ -96,14 +96,14 @@
         "cat": "Landing Page · 2026",
         "desc": "Modern landing page for a company in the drilling services sector, focused on user conversion.",
         "link": "https://www.pasoluciones.com.ar",
-        "img": "/images/portfolio/pas-solutions.webp"
+        "img": "/images/portfolio/pasoluciones.webp"
       },
       {
-        "title": "Cuentas Claras",
-        "cat": "Web App · 2025",
-        "desc": "Progressive Web App for managing and splitting shared group expenses.",
-        "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
-        "img": "/images/portfolio/cuentas-claras.webp"
+        "title": "Luz Masoterapeuta",
+        "cat": "Landing Page · 2026",
+        "desc": "Modern landing page for a company in the massage therapy and holistic training.",
+        "link": "https://luzmasoterapeuta.com/",
+        "img": "/images/portfolio/luzmasoterapeuta.webp"
       },
       {
         "title": "Aventurate Más",
@@ -111,6 +111,13 @@
         "desc": "Modern landing page for a personal coaching startup.",
         "img": "/images/portfolio/aventurate-mas.webp",
         "link": "https://aventuratemas.com/"
+      },
+      {
+        "title": "Cuentas Claras",
+        "cat": "Web App · 2025",
+        "desc": "Progressive Web App for managing and splitting shared group expenses.",
+        "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
+        "img": "/images/portfolio/cuentas-claras.webp"
       },
       {
         "title": "Your Project Here",
@@ -180,8 +187,8 @@
     "members": [
       {
         "name": "David García",
-        "role": "Founder and Software Engineer",
-        "bio": "Founder of Noster Labs, expert in web development and mobile applications with cutting-edge technologies.",
+        "role": "Founder & Product Engineer",
+        "bio": "Founder of Noster Labs, expert in digital product development with cutting-edge technologies.",
         "avatar": "DG",
         "image": "/images/team/david.webp",
         "color": "#4DA3FF",
@@ -189,6 +196,26 @@
           "linkedin": "https://www.linkedin.com/in/davidsgs/",
           "github": "https://github.com/Davidsgs"
         }
+      },
+      {
+        "name": "Rocio Gomez",
+        "role": "Digital Brand & Social Media Strategist",
+        "bio": "Specialist in boosting brand digital presence through content, community, and social media strategies.",
+        "avatar": "RG",
+        "image": "/images/team/rocio.webp",
+        "color": "#4DA3FF",
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/roo-gomez/"
+        }
+      },
+      {
+        "name": "Jonathan Gutiérrez",
+        "role": "Sales & Client Relations",
+        "bio": "Responsible for generating opportunities and building strong business relationships with clients worldwide.",
+        "avatar": "JG",
+        "image": "/images/team/jonathan.webp",
+        "color": "#4DA3FF",
+        "links": {}
       }
     ]
   }

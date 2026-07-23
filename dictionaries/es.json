@@ -94,9 +94,23 @@
       {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",
-        "desc": "Landing page moderna para empresa de servicios de perforaciones, orientada a la conversión del usuario.",
+        "desc": "Landing page moderna, servicios de perforaciones, orientada a la conversión del usuario.",
         "link": "https://www.pasoluciones.com.ar",
-        "img": "/images/portfolio/pas-solutions.webp"
+        "img": "/images/portfolio/pasoluciones.webp"
+      },
+      {
+        "title": "Luz Masoterapeuta",
+        "cat": "Landing Page · 2026",
+        "desc": "Landing page moderna, masoterapia y capacitación holística.",
+        "img": "/images/portfolio/luzmasoterapeuta.webp",
+        "link": "https://luzmasoterapeuta.com/"
+      },
+      {
+        "title": "Aventurate Más",
+        "cat": "Landing Page · 2026",
+        "desc": "Landing page moderna, emprendimiento de coaching personal.",
+        "img": "/images/portfolio/aventurate-mas.webp",
+        "link": "https://aventuratemas.com/"
       },
       {
         "title": "Cuentas Claras",
@@ -104,13 +118,6 @@
         "desc": "Aplicación web progresiva para la gestión de gastos entre amigos.",
         "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
         "img": "/images/portfolio/cuentas-claras.webp"
-      },
-      {
-        "title": "Aventurate Más",
-        "cat": "Landing Page · 2026",
-        "desc": "Landing page moderna, para emprendimiento de couching personal.",
-        "img": "/images/portfolio/aventurate-mas.webp",
-        "link": "https://aventuratemas.com/"
       },
       {
         "title": "Tu Proyecto Aquí",
@@ -180,8 +187,8 @@
     "members": [
       {
         "name": "David García",
-        "role": "Fundador y Software Engineer",
-        "bio": "Fundador de Noster Labs, experto en desarrollo web y aplicaciones móviles con tecnologías de vanguardia.",
+        "role": "Founder & Product Engineer",
+        "bio": "Fundador de Noster Labs, experto en desarrollo de productos digitales con tecnologías de vanguardia.",
         "avatar": "DG",
         "image": "/images/team/david.webp",
         "color": "#4DA3FF",
@@ -189,6 +196,26 @@
           "linkedin": "https://www.linkedin.com/in/davidsgs/",
           "github": "https://github.com/Davidsgs"
         }
+      },
+      {
+        "name": "Rocio Gomez",
+        "role": "Digital Brand & Social Media Strategist",
+        "bio": "Especialista en potenciar la presencia digital de marcas a través de estrategias de contenido, comunidad y redes sociales.",
+        "avatar": "RG",
+        "image": "/images/team/rocio.webp",
+        "color": "#4DA3FF",
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/roo-gomez/"
+        }
+      },
+      {
+        "name": "Jonathan Gutiérrez",
+        "role": "Sales & Client Relations",
+        "bio": "Encargado de generar oportunidades y construir relaciones comerciales sólidas con clientes de todo el mundo.",
+        "avatar": "JG",
+        "image": "/images/team/jonathan.webp",
+        "color": "#4DA3FF",
+        "links": {}
       }
     ]
   }

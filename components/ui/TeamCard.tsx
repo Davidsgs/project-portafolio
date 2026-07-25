@@ -123,12 +123,12 @@ export function TeamCard({ member, index }: TeamCardProps) {
           </div>
 
           {/* Bio */}
-          <p className="text-[12px] md:text-[13px] font-light text-[#E6EDF3] leading-[1.65] flex-1 mb-4 md:mb-5">
+          <p className="text-[12px] md:text-[13px] font-light text-[#E6EDF3] leading-[1.65] line-clamp-3 flex-1 mb-4 md:mb-5">
             {member.bio}
           </p>
 
           {/* Social Links */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 min-h-[28px] md:min-h-[30px]">
             {Object.entries(member.links).map(([platform, url]) => (
               <a
                 key={platform}

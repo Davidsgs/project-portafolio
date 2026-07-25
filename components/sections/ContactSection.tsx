@@ -37,7 +37,7 @@ export function ContactSection({
       />
 
       <div className="max-w-[1440px] mx-auto px-[clamp(20px,4vw,48px)] relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,6vw,96px)] items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,6vw,96px)] items-center">
           
           {/* Left */}
           <FadeIn direction="left">

@@ -175,7 +175,9 @@ export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B
         onMouseLeave={e => e.currentTarget.style.boxShadow = `0 0 24px ${accentColor}25`}
       >
         {sent ? (
-          <><Check size={18} stroke="#0B0F14" /> Enviado</>
+          <span key="sent" className="animate-check-pop flex items-center gap-2.5">
+            <Check size={18} stroke="#0B0F14" /> Enviado
+          </span>
         ) : sending ? (
           <><Loader2 size={18} stroke="#0B0F14" className="animate-spin" /> Procesando</>
         ) : (

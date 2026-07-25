@@ -29,6 +29,10 @@ export interface Dictionary {
       desc: string;
     }[];
   };
+  urgency: {
+    eyebrow: string;
+    slides: string[];
+  };
   portfolio: {
     label: string;
     title: string;
@@ -48,8 +52,6 @@ export interface Dictionary {
     title2: string;
     p1: string;
     p2: string;
-    stat1: string;
-    stat2: string;
     stat3: string;
     cta: string;
   };

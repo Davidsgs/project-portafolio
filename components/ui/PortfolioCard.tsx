@@ -21,24 +21,24 @@ export function PortfolioCard({ item, accentColor = "#00D1B2", radius = 12 }: Po
   const [hov, setHov] = useState(false);
 
   return (
-    <div 
+    <div
       className={cn(
-        "bg-[#0E1218] border overflow-hidden transition-all duration-300",
+        "h-full bg-[#0E1218] border overflow-hidden transition-all duration-300",
         hov ? "border-white/15 -translate-y-1" : "border-white/5 translate-y-0",
         item.link ? "cursor-pointer" : "cursor-default"
       )}
       style={{ borderRadius: radius }}
-      onMouseEnter={() => setHov(true)} 
+      onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
       onTouchStart={() => setHov(true)}
       onTouchEnd={() => setHov(false)}
     >
-      <a 
-        href={item.link || '#'} 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        onClick={(e) => { if (!item.link || item.placeholder) e.preventDefault(); }} 
-        className="block no-underline"
+      <a
+        href={item.link || '#'}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={(e) => { if (!item.link || item.placeholder) e.preventDefault(); }}
+        className="flex flex-col h-full no-underline"
       >
         <div className="relative aspect-4/3 overflow-hidden bg-[#0B0F14]">
           <img
@@ -63,19 +63,22 @@ export function PortfolioCard({ item, accentColor = "#00D1B2", radius = 12 }: Po
           )}
           
           {item.link && !item.placeholder && (
-            <div 
-              className={cn(
-                "absolute top-3.5 right-3.5 w-[34px] h-[34px] rounded-full bg-[#0B0F14]/60 backdrop-blur-md border border-white/10 flex items-center justify-center transition-all duration-200",
-                hov ? "opacity-100 scale-100" : "opacity-0 scale-90"
-              )}
+            <div
+              className="absolute inset-0 flex items-center justify-center transition-[clip-path] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{
+                background: `${accentColor}22`,
+                clipPath: hov ? 'circle(75% at 50% 50%)' : 'circle(0% at 50% 50%)'
+              }}
             >
-              <ExternalLink size={14} className="text-[#E6EDF3]" />
+              <div className="w-[44px] h-[44px] rounded-full bg-[#0B0F14]/70 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                <ExternalLink size={16} className="text-[#E6EDF3]" />
+              </div>
             </div>
           )}
         </div>
         
-        <div className="p-5 md:p-6">
-          <span 
+        <div className="p-5 md:p-6 flex flex-col flex-1">
+          <span
             className="font-space-grotesk text-[10px] font-bold tracking-[0.15em] uppercase block mb-2"
             style={{ color: accentColor }}
           >
@@ -84,7 +87,7 @@ export function PortfolioCard({ item, accentColor = "#00D1B2", radius = 12 }: Po
           <h3 className="text-[17px] font-extrabold text-[#E6EDF3] mb-2 leading-[1.2]">
             {item.title}
           </h3>
-          <p className="text-[13px] font-light text-[#E6EDF3] leading-[1.6]">
+          <p className="text-[13px] font-light text-[#E6EDF3] leading-[1.6] line-clamp-2">
             {item.desc}
           </p>
         </div>

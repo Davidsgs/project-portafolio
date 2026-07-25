@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { motion, useScroll } from 'framer-motion';
 import type { Dictionary, Locale } from '@/types';
 import { cn } from '@/lib/utils';
 
@@ -15,14 +16,33 @@ interface NavigationProps {
 export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const router = useRouter();
   const pathname = usePathname();
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    const ids = Object.keys(dict).filter((k) => k !== 'start');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [dict]);
 
   useEffect(() => {
     if (mobileOpen) {
@@ -54,7 +74,11 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
 
   return (
     <>
-      <nav 
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2px] origin-left z-[60] pointer-events-none"
+        style={{ scaleX: scrollYProgress, background: accentColor }}
+      />
+      <nav
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]",
           scrolled 
@@ -93,15 +117,23 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
           {/* Desktop Nav */}
           <div className="hidden md:flex gap-8 items-center font-space-grotesk">
             {navLinks.map(([key, label]) => (
-              <button 
-                key={key} 
+              <button
+                key={key}
                 onClick={() => scrollToSection(key)}
-                className="bg-transparent border-none cursor-pointer text-[11px] font-semibold tracking-[0.12em] uppercase text-[#E6EDF3] transition-colors duration-200 py-1 hover:text-[#4DA3FF]"
-                style={{ '--hover-color': accentColor } as React.CSSProperties}
+                className="relative bg-transparent border-none cursor-pointer text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors duration-200 py-1"
+                style={{ color: activeSection === key ? accentColor : '#E6EDF3' }}
                 onMouseEnter={(e) => e.currentTarget.style.color = accentColor}
-                onMouseLeave={(e) => e.currentTarget.style.color = '#E6EDF3'}
+                onMouseLeave={(e) => e.currentTarget.style.color = activeSection === key ? accentColor : '#E6EDF3'}
               >
                 {label}
+                {activeSection === key && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    className="absolute left-0 right-0 -bottom-1 h-[2px] rounded-full"
+                    style={{ background: accentColor }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
               </button>
             ))}
           </div>

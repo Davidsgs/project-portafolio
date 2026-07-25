@@ -17,7 +17,23 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [mounted, setMounted] = useState(true);
+  const [magnet, setMagnet] = useState({ x: 0, y: 0 });
+  const [ctaHover, setCtaHover] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const onCtaMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (window.innerWidth < 768) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setMagnet({
+      x: (e.clientX - r.left - r.width / 2) * 0.35,
+      y: (e.clientY - r.top - r.height / 2) * 0.35,
+    });
+  };
+
+  const onCtaLeave = () => {
+    setMagnet({ x: 0, y: 0 });
+    setCtaHover(false);
+  };
 
   useEffect(() => {
     if (videoLoaded) {
@@ -136,10 +152,14 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
         <FadeIn delay={0.5} className="flex gap-3.5 flex-wrap justify-center">
           <a
             href="#contact"
-            className="text-[#0B0F14] py-3.5 px-8 rounded-full border-none cursor-pointer text-[14px] font-bold tracking-[0.04em] font-poppins flex items-center gap-2 transition-all duration-200 no-underline hover:scale-105"
+            onMouseMove={onCtaMove}
+            onMouseEnter={() => setCtaHover(true)}
+            onMouseLeave={onCtaLeave}
+            className="text-[#0B0F14] py-3.5 px-8 rounded-full border-none cursor-pointer text-[14px] font-bold tracking-[0.04em] font-poppins flex items-center gap-2 transition-transform duration-200 ease-out no-underline"
             style={{
               background: accentColor,
-              boxShadow: `0 0 25px ${accentColor}30`
+              boxShadow: `0 0 25px ${accentColor}30`,
+              transform: `translate(${magnet.x}px, ${magnet.y}px) scale(${ctaHover ? 1.05 : 1})`
             }}
           >
             {dict.cta1}

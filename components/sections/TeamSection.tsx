@@ -52,12 +52,10 @@ export function TeamSection({ dict }: TeamSectionProps) {
           ))}
         </div>
 
-        {/* Mobile horizontal scroll */}
-        <div className="flex md:hidden gap-4 overflow-x-auto overflow-y-hidden snap-x snap-mandatory hide-scrollbar py-6 -my-6 px-1">
+        {/* Mobile stacked list */}
+        <div className="flex md:hidden flex-col gap-4">
           {members.map((m, i) => (
-            <div key={m.name} className="snap-start flex-[0_0_88vw] max-w-[360px] h-auto flex flex-col">
-              <TeamCard member={m} index={i} />
-            </div>
+            <TeamCard key={m.name} member={m} index={i} />
           ))}
         </div>
         

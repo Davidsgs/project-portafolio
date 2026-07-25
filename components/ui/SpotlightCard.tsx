@@ -95,11 +95,12 @@ export function SpotlightCard({ item, dimmed, onEnter, onLeave, radius = 12 }: S
       {/* Shimmer effect */}
       <div className="absolute inset-y-0 left-0 w-[40%] bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-[100%] -skew-x-[12deg] group-hover:animate-shimmer" />
       
-      <div 
-        className="relative z-10 w-[42px] h-[42px] rounded-xl flex items-center justify-center mb-5"
-        style={{ 
-          background: `${item.color}16`, 
-          boxShadow: `inset 0 0 0 1px ${item.color}28` 
+      <div
+        className="relative z-10 w-[42px] h-[42px] rounded-xl flex items-center justify-center mb-5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{
+          background: `${item.color}16`,
+          boxShadow: `inset 0 0 0 1px ${item.color}28`,
+          transform: glowing ? 'scale(1.12) rotate(-4deg)' : 'scale(1) rotate(0deg)'
         }}
       >
         <IconComponent size={17} strokeWidth={1.9} color={item.color} />

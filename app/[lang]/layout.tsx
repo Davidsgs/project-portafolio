@@ -38,6 +38,7 @@ export default async function RootLayout({
         <link rel="preload" href="/videos/logo-video-alt.webm" as="video" type="video/webm" fetchPriority="high" />
       </head>
       <body className={`${poppins.variable} ${spaceGrotesk.variable} bg-[#0B0F14] text-[#E6EDF3] font-body selection:bg-[#4DA3FF]/30 overflow-x-clip select-none`}>
+        <div className="noise-overlay" aria-hidden="true" />
         <div className="fixed inset-0 pointer-events-none z-[50] mix-blend-screen">
           <div className="nebula-glow bg-brand-purple w-[800px] h-[800px] -top-[200px] -left-[200px]"></div>
           <div className="nebula-glow bg-brand-blue w-[600px] h-[600px] top-[20%] -right-[100px]"></div>

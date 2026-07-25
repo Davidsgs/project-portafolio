@@ -77,6 +77,14 @@
       }
     ]
   },
+  "urgency": {
+    "eyebrow": "Mientras estás leyendo esto",
+    "slides": [
+      "Tu *competencia* te está ganando *clientes*.",
+      "Perdés un *cliente* por hacerlo *esperar* tanto.",
+      "Perdés *dinero* en una *suscripción* que no necesitás."
+    ]
+  },
   "portfolio": {
     "label": "TRABAJOS SELECCIONADOS",
     "title": "Creando Cosas Increíbles",
@@ -139,7 +147,7 @@
   },
   "contact": {
     "label": "HABLEMOS",
-    "title": "Construyamos algo juntos",
+    "title": "No permitas que eso siga sucediendo. Empezá a trabajar con nosotros.",
     "desc": "¿Tenés una visión que necesita ejecución? Escribinos y hablemos sobre cómo podemos llevar tu idea al siguiente nivel.",
     "location": "Remoto a Nivel Mundial",
     "name": "Nombre completo",

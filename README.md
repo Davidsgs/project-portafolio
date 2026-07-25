@@ -11,16 +11,18 @@ Welcome to the official repository for **Noster Labs**, a premium digital engine
 
 - **Next.js App Router**: Leveraging the latest React paradigms, including Server Components and optimized routing.
 - **Native i18n Support**: Full multi-language support (English and Spanish) via a custom dictionary implementation.
-- **Dynamic Animations**: Smooth, professional entry animations and scroll interactions, powered by custom CSS and React components.
+- **Dynamic Animations**: Smooth, professional entry animations and scroll interactions, powered by Framer Motion, custom CSS keyframes, and a Three.js/canvas hero backdrop.
+- **Scroll-Driven Urgency Section**: A full-viewport, pinned section that steps through pain-point statements as the user scrolls, with keyword highlights and glitch-style text effects.
 - **Custom Design System**: A meticulously crafted UI using Tailwind CSS, featuring glassmorphism, precise typography, and subtle radial gradients.
-- **WhatsApp Integration**: The contact form is seamlessly routed into a WhatsApp chat hook for immediate communication.
-- **Fully Responsive**: Flawless experience across mobile devices, tablets, and wide desktop screens.
+- **WhatsApp Integration**: The contact form and footer are routed into a WhatsApp chat hook for immediate communication.
+- **Fully Responsive**: Flawless experience across mobile devices, tablets, and wide desktop screens, with motion simplified on mobile where needed.
 
 ## 🛠 Tech Stack
 
-- **Framework**: [Next.js](https://nextjs.org/) (React)
+- **Framework**: [Next.js](https://nextjs.org/) (React, App Router)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Animation**: [Framer Motion](https://motion.dev/) & [Three.js](https://threejs.org/)
 - **Typography**: [Google Fonts](https://fonts.google.com/) (Poppins & Space Grotesk)
 - **Icons**: [Lucide React](https://lucide.dev/)
 

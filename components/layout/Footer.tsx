@@ -97,6 +97,14 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
           </span>
           <div className="flex gap-6">
             <a
+              href="https://wa.me/5491173650421"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors duration-200 no-underline"
+            >
+              WhatsApp
+            </a>
+            <a
               href="https://github.com/NosterLabs"
               target="_blank"
               rel="noopener noreferrer"

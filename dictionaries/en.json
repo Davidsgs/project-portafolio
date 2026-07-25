@@ -77,6 +77,14 @@
       }
     ]
   },
+  "urgency": {
+    "eyebrow": "While you're reading this",
+    "slides": [
+      "Your *competitors* are winning your *customers*.",
+      "You're losing *customers* by making them *wait* too long.",
+      "You're burning *money* on a *subscription* you don't need."
+    ]
+  },
   "portfolio": {
     "label": "SELECTED WORKS",
     "title": "Creating Digital Excellence",
@@ -139,7 +147,7 @@
   },
   "contact": {
     "label": "LET'S TALK",
-    "title": "Let's build something together.",
+    "title": "Don't let that keep happening. Start working with us.",
     "desc": "Do you have a vision that needs execution? Send us a message and let's talk about how we can take your idea to the next level.",
     "location": "Worldwide Remote",
     "name": "Full name",

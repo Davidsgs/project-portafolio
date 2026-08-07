@@ -3,18 +3,7 @@
 import { useRef, useState, useCallback } from 'react';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/utils';
-const SOCIAL_ICONS: Record<string, React.ReactNode> = {
-  twitter: (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  ),
-  behance: (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-      <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029H23.726zm-7.688-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-2.209 8.061zm-4.683-11.69v2.495h3.583c1.688 0 1.886-2.495-0-2.495H1.781zm0 5.309v2.87h3.744c2.024 0 1.866-2.87 0-2.87H1.781z" />
-    </svg>
-  ),
-};
+import { SOCIAL_ICONS } from '@/lib/socialIcons';
 
 interface TeamCardProps {
   member: {
@@ -27,9 +16,10 @@ interface TeamCardProps {
     links: Record<string, string>;
   };
   index: number;
+  onSelect?: () => void;
 }
 
-export function TeamCard({ member, index }: TeamCardProps) {
+export function TeamCard({ member, index, onSelect }: TeamCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const vis = useInView(ref, 0.1);
   const [hov, setHov] = useState(false);
@@ -65,8 +55,13 @@ export function TeamCard({ member, index }: TeamCardProps) {
       onTouchEnd={onLeaveCard}
     >
       <div
+        role="button"
+        tabIndex={0}
+        aria-haspopup="dialog"
+        onClick={onSelect}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect?.(); } }}
         className={cn(
-          "relative overflow-hidden flex flex-row h-full p-5 md:p-7 md:pb-6 rounded-[20px] bg-[#0E1218] border transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "relative overflow-hidden flex flex-row h-full p-5 md:p-7 md:pb-6 rounded-[20px] bg-[#0E1218] border transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer",
           hov ? "border-white/15 -translate-y-2" : "border-white/5 translate-y-0"
         )}
         style={{
@@ -135,6 +130,7 @@ export function TeamCard({ member, index }: TeamCardProps) {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 className="w-[28px] h-[28px] md:w-[30px] md:h-[30px] rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#E6EDF3] no-underline transition-all duration-200"
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = `${member.color}18`;

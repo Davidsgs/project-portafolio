@@ -10,12 +10,16 @@ interface UrgencySectionProps {
   accentColor?: string;
 }
 
+const SWIPE_THRESHOLD = 40;
+
 export function UrgencySection({ dict, accentColor = '#FF5C5C' }: UrgencySectionProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const slides = dict.slides;
 
+  // Vertical scroll pins the section and steps through slides — the single source of truth.
   useEffect(() => {
     let raf = 0;
 
@@ -42,6 +46,31 @@ export function UrgencySection({ dict, accentColor = '#FF5C5C' }: UrgencySection
     };
   }, [slides.length]);
 
+  // Mobile: a left/right swipe just scrolls the page to where that slide lives —
+  // the scroll listener above then picks up the new active index.
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (window.innerWidth >= 768) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(deltaX) < SWIPE_THRESHOLD) return;
+
+    const el = wrapperRef.current;
+    if (!el) return;
+    const pinDistance = el.offsetHeight - window.innerHeight;
+    if (pinDistance <= 0) return;
+
+    const targetIndex = deltaX < 0
+      ? Math.min(slides.length - 1, activeIndex + 1)
+      : Math.max(0, activeIndex - 1);
+    const wrapperTop = el.getBoundingClientRect().top + window.scrollY;
+    const targetProgress = (targetIndex + 0.5) / slides.length;
+
+    window.scrollTo({ top: wrapperTop + targetProgress * pinDistance, behavior: 'smooth' });
+  };
+
   return (
     <section
       id="urgency"
@@ -49,7 +78,11 @@ export function UrgencySection({ dict, accentColor = '#FF5C5C' }: UrgencySection
       className="relative z-10 bg-[#0B0F14] border-t border-white/5"
       style={{ height: `${slides.length * 100}vh` }}
     >
-      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden px-[clamp(20px,4vw,48px)]">
+      <div
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden px-[clamp(20px,4vw,48px)]"
+      >
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] blur-[140px] rounded-full pointer-events-none"
           style={{ background: `${accentColor}0d` }}
@@ -75,7 +108,7 @@ export function UrgencySection({ dict, accentColor = '#FF5C5C' }: UrgencySection
                   className="absolute inset-0 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   style={{
                     opacity: isActive ? 1 : 0,
-                    transform: `translateY(${offset * 48}px)`,
+                    transform: `translateX(${offset * 56}px)`,
                     pointerEvents: isActive ? 'auto' : 'none'
                   }}
                 >
@@ -105,15 +138,25 @@ export function UrgencySection({ dict, accentColor = '#FF5C5C' }: UrgencySection
           </div>
         </div>
 
-        {/* Scroll cue — only while on the first slide */}
+        {/* Scroll cue — desktop only, while on the first slide */}
         <div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none transition-opacity duration-500"
+          className="hidden md:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-2 pointer-events-none transition-opacity duration-500"
           style={{ opacity: activeIndex === 0 ? 0.3 : 0 }}
         >
           <span className="font-space-grotesk text-[9px] font-semibold tracking-[0.22em] uppercase">
             SCROLL
           </span>
           <div className="w-[1px] h-[32px] bg-gradient-to-b from-white/50 to-transparent" />
+        </div>
+
+        {/* Swipe cue — mobile only, while on the first slide */}
+        <div
+          className="flex md:hidden absolute bottom-10 left-1/2 -translate-x-1/2 items-center gap-2 pointer-events-none transition-opacity duration-500"
+          style={{ opacity: activeIndex === 0 ? 0.3 : 0 }}
+        >
+          <span className="font-space-grotesk text-[9px] font-semibold tracking-[0.22em] uppercase">
+            SWIPE ↔
+          </span>
         </div>
       </div>
     </section>

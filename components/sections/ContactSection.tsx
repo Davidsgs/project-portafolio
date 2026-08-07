@@ -22,6 +22,8 @@ export function ContactSection({
     { icon: Users, color: '#584DB4', text: dict.badge3 }
   ];
 
+  const titleParts = dict.title.split(/(\*[^*]+\*|_[^_]+_)/g).filter(Boolean);
+
   return (
     <section 
       id="contact" 
@@ -48,7 +50,15 @@ export function ContactSection({
               {dict.label}
             </span>
             <h2 className="text-[clamp(2.4rem,5vw,4rem)] font-black tracking-[-0.03em] leading-none text-[#E6EDF3] mb-7 text-balance">
-              {dict.title}
+              {titleParts.map((part, i) => {
+                if (part.startsWith('*') && part.endsWith('*')) {
+                  return <span key={i} style={{ color: '#FF5C5C' }}>{part.slice(1, -1)}</span>;
+                }
+                if (part.startsWith('_') && part.endsWith('_')) {
+                  return <span key={i} style={{ color: accentColor }}>{part.slice(1, -1)}</span>;
+                }
+                return part;
+              })}
             </h2>
             <p className="text-[16px] font-light text-[#E6EDF3] max-w-[420px] leading-[1.75] mb-12">
               {dict.desc}

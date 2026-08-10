@@ -78,10 +78,10 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
       />
       <div className="absolute bottom-0 left-0 w-full h-[120px] bg-gradient-to-t from-[#0B0F14] to-transparent z-[2] pointer-events-none" />
 
-      <div className="relative z-[2] w-full max-w-[1200px] mx-auto px-[clamp(20px,5vw,64px)] pt-[100px] pb-[60px] flex flex-col items-center">
+      <div className="relative z-[2] w-full max-w-[1200px] mx-auto px-[clamp(20px,5vw,64px)] pt-[clamp(56px,9vh,100px)] pb-[clamp(28px,7vh,60px)] flex flex-col items-center">
 
         {/* Eyebrow */}
-        <FadeIn delay={0.1} className="mb-6">
+        <FadeIn delay={0.1} className="mb-[clamp(0px,0.6vh,24px)]">
           <span className="inline-flex items-center gap-2.5 font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase text-[#E6EDF3] py-1.5 px-4 rounded-full border border-white/10 bg-white/5">
             <span
               className="w-1.5 h-1.5 rounded-full"
@@ -138,7 +138,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
         )}
 
         {/* Title */}
-        <div className="text-center mb-9 max-w-[640px]" style={{ marginTop: heroStyle === 'video' ? 24 : 24 }}>
+        <div className="text-center mb-[clamp(20px,4vh,36px)] max-w-[640px]" style={{ marginTop: heroStyle === 'video' ? 24 : 24 }}>
           <BlurReveal
             text={dict.body}
             as="h2"
@@ -174,7 +174,7 @@ export function HeroSection({ dict, accentColor = "#4DA3FF", heroStyle = 'text' 
         </FadeIn>
 
         {/* Scroll indicator */}
-        <div className="mt-[60px] flex flex-col items-center gap-2 opacity-30">
+        <div className="mt-[clamp(24px,6vh,60px)] flex flex-col items-center gap-2 opacity-30">
           <span className="font-space-grotesk text-[9px] font-semibold tracking-[0.22em] uppercase">
             SCROLL
           </span>

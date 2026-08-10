@@ -98,7 +98,7 @@ export function UrgencySection({ dict, accentColor = '#FF5C5C' }: UrgencySection
             </span>
           </FadeIn>
 
-          <div className="relative w-full min-h-[160px] md:min-h-[220px] flex items-center justify-center">
+          <div className="relative w-full min-h-[160px] md:min-h-[260px] flex items-center justify-center">
             {slides.map((slide, idx) => {
               const offset = idx - activeIndex;
               const isActive = offset === 0;

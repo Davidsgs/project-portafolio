@@ -115,7 +115,7 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex gap-8 items-center font-space-grotesk">
+          <div className="hidden lg:flex gap-8 items-center font-space-grotesk">
             {navLinks.map(([key, label]) => (
               <button
                 key={key}
@@ -148,8 +148,8 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
             </Link>
 
             {/* CTA */}
-            <button 
-              className="hidden md:block bg-[#4DA3FF] text-[#0B0F14] py-[9px] px-[22px] rounded-full border-none cursor-pointer text-[12px] font-bold tracking-[0.06em] font-poppins transition-all duration-200 hover:scale-105"
+            <button
+              className="hidden lg:block bg-[#4DA3FF] text-[#0B0F14] py-[9px] px-[22px] rounded-full border-none cursor-pointer text-[12px] font-bold tracking-[0.06em] font-poppins transition-all duration-200 hover:scale-105"
               style={{ background: accentColor }}
               onClick={() => scrollToSection('contact')}
               onMouseEnter={(e) => e.currentTarget.style.boxShadow = `0 0 22px ${accentColor}55`}
@@ -159,8 +159,8 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
             </button>
 
             {/* Hamburger */}
-            <button 
-              className="md:hidden bg-transparent border-none cursor-pointer flex flex-col gap-[5px] p-2 z-[60]"
+            <button
+              className="lg:hidden bg-transparent border-none cursor-pointer flex flex-col gap-[5px] p-2 z-[60]"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Menu"
             >
@@ -183,7 +183,7 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-0 top-0 bg-[#0B0F14]/98 backdrop-blur-[20px] z-[45] flex flex-col items-center justify-center gap-10 animate-[menu-slide_0.25s_cubic-bezier(0.16,1,0.3,1)_forwards]">
+        <div className="lg:hidden fixed inset-0 top-0 bg-[#0B0F14]/98 backdrop-blur-[20px] z-[45] flex flex-col items-center justify-center gap-10 animate-[menu-slide_0.25s_cubic-bezier(0.16,1,0.3,1)_forwards]">
           {navLinks.map(([key, label]) => (
             <button 
               key={key} 

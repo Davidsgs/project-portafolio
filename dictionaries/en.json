@@ -11,13 +11,13 @@
     "h1a": "The",
     "h1b": "Digital",
     "h1c": "Alchemists.",
-    "body": "We transform your idea into a functional digital product with the best experience.",
-    "cta1": "Let's start working",
-    "cta2": "View portfolio"
+    "body": "We turn your idea into a *digital product* that is fast, clear and ready to *grow*.",
+    "cta1": "Start my project",
+    "cta2": "See our work"
   },
   "services": {
     "label": "OUR SERVICES",
-    "title": "We drive your growth",
+    "title": "Everything you need to *grow*",
     "viewMore": "View all services",
     "viewLess": "View less",
     "items": [
@@ -25,69 +25,90 @@
         "icon": "drafting-compass",
         "color": "#4DA3FF",
         "title": "Product Design",
-        "desc": "Zero to validated product. We create products focused on traction from day one."
+        "desc": "From idea to a *validated* product with *traction* from day one."
       },
       {
         "icon": "handshake",
         "color": "#00D1B2",
         "title": "Tech Partner",
-        "desc": "Strategic extension of your team. We prioritize and execute technology aligned with your growth."
+        "desc": "We act as *part of your team*: we prioritize and ship what drives growth."
       },
       {
         "icon": "code-2",
         "color": "#584DB4",
         "title": "Custom Web & Apps",
-        "desc": "High-performance platforms built to scale. Fast, custom, ready for real demand."
+        "desc": "*Fast*, *scalable* platforms built around your needs."
       },
       {
         "icon": "bot",
         "color": "#584DB4",
         "title": "AI Automation",
-        "desc": "Less manual work. AI systems designed to optimize operations and scale efficiency."
+        "desc": "Less manual work. *AI* that *streamlines* your operations."
       },
       {
         "icon": "monitor-cog",
         "color": "#4DA3FF",
         "title": "Internal Systems",
-        "desc": "Simplify your operations. Custom systems that bring visibility, control and speed."
+        "desc": "Internal tools with full *visibility* and *control*."
       },
       {
         "icon": "sparkles",
         "color": "#00D1B2",
         "title": "Brand Design",
-        "desc": "Modern identities that stand out and connect. Designed to generate real impact."
+        "desc": "*Modern* identities that stand out and *connect*."
       },
       {
         "icon": "refresh-cw",
         "color": "#00D1B2",
         "title": "Maintenance & Evolution",
-        "desc": "Keep your product at its best. Migrations, updates and continuous improvements."
+        "desc": "Updates, migrations and improvements *without friction*."
       },
       {
         "icon": "shield-check",
         "color": "#584DB4",
         "title": "Security",
-        "desc": "Protect your product and users. Audits to detect risks and strengthen your systems."
+        "desc": "*Audits* that catch risks and *protect* your users."
       },
       {
         "icon": "chart-line",
         "color": "#4DA3FF",
         "title": "Growth Technology",
-        "desc": "Marketing, data and tech in one growth engine. Measurable, scalable, repeatable."
+        "desc": "Marketing, data and tech in one *growth engine*."
       }
     ]
   },
   "urgency": {
     "eyebrow": "While you're reading this",
-    "slides": [
-      "Your *competitors* are winning your *customers*.",
-      "You're losing *customers* by making them *wait* too long.",
-      "You're burning *money* on a *subscription* you don't need."
-    ]
+    "title": "How a client gets *lost*",
+    "steps": [
+      {
+        "time": "00:00",
+        "title": "They find you",
+        "desc": "They search for what you offer and land on your site. *Ready to buy.*"
+      },
+      {
+        "time": "+4 sec",
+        "title": "Your site is slow",
+        "desc": "The page won’t load. *More than half* leave after 3 seconds."
+      },
+      {
+        "time": "+3 hours",
+        "title": "No one replies",
+        "desc": "They send a question and *get no answer*. Interest fades."
+      },
+      {
+        "time": "+1 day",
+        "title": "They buy from a competitor",
+        "desc": "They found someone *faster*. That client is gone for good."
+      }
+    ],
+    "breakTitle": "Let's break the *chain*.",
+    "breakDesc": "*Fast* websites, *automated* replies and systems that work for you *24/7*.",
+    "cta": "Fix it for me"
   },
   "portfolio": {
     "label": "SELECTED WORKS",
-    "title": "Creating Digital Excellence",
+    "title": "Real projects, *real results*",
     "marqueeWords": [
       "CREATIVITY",
       "TECHNOLOGY",
@@ -102,35 +123,35 @@
       {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",
-        "desc": "Modern landing page for a company in the drilling services sector, focused on user conversion.",
+        "desc": "Landing page for a drilling services company, built to *turn visits into clients*.",
         "link": "https://www.pasoluciones.com.ar",
         "img": "/images/portfolio/pasoluciones.webp"
       },
       {
         "title": "Luz Masoterapeuta",
         "cat": "Landing Page · 2026",
-        "desc": "Modern landing page for a company in the massage therapy and holistic training.",
+        "desc": "Landing page for massage therapy and *holistic training*.",
         "link": "https://luzmasoterapeuta.com/",
         "img": "/images/portfolio/luzmasoterapeuta.webp"
       },
       {
         "title": "Aventurate Más",
         "cat": "Landing Page · 2026",
-        "desc": "Modern landing page for a personal coaching startup.",
+        "desc": "Landing page for a *personal coaching* business.",
         "img": "/images/portfolio/aventurate-mas.webp",
         "link": "https://aventuratemas.com/"
       },
       {
         "title": "Cuentas Claras",
         "cat": "Web App · 2025",
-        "desc": "Progressive Web App for managing and splitting shared group expenses.",
+        "desc": "Web app (PWA) to *split expenses* with friends.",
         "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
         "img": "/images/portfolio/cuentas-claras.webp"
       },
       {
         "title": "Your Project Here",
         "cat": "This spot is yours.",
-        "desc": "Join our partners and build your next application with us.",
+        "desc": "Your next app could be here. *Let’s build it together.*",
         "img": "/images/portfolio/your-app.webp",
         "placeholder": true
       }
@@ -138,26 +159,26 @@
   },
   "about": {
     "label": "OUR IDENTITY",
-    "title1": "Your business doesn't need another vendor:",
+    "title1": "Your business doesn't need another vendor.",
     "title2": "It needs someone who gets it.",
-    "p1": "Understanding a business means more than reading a brief. It means getting involved, asking the hard questions, and owning the outcome like it's our own.",
-    "p2": "We're a small, direct team — no middlemen. We cover brand, software, design, and AI, working fully remote with clients worldwide. We get to the core of what you need, and we build it.",
+    "p1": "We *get involved*, ask the hard questions and own the outcome *like it’s our own*.",
+    "p2": "A *small, direct* team, no middlemen. Brand, software, design and AI, *fully remote* for clients worldwide.",
     "stat3": "YEARS OF EXPERIENCE",
     "cta": "Learn our process"
   },
   "contact": {
     "label": "LET'S TALK",
-    "title": "Don't let that keep *happening*. Start _working with us_.",
-    "desc": "Do you have a vision that needs execution? Send us a message and let's talk about how we can take your idea to the next level.",
+    "title": "Don't let it keep *happening*. _Let's talk today._",
+    "desc": "Tell us your idea and we’ll show you *how to take it to the next level*.",
     "location": "Worldwide Remote",
     "name": "Full name",
     "email": "Email address",
     "message": "Tell us about your project",
-    "placeholder": "Write here your questions or project details...",
+    "placeholder": "Your idea, timeline or questions…",
     "send": "Send Message",
-    "badge1": "Response within 24 business hours",
-    "badge2": "Confidentiality from the first minute",
-    "badge3": "Team with experience"
+    "badge1": "Reply within 24 business hours",
+    "badge2": "Full confidentiality",
+    "badge3": "Experienced team"
   },
   "footer": {
     "tagline": "The Digital Alchemists",
@@ -191,12 +212,12 @@
   "team": {
     "label": "OUR TEAM",
     "title": "The ones who make the magic.",
-    "body": "A globally distributed team of specialized freelancers, united by a passion for building extraordinary products.",
+    "body": "Specialists spread across the world, united by building *extraordinary products*.",
     "members": [
       {
         "name": "David García",
         "role": "Founder & Product Engineer",
-        "bio": "Founder of Noster Labs, expert in digital product development with cutting-edge technologies.",
+        "bio": "Founder. Designs and builds *digital products* with cutting-edge tech.",
         "avatar": "DG",
         "image": "/images/team/david.webp",
         "color": "#4DA3FF",
@@ -208,7 +229,7 @@
       {
         "name": "Rocio Gomez",
         "role": "Digital Brand & Social Media Strategist",
-        "bio": "Specialist in boosting brand digital presence through content, community, and social media strategies.",
+        "bio": "Grows brands through *content strategy*, community and social media.",
         "avatar": "RG",
         "image": "/images/team/rocio.webp",
         "color": "#4DA3FF",
@@ -219,7 +240,7 @@
       {
         "name": "Jonathan Gutiérrez",
         "role": "Sales & Client Relations",
-        "bio": "Responsible for generating opportunities and building strong business relationships with clients worldwide.",
+        "bio": "Opens opportunities and builds solid *client relationships*.",
         "avatar": "JG",
         "image": "/images/team/jonathan.webp",
         "color": "#4DA3FF",

@@ -1,10 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { X } from 'lucide-react';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
+import { Rich } from '@/components/ui/Rich';
+import Image from 'next/image';
 
 interface TeamMember {
   name: string;
@@ -21,6 +23,8 @@ interface TeamMemberModalProps {
   onClose: () => void;
 }
 
+const emptySubscribe = () => () => {};
+
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const contentVariants: Variants = {
@@ -35,9 +39,7 @@ const itemVariants: Variants = {
 
 export function TeamMemberModal({ member, onClose }: TeamMemberModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   useEffect(() => {
     if (!member) return;
@@ -65,27 +67,30 @@ export function TeamMemberModal({ member, onClose }: TeamMemberModalProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="team-modal-name"
-          className="fixed inset-0 z-[200] bg-[#0B0F14] overflow-y-auto md:overflow-hidden overscroll-contain"
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.35, ease: EASE }}
+          className="fixed inset-0 z-[200] glass-strong overflow-y-auto md:overflow-hidden overscroll-contain"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.2 } }}
+          transition={{ duration: 0.3, ease: EASE }}
           onClick={onClose}
         >
-          <div className="relative min-h-full md:h-full flex flex-col md:flex-row">
+          <motion.div
+            className="relative min-h-full md:h-full flex flex-col md:flex-row"
+            initial={{ scale: 0.97, filter: 'blur(8px)' }}
+            animate={{ scale: 1, filter: 'blur(0px)' }}
+            exit={{ scale: 0.98, filter: 'blur(4px)' }}
+            transition={{ duration: 0.35, ease: EASE }}
+          >
             {/* Photo */}
             <div className="relative w-full h-[42vh] md:h-full md:w-1/2 shrink-0 overflow-hidden">
-              <img
+              <Image
                 src={member.image || '/images/team/default.webp'}
                 alt={member.name}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  if (e.currentTarget.src.indexOf('/images/team/default.webp') === -1) {
-                    e.currentTarget.src = '/images/team/default.webp';
-                  }
-                }}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#0B0F14] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#0B0F14]/90 via-transparent to-transparent" />
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{ background: `radial-gradient(ellipse at 20% 0%, ${member.color}30, transparent 60%)` }}
@@ -129,9 +134,9 @@ export function TeamMemberModal({ member, onClose }: TeamMemberModalProps) {
 
                 <motion.p
                   variants={itemVariants}
-                  className="text-[17px] md:text-[21px] font-light text-[#E6EDF3] leading-[1.7] mb-10 text-balance"
+                  className="text-[18px] md:text-[22px] font-normal text-[#E6EDF3]/85 leading-[1.6] mb-10 text-balance"
                 >
-                  {member.bio}
+                  <Rich text={member.bio} />
                 </motion.p>
 
                 {Object.keys(member.links).length > 0 && (
@@ -142,19 +147,10 @@ export function TeamMemberModal({ member, onClose }: TeamMemberModalProps) {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-[13px] font-medium text-[#E6EDF3] capitalize no-underline transition-all duration-200"
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.background = `${member.color}18`;
-                          e.currentTarget.style.borderColor = `${member.color}40`;
-                          e.currentTarget.style.color = member.color;
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.background = 'rgba(230,237,243,0.04)';
-                          e.currentTarget.style.borderColor = 'rgba(230,237,243,0.08)';
-                          e.currentTarget.style.color = '#E6EDF3';
-                        }}
+                        style={{ '--c': member.color } as React.CSSProperties}
+                        className="flex items-center gap-2 px-4 py-2.5 rounded-full glass-chip text-[13px] font-medium text-[#E6EDF3] capitalize no-underline transition-colors duration-200 active:scale-[0.97] hover:text-[var(--c)] hover:border-[color-mix(in_srgb,var(--c)_45%,transparent)] hover:bg-[color-mix(in_srgb,var(--c)_14%,transparent)]"
                       >
-                        {SOCIAL_ICONS[platform] || <span className="text-[9px] font-bold">{platform[0].toUpperCase()}</span>}
+                        {SOCIAL_ICONS[platform] || <span className="text-[11px] font-bold">{platform[0].toUpperCase()}</span>}
                         {platform}
                       </a>
                     ))}
@@ -162,16 +158,17 @@ export function TeamMemberModal({ member, onClose }: TeamMemberModalProps) {
                 )}
               </motion.div>
             </div>
+          </motion.div>
 
-            <button
-              ref={closeRef}
-              onClick={onClose}
-              aria-label="Cerrar"
-              className="fixed top-5 right-5 md:top-7 md:right-7 z-10 w-10 h-10 rounded-full bg-[#0B0F14]/70 backdrop-blur-md border border-white/15 flex items-center justify-center text-[#E6EDF3] transition-colors duration-200 hover:bg-[#0B0F14]/90 hover:border-white/30"
-            >
-              <X size={18} />
-            </button>
-          </div>
+          {/* Outside the scaled/filtered layer: `fixed` would otherwise anchor to it */}
+          <button
+            ref={closeRef}
+            onClick={onClose}
+            aria-label="Cerrar"
+            className="btn-glass glass-chip fixed top-5 right-5 md:top-7 md:right-7 z-10 w-11 h-11 cursor-pointer"
+          >
+            <X size={18} />
+          </button>
         </motion.div>
       )}
     </AnimatePresence>,

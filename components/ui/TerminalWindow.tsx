@@ -38,8 +38,8 @@ export function TerminalWindow({ accent = '#4DA3FF', teal = '#00D1B2' }: Termina
   const [displayLines, setDisplayLines] = useState<{ text: string; color: LineColor }[]>([]);
   const [typingText, setTypingText] = useState('');
   const [typingColor, setTypingColor] = useState<LineColor>('accent');
-  const [cursorOn, setCursorOn] = useState(true);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const resolveColor = (key: LineColor): string => {
     if (key === 'accent') return accent;
@@ -48,21 +48,29 @@ export function TerminalWindow({ accent = '#4DA3FF', teal = '#00D1B2' }: Termina
     return '#E6EDF3';
   };
 
-  // Blinking cursor
-  useEffect(() => {
-    const t = setInterval(() => setCursorOn((v) => !v), 530);
-    return () => clearInterval(t);
-  }, []);
-
   // Auto-scroll
   useEffect(() => {
     const el = bodyRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [displayLines, typingText]);
 
-  // Typewriter loop
+  // Typewriter loop. Every wait also blocks while the terminal is off-screen, so it stops
+  // re-rendering once scrolled past instead of typing forever in the background.
   useEffect(() => {
     let dead = false;
+    let visible = false;
+    let wake: (() => void) | null = null;
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) wake?.();
+    });
+    if (rootRef.current) io.observe(rootRef.current);
+
+    const pause = async (ms: number) => {
+      await sleep(ms);
+      while (!visible && !dead) await new Promise<void>((r) => { wake = r; });
+    };
 
     const run = async () => {
       while (!dead) {
@@ -74,7 +82,7 @@ export function TerminalWindow({ accent = '#4DA3FF', teal = '#00D1B2' }: Termina
           setTypingColor(line.color);
 
           if (!line.typing || line.text === '') {
-            await sleep(line.text === '' ? 100 : 160);
+            await pause(line.text === '' ? 100 : 160);
             if (dead) return;
             setDisplayLines((prev) => [...prev, { text: line.text, color: line.color }]);
           } else {
@@ -84,53 +92,51 @@ export function TerminalWindow({ accent = '#4DA3FF', teal = '#00D1B2' }: Termina
               const delay = line.color === 'accent'
                 ? 42 + Math.random() * 38
                 : 22 + Math.random() * 18;
-              await sleep(delay);
+              await pause(delay);
             }
-            await sleep(90);
+            await pause(90);
             if (dead) return;
             setDisplayLines((prev) => [...prev, { text: line.text, color: line.color }]);
             setTypingText('');
           }
         }
 
-        await sleep(2800);
+        await pause(2800);
         if (dead) return;
         // Fade clear effect: remove lines one by one
         for (let i = 0; i < SCRIPT.length; i++) {
           if (dead) return;
           setDisplayLines((prev) => prev.slice(1));
-          await sleep(30);
+          await pause(30);
         }
         setTypingText('');
-        await sleep(400);
+        await pause(400);
       }
     };
 
     run();
-    return () => { dead = true; };
+    return () => { dead = true; wake?.(); io.disconnect(); };
   }, []);
 
   return (
-    <div className="relative w-full max-w-[500px]">
+    <div ref={rootRef} className="relative w-full max-w-[500px]">
       {/* Ambient glow */}
       <div
-        className="absolute -inset-6 rounded-3xl blur-3xl opacity-20 pointer-events-none"
+        className="absolute -inset-6 rounded-3xl opacity-20 pointer-events-none"
         style={{ background: `radial-gradient(ellipse at 40% 60%, ${accent}, transparent 70%)` }}
       />
 
       {/* Window chrome */}
       <div
-        className="relative rounded-2xl overflow-hidden border border-white/[0.07]"
-        style={{
-          boxShadow: `0 0 0 1px rgba(255,255,255,0.04), 0 32px 80px rgba(0,0,0,0.6), 0 0 60px ${accent}15`,
-        }}
+        className="glass prism-edge relative rounded-[22px] overflow-hidden"
+        style={{ boxShadow: `inset 0 1px 0 rgba(150,200,255,0.12), 0 40px 100px -30px rgba(0,0,0,0.8), 0 0 80px -20px ${accent}40` }}
       >
         {/* Title bar */}
-        <div className="relative flex items-center gap-[6px] px-4 py-[11px] bg-[#161B22] border-b border-white/[0.05]">
+        <div className="relative flex items-center gap-[6px] px-4 py-[11px] bg-white/[0.03] border-b border-white/[0.06]">
           <div className="w-[11px] h-[11px] rounded-full bg-[#FF5F57]" />
           <div className="w-[11px] h-[11px] rounded-full bg-[#FFBD2E]" />
           <div className="w-[11px] h-[11px] rounded-full bg-[#28C840]" />
-          <span className="absolute left-1/2 -translate-x-1/2 font-space-grotesk text-[11px] tracking-[0.14em] text-white/20 select-none">
+          <span className="absolute left-1/2 -translate-x-1/2 font-space-grotesk text-[11px] tracking-[0.14em] text-white/45 select-none">
             noster-cli — bash
           </span>
         </div>
@@ -138,7 +144,7 @@ export function TerminalWindow({ accent = '#4DA3FF', teal = '#00D1B2' }: Termina
         {/* Terminal body */}
         <div
           ref={bodyRef}
-          className="relative bg-[#0D1117] px-5 pt-4 pb-5 font-mono text-[12.5px] leading-[1.85] h-[310px] overflow-y-auto"
+          className="relative bg-[#0B0F14]/55 px-5 pt-4 pb-5 font-mono text-[12.5px] leading-[1.85] h-[310px] overflow-y-auto"
           style={{ scrollbarWidth: 'none' }}
         >
           {/* Scanlines */}
@@ -162,27 +168,23 @@ export function TerminalWindow({ accent = '#4DA3FF', teal = '#00D1B2' }: Termina
             <div style={{ color: resolveColor(typingColor) }}>
               {typingText}
               <span
-                className="inline-block w-[2px] h-[0.85em] align-middle ml-px rounded-sm"
-                style={{
-                  background: accent,
-                  opacity: cursorOn ? 1 : 0,
-                  transition: 'opacity 0.07s',
-                }}
+                className="inline-block w-[2px] h-[0.85em] align-middle ml-px rounded-sm animate-[caret_1.06s_step-end_infinite]"
+                style={{ background: accent }}
               />
             </div>
           </div>
         </div>
 
         {/* Bottom status bar */}
-        <div className="flex items-center gap-3 px-4 py-[7px] bg-[#161B22] border-t border-white/[0.05]">
+        <div className="flex items-center gap-3 px-4 py-[7px] bg-white/[0.03] border-t border-white/[0.06]">
           <span
             className="w-[6px] h-[6px] rounded-full animate-pulse"
             style={{ background: teal }}
           />
-          <span className="font-space-grotesk text-[10px] tracking-widest text-white/20 uppercase">
+          <span className="font-space-grotesk text-[11px] tracking-widest text-white/55 uppercase">
             connected
           </span>
-          <span className="ml-auto font-space-grotesk text-[10px] text-white/15">
+          <span className="ml-auto font-space-grotesk text-[11px] text-white/40">
             v2.1.0
           </span>
         </div>

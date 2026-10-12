@@ -1,163 +1,153 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useMotionValueEvent, useScroll } from 'framer-motion';
+import { Search, Timer, MessageCircle, UserX, Scissors, ArrowRight } from 'lucide-react';
 import type { Dictionary } from '@/types';
 import { FadeIn } from '@/components/ui/FadeIn';
-import { GlitchText } from '@/components/ui/GlitchText';
+import { Rich } from '@/components/ui/Rich';
+import { TimeRings } from '@/components/ui/Backdrops';
+import { cn } from '@/lib/utils';
 
 interface UrgencySectionProps {
   dict: Dictionary['urgency'];
-  accentColor?: string;
 }
 
-const SWIPE_THRESHOLD = 40;
+// Step 1 is the neutral "they found you" moment; every step after it is a loss.
+const ICONS = [Search, Timer, MessageCircle, UserX];
+const COLORS = ['#4DA3FF', '#FF5C5C', '#FF5C5C', '#FF5C5C'];
 
-export function UrgencySection({ dict, accentColor = '#FF5C5C' }: UrgencySectionProps) {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const touchStartX = useRef(0);
-  const [activeIndex, setActiveIndex] = useState(0);
+export function UrgencySection({ dict }: UrgencySectionProps) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const steps = dict.steps;
+  const [lit, setLit] = useState(0);
 
-  const slides = dict.slides;
+  // Steps light up one by one as the timeline crosses the viewport.
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 80%', 'end 55%'] });
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    setLit(p <= 0 ? 0 : Math.min(steps.length, Math.floor(p * steps.length) + 1));
+  });
 
-  // Vertical scroll pins the section and steps through slides — the single source of truth.
-  useEffect(() => {
-    let raf = 0;
-
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = wrapperRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const pinDistance = rect.height - vh;
-        if (pinDistance <= 0) return;
-        const progressed = Math.min(Math.max(-rect.top, 0), pinDistance);
-        const idx = Math.min(slides.length - 1, Math.floor((progressed / pinDistance) * slides.length));
-        setActiveIndex(idx);
-      });
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, [slides.length]);
-
-  // Mobile: a left/right swipe just scrolls the page to where that slide lives —
-  // the scroll listener above then picks up the new active index.
-  const onTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const onTouchEnd = (e: React.TouchEvent) => {
-    if (window.innerWidth >= 768) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(deltaX) < SWIPE_THRESHOLD) return;
-
-    const el = wrapperRef.current;
-    if (!el) return;
-    const pinDistance = el.offsetHeight - window.innerHeight;
-    if (pinDistance <= 0) return;
-
-    const targetIndex = deltaX < 0
-      ? Math.min(slides.length - 1, activeIndex + 1)
-      : Math.max(0, activeIndex - 1);
-    const wrapperTop = el.getBoundingClientRect().top + window.scrollY;
-    const targetProgress = (targetIndex + 0.5) / slides.length;
-
-    window.scrollTo({ top: wrapperTop + targetProgress * pinDistance, behavior: 'smooth' });
-  };
+  const done = lit === steps.length;
 
   return (
-    <section
-      id="urgency"
-      ref={wrapperRef}
-      className="relative z-10 bg-[#0B0F14] border-t border-white/5"
-      style={{ height: `${slides.length * 100}vh` }}
-    >
-      <div
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-        className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden px-[clamp(20px,4vw,48px)]"
-      >
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] blur-[140px] rounded-full pointer-events-none"
-          style={{ background: `${accentColor}0d` }}
-        />
+    <section id="urgency" className="relative z-10 py-28 md:py-36 overflow-hidden">
+      <TimeRings />
 
-        <div className="relative z-10 w-full max-w-[1100px] flex flex-col items-center gap-10 md:gap-14">
-          <FadeIn className="shrink-0">
-            <span className="font-space-grotesk text-[19px] md:text-[28px] font-bold tracking-[0.06em] uppercase text-[#E6EDF3] inline-flex items-baseline gap-1">
+      <div className="relative max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
+        {/* Header */}
+        <div className="flex flex-col items-center text-center gap-5 mb-16 md:mb-20">
+          <FadeIn>
+            <span className="t-label glass-chip inline-flex items-center gap-2 rounded-full py-2 px-4 text-[#E6EDF3]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5C5C] animate-pulse-dot" />
               {dict.eyebrow}
-              <span className="ellipsis-dot">.</span>
-              <span className="ellipsis-dot">.</span>
-              <span className="ellipsis-dot">.</span>
+              <span className="inline-flex">
+                <span className="ellipsis-dot">.</span>
+                <span className="ellipsis-dot">.</span>
+                <span className="ellipsis-dot">.</span>
+              </span>
             </span>
           </FadeIn>
+          <FadeIn delay={0.08}>
+            <h2 className="t-h2 text-[clamp(2.2rem,5vw,4rem)]">
+              <Rich text={dict.title} tone="danger" />
+            </h2>
+          </FadeIn>
+        </div>
 
-          <div className="relative w-full min-h-[160px] md:min-h-[260px] flex items-center justify-center">
-            {slides.map((slide, idx) => {
-              const offset = idx - activeIndex;
-              const isActive = offset === 0;
-              return (
+        {/* Timeline */}
+        <ol ref={listRef} className="relative grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6">
+          {/* Desktop rail: runs between the first and last node centers */}
+          <div className="hidden md:block absolute top-7 left-[12.5%] right-[12.5%] h-px bg-white/10" aria-hidden="true">
+            <div
+              className="absolute inset-0 origin-left bg-gradient-to-r from-[#4DA3FF] via-[#FF5C5C] to-[#FF5C5C] transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]"
+              style={{ transform: `scaleX(${Math.max(0, lit - 1) / (steps.length - 1)})` }}
+            />
+          </div>
+
+          {steps.map((step, i) => {
+            const Icon = ICONS[i];
+            const color = COLORS[i];
+            const on = i < lit;
+            return (
+              <li key={i} className="relative flex md:flex-col items-start md:items-center gap-5 md:gap-0 md:text-center">
+                {/* Mobile rail segment down to the next node */}
+                {i < steps.length - 1 && (
+                  <div className="md:hidden absolute left-7 top-14 -bottom-10 w-px bg-white/10" aria-hidden="true">
+                    <div
+                      className="absolute inset-0 origin-top bg-[#FF5C5C] transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                      style={{ transform: `scaleY(${i < lit - 1 ? 1 : 0})` }}
+                    />
+                  </div>
+                )}
+
                 <div
-                  key={idx}
-                  className="absolute inset-0 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  style={{
-                    opacity: isActive ? 1 : 0,
-                    transform: `translateX(${offset * 56}px)`,
-                    pointerEvents: isActive ? 'auto' : 'none'
-                  }}
+                  className={cn(
+                    'relative z-10 shrink-0 w-14 h-14 rounded-full flex items-center justify-center border transition-[background-color,border-color,box-shadow,scale] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]',
+                    on ? 'scale-100' : 'scale-90 glass-chip'
+                  )}
+                  style={on ? {
+                    background: `color-mix(in srgb, ${color} 16%, #0B0F14)`,
+                    borderColor: `${color}99`,
+                    boxShadow: `0 0 0 6px ${color}14, 0 0 32px ${color}55`,
+                  } : undefined}
                 >
-                  <h3 className="text-center max-w-[900px] mx-auto text-[clamp(1.8rem,5vw,4rem)] font-black tracking-[-0.02em] leading-[1.15] text-[#E6EDF3] text-balance">
-                    {isActive ? (
-                      <GlitchText key={idx} text={slide} highlightColor="#4DA3FF" />
-                    ) : (
-                      slide.replace(/\*/g, '')
-                    )}
-                  </h3>
+                  <Icon size={22} strokeWidth={1.8} color={on ? color : 'rgba(230,237,243,0.55)'} className="transition-colors duration-500" />
                 </div>
-              );
-            })}
+
+                <div className="md:mt-6 md:px-2 pt-1 md:pt-0">
+                  <span
+                    className={cn(
+                      't-label inline-block rounded-full px-2.5 py-1 mb-3 tabular-nums transition-colors duration-500',
+                      on ? 'text-[#0B0F14]' : 'text-[#E6EDF3]/70 bg-white/[0.06]'
+                    )}
+                    style={on ? { background: color } : undefined}
+                  >
+                    {step.time}
+                  </span>
+                  <h3 className={cn('text-[19px] font-semibold tracking-[-0.015em] mb-2 transition-colors duration-500', on ? 'text-[#F2F6FA]' : 'text-[#F2F6FA]/70')}>
+                    {step.title}
+                  </h3>
+                  <p className="t-body max-w-[280px] md:mx-auto">
+                    <Rich text={step.desc} />
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        {/* Resolution: the chain gets cut */}
+        <FadeIn className="mt-16 md:mt-20">
+          <div
+            className={cn(
+              'glass prism-edge relative rounded-[28px] p-7 md:p-10 flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10 transition-shadow duration-700',
+              done && 'shadow-[0_0_80px_-20px_rgba(0,209,178,0.45)]'
+            )}
+          >
+            <div
+              className={cn(
+                'shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]',
+                done ? 'rotate-0' : '-rotate-45'
+              )}
+              style={{ background: 'linear-gradient(135deg, rgba(0,209,178,0.3), rgba(77,163,255,0.15))', boxShadow: 'inset 0 0 0 1px rgba(0,209,178,0.45)' }}
+            >
+              <Scissors size={22} color="#00D1B2" strokeWidth={1.8} />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] font-bold tracking-[-0.03em] leading-tight text-[#F2F6FA] mb-2">
+                <Rich text={dict.breakTitle} tone="teal" />
+              </h3>
+              <p className="t-lead max-w-[560px]">
+                <Rich text={dict.breakDesc} />
+              </p>
+            </div>
+            <a href="#contact" className="btn-prism h-[52px] px-7 text-[15px] no-underline shrink-0 w-full md:w-auto">
+              {dict.cta}
+              <ArrowRight size={17} />
+            </a>
           </div>
-
-          <div className="shrink-0 flex justify-center gap-2.5">
-            {slides.map((_, idx) => (
-              <span
-                key={idx}
-                className="h-[3px] rounded-full transition-all duration-300"
-                style={{
-                  width: idx === activeIndex ? 28 : 8,
-                  background: idx === activeIndex ? accentColor : 'rgba(230,237,243,0.15)'
-                }}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Scroll cue — desktop only, while on the first slide */}
-        <div
-          className="hidden md:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-2 pointer-events-none transition-opacity duration-500"
-          style={{ opacity: activeIndex === 0 ? 0.3 : 0 }}
-        >
-          <span className="font-space-grotesk text-[9px] font-semibold tracking-[0.22em] uppercase">
-            SCROLL
-          </span>
-          <div className="w-[1px] h-[32px] bg-gradient-to-b from-white/50 to-transparent" />
-        </div>
-
-        {/* Swipe cue — mobile only, while on the first slide */}
-        <div
-          className="flex md:hidden absolute bottom-10 left-1/2 -translate-x-1/2 items-center gap-2 pointer-events-none transition-opacity duration-500"
-          style={{ opacity: activeIndex === 0 ? 0.3 : 0 }}
-        >
-          <span className="font-space-grotesk text-[9px] font-semibold tracking-[0.22em] uppercase">
-            SWIPE ↔
-          </span>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

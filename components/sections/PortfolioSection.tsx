@@ -3,24 +3,16 @@
 import { useState } from 'react';
 import type { Dictionary } from '@/types';
 import { PortfolioCard } from '@/components/ui/PortfolioCard';
-import { FadeIn } from '@/components/ui/FadeIn';
+import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { BeamSweep } from '@/components/ui/Backdrops';
 
 interface PortfolioSectionProps {
   dict: Dictionary['portfolio'];
-  tealColor?: string;
-  accentColor?: string;
-  cardRadius?: number;
-  showMarquee?: boolean;
 }
 
-export function PortfolioSection({
-  dict,
-  tealColor = "#00D1B2",
-  accentColor = "#4DA3FF",
-  cardRadius = 12,
-  showMarquee = true
-}: PortfolioSectionProps) {
+export function PortfolioSection({ dict }: PortfolioSectionProps) {
   const [idx, setIdx] = useState(0);
 
   const items = dict.items;
@@ -32,98 +24,93 @@ export function PortfolioSection({
   const marqueeWords = dict.marqueeWords;
 
   return (
-    <section
-      id="portfolio"
-      className="relative z-10 py-[100px] overflow-hidden bg-[#0B0F14]"
-    >
-      <div className="max-w-[1440px] mx-auto px-[clamp(20px,4vw,48px)]">
-        <div className="flex flex-col items-center gap-3.5 mb-12">
-          <FadeIn>
-            <span
-              className="font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase"
-              style={{ color: tealColor }}
-            >
-              {dict.label}
-            </span>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h2 className="text-[clamp(2rem,4vw,3rem)] font-black tracking-[-0.02em] leading-[1.05] text-[#E6EDF3] text-center">
-              {dict.title}
-            </h2>
-          </FadeIn>
-        </div>
+    <section id="portfolio" className="relative z-10 py-28 md:py-36 overflow-hidden">
+      <BeamSweep />
+
+      <div className="relative max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
+        <SectionHeader label={dict.label} title={dict.title} index="03" />
 
         {/* Desktop carousel */}
         <div className="relative hidden md:block">
-          {idx > 0 && (
-            <button
-              onClick={prev}
-              className="absolute left-[-28px] top-[40%] -translate-y-1/2 z-[5] w-[44px] h-[44px] bg-[#0E1218] border border-white/10 rounded-full cursor-pointer text-[#E6EDF3] flex items-center justify-center transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:bg-white/5 hover:border-white/25"
-            >
-              <ChevronLeft size={20} />
-            </button>
-          )}
-          {idx < maxIdx && (
-            <button
-              onClick={next}
-              className="absolute right-[-28px] top-[40%] -translate-y-1/2 z-[5] w-[44px] h-[44px] bg-[#0E1218] border border-white/10 rounded-full cursor-pointer text-[#E6EDF3] flex items-center justify-center transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:bg-white/5 hover:border-white/25"
-            >
-              <ChevronRight size={20} />
-            </button>
-          )}
-          <div className="overflow-hidden">
+          <div className="overflow-hidden -m-3 p-3">
             <div
-              className="flex gap-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              className="flex gap-6 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
               style={{ transform: `translateX(calc(-${idx * (100 / 3)}% - ${idx * 8}px))` }}
             >
               {items.map((item, i) => (
                 <div key={i} className="flex-[0_0_calc(33.333%-16px)]">
-                  <PortfolioCard item={item} accentColor={tealColor} radius={cardRadius} />
+                  <PortfolioCard item={item} />
                 </div>
               ))}
             </div>
           </div>
-          {/* Dots */}
-          <div className="mt-6 flex justify-center gap-2">
-            {Array.from({ length: maxIdx + 1 }).map((_, i) => (
+
+          {maxIdx > 0 && (
+            <div className="mt-10 flex items-center justify-center gap-5">
               <button
-                key={i}
-                onClick={() => setIdx(i)}
-                className="h-2 rounded-full border-none cursor-pointer transition-all duration-300 p-0"
-                style={{
-                  width: i === idx ? 20 : 8,
-                  background: i === idx ? accentColor : 'rgba(230,237,243,0.15)'
-                }}
-              />
-            ))}
-          </div>
+                onClick={prev}
+                disabled={idx === 0}
+                aria-label="Anterior"
+                className="btn-glass glass-chip w-11 h-11 cursor-pointer disabled:opacity-30 disabled:cursor-default"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <div className="flex gap-0.5">
+                {Array.from({ length: maxIdx + 1 }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setIdx(i)}
+                    aria-label={`${i + 1}`}
+                    aria-current={i === idx ? 'true' : undefined}
+                    className="group/dot h-6 min-w-6 px-1 flex items-center justify-center cursor-pointer"
+                  >
+                    <span
+                      className={cn(
+                        'block h-1.5 rounded-full transition-[width,background-color] duration-300',
+                        i === idx ? 'w-6 bg-gradient-to-r from-[#4DA3FF] to-[#00D1B2]' : 'w-1.5 bg-white/20 group-hover/dot:bg-white/40'
+                      )}
+                    />
+                  </button>
+                ))}
+              </div>
+              <button
+                onClick={next}
+                disabled={idx === maxIdx}
+                aria-label="Siguiente"
+                className="btn-glass glass-chip w-11 h-11 cursor-pointer disabled:opacity-30 disabled:cursor-default"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Mobile scroll snap */}
-        <div className="flex md:hidden gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2">
+        <div className="flex md:hidden gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar -mx-5 px-5 pb-2 scroll-px-5">
           {items.map((item, i) => (
             <div key={i} className="snap-start flex-[0_0_82vw] max-w-[360px]">
-              <PortfolioCard item={item} accentColor={tealColor} radius={cardRadius} />
+              <PortfolioCard item={item} />
             </div>
           ))}
         </div>
       </div>
 
       {/* Marquee */}
-      {showMarquee && (
-        <div className="mt-[72px] overflow-hidden py-5">
-          <div className="flex w-max animate-[marquee_28s_linear_infinite]">
-            {[...marqueeWords, ...marqueeWords, ...marqueeWords, ...marqueeWords].map((w, i) => (
-              <span
-                key={i}
-                className="mr-[60px] text-[clamp(24px,4vw,40px)] font-black text-[#4DA3FF] uppercase tracking-[0.10em] whitespace-nowrap"
-              >
-                {w}
-              </span>
-            ))}
-          </div>
+      <div className="marquee-mask mt-24 overflow-hidden py-4" aria-hidden="true">
+        <div className="flex w-max animate-marquee">
+          {[...marqueeWords, ...marqueeWords, ...marqueeWords, ...marqueeWords].map((w, i) => (
+            <span
+              key={i}
+              className={cn(
+                'mr-14 text-[clamp(32px,5vw,64px)] font-bold uppercase tracking-[-0.01em] whitespace-nowrap',
+                i % 2 ? 'text-[#E6EDF3]/90' : 'marquee-outline'
+              )}
+            >
+              {w}
+            </span>
+          ))}
         </div>
-      )}
+      </div>
     </section>
   );
 }

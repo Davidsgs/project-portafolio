@@ -26,9 +26,9 @@ export function FadeIn({
   const visible = useInView(ref, threshold);
 
   const directionClasses = {
-    up: 'translate-y-10',
-    left: '-translate-x-10',
-    right: 'translate-x-10',
+    up: 'translate-y-6',
+    left: '-translate-x-6',
+    right: 'translate-x-6',
     none: ''
   };
 
@@ -62,7 +62,7 @@ export function FadeIn({
     <div
       ref={ref}
       className={cn(
-        'opacity-0 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]',
+        'opacity-0 transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]',
         directionClasses[direction],
         visible && 'opacity-100 translate-y-0 translate-x-0',
         className

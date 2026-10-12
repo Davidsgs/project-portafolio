@@ -9,7 +9,7 @@ interface FooterProps {
 
 export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
   return (
-    <footer className="relative z-[60] overflow-hidden pt-20 pb-10 [background:radial-gradient(130%_160%_at_50%_10%,#000_40%,#4DA3FF_100%)]">
+    <footer className="relative z-[60] overflow-hidden pt-20 pb-10 [background:radial-gradient(130%_160%_at_50%_10%,transparent_40%,#4DA3FF_100%),linear-gradient(to_bottom,transparent,#05070B_240px)]">
       {/* Gradient transition zone at the top of the footer */}
       <div
         className="absolute top-0 left-0 right-0 h-[1px]"
@@ -26,7 +26,7 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
             <span className="font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase" style={{ color: accentColor }}>
               NOSTER LABS
             </span>
-            <p className="text-[14px] font-light text-[#E6EDF3] leading-[1.7] max-w-[420px]">
+            <p className="t-body max-w-[420px]">
               {dict.description}
             </p>
           </div>
@@ -36,17 +36,14 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
             <span className="font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase text-[#E6EDF3]">
               {dict.contactTitle}
             </span>
-            <div className="flex flex-col gap-2.5 text-[14px] font-light text-[#E6EDF3]">
+            <div className="flex flex-col gap-2.5 text-[15px] text-[#E6EDF3]">
               <a
                 href="mailto:info@nosterlabs.com"
                 className="hover:text-[#4DA3FF] transition-colors duration-200 no-underline self-start"
-                style={{ '--hover-color': accentColor } as React.CSSProperties}
-                onMouseEnter={(e) => e.currentTarget.style.color = accentColor}
-                onMouseLeave={(e) => e.currentTarget.style.color = ''}
               >
                 info@nosterlabs.com
               </a>
-              <span className="font-space-grotesk text-[10px] tracking-[0.1em] uppercase border border-white/10 rounded-full px-2.5 py-1 w-max">
+              <span className="glass-chip font-space-grotesk text-[11px] tracking-[0.1em] uppercase rounded-full px-3 py-1.5 w-max">
                 Worldwide Remote
               </span>
             </div>
@@ -57,14 +54,12 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
             <span className="font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase text-[#E6EDF3]">
               {dict.linksTitle}
             </span>
-            <div className="flex flex-col gap-2.5 text-[14px] font-light">
+            <div className="flex flex-col gap-2.5 text-[15px]">
               {dict.links.map((link) => (
                 <a
                   key={link.label}
                   href={link.hash}
                   className="text-[#E6EDF3] hover:text-[#4DA3FF] transition-colors duration-200 no-underline self-start"
-                  onMouseEnter={(e) => e.currentTarget.style.color = accentColor}
-                  onMouseLeave={(e) => e.currentTarget.style.color = ''}
                 >
                   {link.label}
                 </a>
@@ -78,20 +73,20 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
           <a
             href="#"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="block w-full transition-all duration-300 group cursor-pointer animate-breathe hover:opacity-100"
+            className="block w-full group cursor-pointer"
             aria-label="Volver al inicio"
           >
             <div
               role="img"
               aria-label="Noster Labs"
-              className="w-full h-[22vw] md:h-[16vw] lg:h-[220px] bg-center bg-no-repeat bg-contain group-hover:scale-[1.005] transition-transform duration-300"
+              className="w-full h-[22vw] md:h-[16vw] lg:h-[220px] bg-center bg-no-repeat bg-contain opacity-90 transition-[opacity,scale] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 group-hover:scale-[1.01]"
               style={{ backgroundImage: 'url(/logo.svg)' }}
             />
           </a>
         </div>
 
         {/* Bottom Section: Copyright & Socials */}
-        <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[#E6EDF3] text-[11px] font-space-grotesk">
+        <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[#E6EDF3]/80 text-[12px] font-space-grotesk">
           <span>
             {dict.copy}
           </span>

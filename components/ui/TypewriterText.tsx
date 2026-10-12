@@ -33,7 +33,7 @@ export function TypewriterText({ text, className, speed = 45, delay = 0, as: Tag
   const done = displayed.length === text.length;
 
   return (
-    <Tag ref={ref as any} className={`relative ${className ?? ''}`}>
+    <Tag ref={ref as unknown as React.Ref<HTMLParagraphElement>} className={`relative ${className ?? ''}`}>
       {/* Invisible full text — reserves layout space */}
       <span className="invisible">{text}</span>
       {/* Typed text overlaid */}

@@ -1,65 +1,65 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useInView } from '@/hooks/useInView';
+
+// Soft light beams behind the hero.
+// Perf: drawn at 1/8 resolution and upscaled by the browser — bilinear scaling gives the blur for
+// free (a CSS blur on a full-screen canvas re-filters every frame). Pauses off-screen and in
+// background tabs; static frame for reduced motion; fewer beams at 30fps on the lite tier.
+
+const SCALE = 1 / 8;
+const COLORS = [{ h: 210, s: '100%', l: '65%' }, { h: 246, s: '41%', l: '50%' }];
+
+interface Beam {
+  x: number; y: number; w: number; len: number; angle: number;
+  speed: number; opacity: number; ci: number; pulse: number; ps: number;
+}
 
 export function BeamsCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const isVisible = useInView(canvasRef, 0);
 
   useEffect(() => {
-    if (!isVisible) return;
-    
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    
-    const COLORS = [{ h: 210, s: '100%', l: '65%' }, { h: 246, s: '41%', l: '50%' }];
-    let beams: any[] = [];
-    let raf: number;
-    let initTimeout: ReturnType<typeof setTimeout>;
-    const isMobile = window.innerWidth < 768;
-    const beamCount = isMobile ? 8 : 28;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
 
-    function resize() {
-      if (!canvas || !ctx) return;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      canvas.style.width = window.innerWidth + 'px';
-      canvas.style.height = window.innerHeight + 'px';
-      ctx.scale(dpr, dpr);
-      beams = Array.from({ length: beamCount }, makeBeam);
-    }
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lite = () => document.documentElement.dataset.glass === 'prism' || innerWidth < 768;
+    let beams: Beam[] = [];
+    let w = 0, h = 0, raf = 0, last = 0, visible = false;
 
-    function makeBeam() {
-      return {
-        x: Math.random() * window.innerWidth,
-        y: window.innerHeight + 100,
-        w: 40 + Math.random() * 90,
-        len: window.innerHeight * 2.8,
-        angle: -32 + Math.random() * 12,
-        speed: 0.4 + Math.random() * 1.0,
-        opacity: 0.08 + Math.random() * 0.10,
-        ci: Math.random() > 0.4 ? 0 : 1,
-        pulse: Math.random() * Math.PI * 2,
-        ps: 0.018 + Math.random() * 0.025
-      };
-    }
+    const makeBeam = (fresh = false): Beam => ({
+      x: Math.random() * w,
+      y: fresh ? Math.random() * h : h + 10,
+      w: (40 + Math.random() * 90) * SCALE,
+      len: h * 2.8,
+      angle: (-32 + Math.random() * 12) * Math.PI / 180,
+      speed: (0.4 + Math.random()) * SCALE,
+      opacity: 0.08 + Math.random() * 0.1,
+      ci: Math.random() > 0.4 ? 0 : 1,
+      pulse: Math.random() * Math.PI * 2,
+      ps: 0.018 + Math.random() * 0.025,
+    });
 
-    function draw() {
-      if (!canvas || !ctx) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      beams.forEach(b => {
-        b.y -= b.speed; b.pulse += b.ps;
-        if (b.y + b.len < -100) Object.assign(b, makeBeam());
+    const resize = () => {
+      w = Math.max(1, Math.round(innerWidth * SCALE));
+      h = Math.max(1, Math.round(innerHeight * SCALE));
+      canvas.width = w;
+      canvas.height = h;
+      beams = Array.from({ length: lite() ? 10 : 24 }, () => makeBeam(true));
+    };
+
+    const draw = (step: number) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const b of beams) {
+        b.y -= b.speed * step;
+        b.pulse += b.ps * step;
+        if (b.y + b.len < -10) Object.assign(b, makeBeam());
+        const c = COLORS[b.ci];
+        const op = b.opacity * (0.8 + Math.sin(b.pulse) * 0.2);
         ctx.save();
         ctx.translate(b.x, b.y);
-        ctx.rotate(b.angle * Math.PI / 180);
-        const op = b.opacity * (0.8 + Math.sin(b.pulse) * 0.2);
-        const c = COLORS[b.ci];
+        ctx.rotate(b.angle);
         const g = ctx.createLinearGradient(0, 0, 0, b.len);
         g.addColorStop(0, `hsla(${c.h},${c.s},${c.l},0)`);
         g.addColorStop(0.35, `hsla(${c.h},${c.s},${c.l},${op})`);
@@ -68,37 +68,49 @@ export function BeamsCanvas() {
         ctx.fillStyle = g;
         ctx.fillRect(-b.w / 2, 0, b.w, b.len);
         ctx.restore();
-      });
-      raf = requestAnimationFrame(draw);
-    }
-
-    // Defer the heavy initial math and canvas rendering so it doesn't block main thread on load
-    let idleId: number;
-    const initCanvas = () => {
-      resize();
-      draw();
+      }
     };
 
-    if ('requestIdleCallback' in window) {
-      idleId = requestIdleCallback(initCanvas, { timeout: 2000 });
-    } else {
-      initTimeout = setTimeout(initCanvas, 300);
-    }
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop);
+      const minGap = lite() ? 1000 / 30 : 0;
+      if (now - last < minGap) return;
+      // Advance by elapsed time (in 60fps frames) so speed is the same at 30, 60 or 120Hz.
+      const step = last ? Math.min((now - last) / 16.7, 3) : 1;
+      last = now;
+      draw(step);
+    };
 
-    window.addEventListener('resize', resize, { passive: true });
-    
+    const start = () => { if (!raf && visible && !reduced) { last = 0; raf = requestAnimationFrame(loop); } };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+    resize();
+    draw(1);
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) start(); else stop();
+    });
+    io.observe(canvas);
+
+    // Mobile URL-bar show/hide only changes height; don't respawn every beam for that.
+    const onResize = () => {
+      if (Math.round(innerWidth * SCALE) === w) {
+        h = Math.max(1, Math.round(innerHeight * SCALE));
+        canvas.height = h;
+      } else {
+        resize();
+      }
+      draw(1);
+    };
+    addEventListener('resize', onResize, { passive: true });
+
     return () => {
-      if (initTimeout) clearTimeout(initTimeout);
-      if (idleId && 'cancelIdleCallback' in window) cancelIdleCallback(idleId);
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      stop();
+      io.disconnect();
+      removeEventListener('resize', onResize);
     };
-  }, [isVisible]);
+  }, []);
 
-  return (
-    <canvas 
-      ref={canvasRef} 
-      className="absolute inset-0 blur-[45px] pointer-events-none" 
-    />
-  );
+  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true" />;
 }

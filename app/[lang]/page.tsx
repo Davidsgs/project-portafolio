@@ -1,7 +1,6 @@
 import React from 'react';
 import { getDictionary } from '../i18n';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { ScrollBar } from '@/components/ui/ScrollBar';
 import type { Locale } from '@/types';
 import dynamic from 'next/dynamic';
 
@@ -19,8 +18,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
 
   return (
     <main className="flex flex-col flex-grow relative w-full">
-      <ScrollBar />
-      <HeroSection dict={dict.hero} heroStyle="video" />
+      <HeroSection dict={dict.hero} />
       <ServicesSection dict={dict.services} />
       <UrgencySection dict={dict.urgency} />
       <ContactSection dict={dict.contact} />

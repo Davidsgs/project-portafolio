@@ -2,27 +2,25 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { motion, useScroll } from 'framer-motion';
+import { AnimatePresence, motion, useScroll } from 'framer-motion';
 import type { Dictionary, Locale } from '@/types';
 import { cn } from '@/lib/utils';
 
 interface NavigationProps {
   dict: Dictionary['nav'];
   lang: Locale;
-  accentColor?: string;
 }
 
-export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationProps) {
+const EASE = [0.23, 1, 0.32, 1] as const;
+
+export function Navigation({ dict, lang }: NavigationProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
-  const router = useRouter();
-  const pathname = usePathname();
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 60);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -45,29 +43,17 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
   }, [dict]);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
   const scrollToSection = (id: string) => {
     setMobileOpen(false);
     const el = document.getElementById(id.replace('#', ''));
-    if (el) { 
-      const y = el.getBoundingClientRect().top + window.scrollY - 80; 
-      window.scrollTo({ top: y, behavior: 'smooth' }); 
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
     }
-  };
-
-  const toggleLanguage = () => {
-    const nextLocale = lang === 'es' ? 'en' : 'es';
-    // Logic to change locale path (depends on Next.js i18n setup)
-    // Assuming simple path structure like /es or /en
-    const newPath = pathname.replace(`/${lang}`, `/${nextLocale}`);
-    router.push(newPath);
   };
 
   const navLinks = Object.entries(dict).filter(([k]) => k !== 'start');
@@ -75,105 +61,79 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] origin-left z-[60] pointer-events-none"
-        style={{ scaleX: scrollYProgress, background: accentColor }}
+        className="fixed top-0 left-0 right-0 h-[2px] origin-left z-[60] pointer-events-none bg-gradient-to-r from-[#4DA3FF] to-[#00D1B2]"
+        style={{ scaleX: scrollYProgress }}
       />
+
       <nav
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          scrolled 
-            ? "bg-[#0B0F14]/85 backdrop-blur-[16px] border-b border-white/5" 
-            : "bg-transparent border-b border-transparent"
+          'fixed left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-[1120px] rounded-full glass-strong border transition-[top,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]',
+          scrolled ? 'top-2.5 border-white/12' : 'top-4 border-white/8'
         )}
       >
-        <div 
-          className="flex justify-between items-center max-w-[1440px] mx-auto transition-all duration-350 px-[clamp(20px,4vw,48px)]"
-          style={{ padding: scrolled ? '16px clamp(20px,4vw,48px)' : '24px clamp(20px,4vw,48px)' }}
-        >
-          {/* Logo */}
-          <a 
-            href="#" 
+        <div className="flex justify-between items-center py-2.5 pl-5 pr-2.5 md:pl-6">
+          <a
+            href="#"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex items-center no-underline"
           >
-            <img 
-              src="/logo.svg" 
-              alt="Noster Labs" 
-              fetchPriority="high"
-              className="h-[20px] md:h-[26px] w-auto transition-all duration-300"
-              style={{ height: scrolled ? 20 : 26 }}
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-                if (e.currentTarget.nextSibling) {
-                  (e.currentTarget.nextSibling as HTMLElement).style.display = 'block';
-                }
-              }}
-            />
-            <span className="hidden font-space-grotesk text-[14px] font-bold tracking-[0.1em] text-[#E6EDF3]">
-              NOSTER LABS
-            </span>
+            <img src="/logo.svg" alt="Noster Labs" width={400} height={70} fetchPriority="high" className="h-[20px] md:h-[22px] w-auto" />
           </a>
 
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex gap-8 items-center font-space-grotesk">
+          {/* Desktop links: the active one gets a sliding glass pill */}
+          <div className="hidden lg:flex items-center gap-1 font-space-grotesk">
             {navLinks.map(([key, label]) => (
               <button
                 key={key}
                 onClick={() => scrollToSection(key)}
-                className="relative bg-transparent border-none cursor-pointer text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors duration-200 py-1"
-                style={{ color: activeSection === key ? accentColor : '#E6EDF3' }}
-                onMouseEnter={(e) => e.currentTarget.style.color = accentColor}
-                onMouseLeave={(e) => e.currentTarget.style.color = activeSection === key ? accentColor : '#E6EDF3'}
+                className={cn(
+                  'relative px-4 py-2 rounded-full text-[11px] font-semibold tracking-[0.14em] uppercase cursor-pointer transition-colors duration-200',
+                  activeSection === key ? 'text-white' : 'text-[#E6EDF3]/85 hover:text-white'
+                )}
               >
-                {label}
                 {activeSection === key && (
                   <motion.span
-                    layoutId="nav-active-underline"
-                    className="absolute left-0 right-0 -bottom-1 h-[2px] rounded-full"
-                    style={{ background: accentColor }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-full bg-white/[0.08] border border-white/10"
+                    transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }}
                   />
                 )}
+                <span className="relative">{label}</span>
               </button>
             ))}
           </div>
 
-          <div className="flex gap-2.5 items-center">
-            {/* Language Toggle */}
+          <div className="flex gap-2 items-center">
             <Link
               href={`/${lang === 'es' ? 'en' : 'es'}`}
-              className="bg-transparent border border-white/10 cursor-pointer text-[10px] font-bold tracking-[0.12em] text-[#E6EDF3] py-1.5 px-2.5 rounded-full transition-all duration-200 font-space-grotesk hover:border-white/30 hover:text-[#E6EDF3] no-underline"
+              className="btn-glass glass-chip h-9 px-3 text-[11px] font-bold tracking-[0.14em] font-space-grotesk no-underline"
             >
               {lang === 'es' ? 'EN' : 'ES'}
             </Link>
 
-            {/* CTA */}
             <button
-              className="hidden lg:block bg-[#4DA3FF] text-[#0B0F14] py-[9px] px-[22px] rounded-full border-none cursor-pointer text-[12px] font-bold tracking-[0.06em] font-poppins transition-all duration-200 hover:scale-105"
-              style={{ background: accentColor }}
+              className="btn-prism hidden lg:inline-flex h-9 px-5 text-[13px] tracking-[0.02em] cursor-pointer"
               onClick={() => scrollToSection('contact')}
-              onMouseEnter={(e) => e.currentTarget.style.boxShadow = `0 0 22px ${accentColor}55`}
-              onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
             >
               {dict.start}
             </button>
 
-            {/* Hamburger */}
             <button
-              className="lg:hidden bg-transparent border-none cursor-pointer flex flex-col gap-[5px] p-2 z-[60]"
+              className="lg:hidden glass-chip rounded-full w-9 h-9 flex flex-col items-center justify-center gap-[4px] cursor-pointer active:scale-[0.95] transition-transform"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Menu"
+              aria-expanded={mobileOpen}
             >
               {[0, 1, 2].map((i) => (
-                <span 
-                  key={i} 
-                  className="block w-[22px] h-[2px] bg-[#E6EDF3] rounded-[2px] transition-all duration-300"
+                <span
+                  key={i}
+                  className="block w-[14px] h-[1.5px] bg-[#E6EDF3] rounded-full transition-[transform,opacity] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)]"
                   style={{
-                    transform: mobileOpen 
-                      ? (i === 0 ? 'rotate(45deg) translate(5px,5px)' : i === 2 ? 'rotate(-45deg) translate(5px,-5px)' : 'none') 
+                    transform: mobileOpen
+                      ? (i === 0 ? 'translateY(5.5px) rotate(45deg)' : i === 2 ? 'translateY(-5.5px) rotate(-45deg)' : 'none')
                       : 'none',
-                    opacity: mobileOpen && i === 1 ? 0 : 1
-                  }} 
+                    opacity: mobileOpen && i === 1 ? 0 : 1,
+                  }}
                 />
               ))}
             </button>
@@ -181,29 +141,52 @@ export function Navigation({ dict, lang, accentColor = "#4DA3FF" }: NavigationPr
         </div>
       </nav>
 
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 top-0 bg-[#0B0F14]/98 backdrop-blur-[20px] z-[45] flex flex-col items-center justify-center gap-10 animate-[menu-slide_0.25s_cubic-bezier(0.16,1,0.3,1)_forwards]">
-          {navLinks.map(([key, label]) => (
-            <button 
-              key={key} 
-              onClick={() => scrollToSection(key)}
-              className="bg-transparent border-none cursor-pointer text-[28px] font-extrabold tracking-[-0.01em] text-[#E6EDF3] font-poppins transition-colors duration-200"
-              onMouseEnter={(e) => e.currentTarget.style.color = accentColor}
-              onMouseLeave={(e) => e.currentTarget.style.color = '#E6EDF3'}
-            >
-              {label as string}
-            </button>
-          ))}
-          <button 
-            onClick={() => scrollToSection('contact')}
-            className="text-[#0B0F14] py-[14px] px-[36px] rounded-full border-none cursor-pointer text-[14px] font-bold tracking-[0.06em] font-poppins mt-3"
-            style={{ background: accentColor }}
+      {/* Mobile menu: translucent sheet, links cascade in */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            className="lg:hidden fixed inset-0 z-[45] glass-strong flex flex-col justify-center px-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.18 } }}
+            transition={{ duration: 0.25, ease: EASE }}
           >
-            {dict.start}
-          </button>
-        </div>
-      )}
+            <div className="bg-grid opacity-60" />
+            <motion.ul
+              className="relative flex flex-col gap-2"
+              initial="hidden"
+              animate="visible"
+              variants={{ visible: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } } }}
+            >
+              {navLinks.map(([key, label], i) => (
+                <motion.li
+                  key={key}
+                  variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } } }}
+                >
+                  <button
+                    onClick={() => scrollToSection(key)}
+                    className="w-full flex items-baseline gap-4 py-3 border-b border-white/[0.07] text-left cursor-pointer active:opacity-70"
+                  >
+                    <span className="font-space-grotesk text-[11px] text-[#4DA3FF] tracking-[0.2em]">0{i + 1}</span>
+                    <span className="text-[30px] font-bold tracking-[-0.02em] text-[#E6EDF3]">{label as string}</span>
+                  </button>
+                </motion.li>
+              ))}
+              <motion.li
+                variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } } }}
+                className="mt-8"
+              >
+                <button
+                  onClick={() => scrollToSection('contact')}
+                  className="btn-prism w-full h-14 text-[14px] tracking-[0.04em] cursor-pointer"
+                >
+                  {dict.start}
+                </button>
+              </motion.li>
+            </motion.ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

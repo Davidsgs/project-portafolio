@@ -31,7 +31,11 @@ export interface Dictionary {
   };
   urgency: {
     eyebrow: string;
-    slides: string[];
+    title: string;
+    steps: { time: string; title: string; desc: string }[];
+    breakTitle: string;
+    breakDesc: string;
+    cta: string;
   };
   portfolio: {
     label: string;

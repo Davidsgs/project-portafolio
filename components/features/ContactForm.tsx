@@ -3,20 +3,26 @@
 import { useState } from 'react';
 import { Check, Loader2, Send } from 'lucide-react';
 import type { Dictionary } from '@/types';
+import { cn } from '@/lib/utils';
 
 interface ContactFormProps {
   dict: Dictionary['contact'];
-  accentColor?: string;
-  tealColor?: string;
 }
 
-export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B2" }: ContactFormProps) {
+const MAX_CHARS = 1000;
+
+type Field = 'name' | 'email' | 'message';
+
+export function ContactForm({ dict }: ContactFormProps) {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState({ name: false, email: false, message: false });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const MAX_CHARS = 1000;
+  const update = (field: Field, value: string) => {
+    setForm({ ...form, [field]: value });
+    if (errors[field]) setErrors({ ...errors, [field]: false });
+  };
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,10 +34,7 @@ export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B
     };
 
     setErrors(newErrors);
-
-    if (newErrors.name || newErrors.email || newErrors.message) {
-      return;
-    }
+    if (newErrors.name || newErrors.email || newErrors.message) return;
 
     setSending(true);
     setTimeout(() => {
@@ -45,144 +48,85 @@ export function ContactForm({ dict, accentColor = "#4DA3FF", tealColor = "#00D1B
     }, 800);
   };
 
-  const inputStyle = {
-    width: '100%',
-    background: 'transparent',
-    border: 'none',
-    borderBottom: '1px solid',
-    paddingBottom: 14,
-    outline: 'none',
-    transition: 'border-color 0.2s, color 0.2s',
-  };
-
-  const handleFocus = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>, fieldName: keyof typeof errors) => {
-    e.target.style.borderBottomColor = errors[fieldName] ? '#ef4444' : accentColor;
-  };
-
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>, fieldName: keyof typeof errors) => {
-    e.target.style.borderBottomColor = errors[fieldName] ? '#ef4444' : 'rgba(230,237,243,0.1)';
-  };
+  const labelClass = (field: Field) => cn(
+    't-label block mb-2.5 transition-colors',
+    errors[field] ? 'text-red-400' : 'text-[#E6EDF3]/85'
+  );
 
   return (
-    <form
-      onSubmit={submit}
-      noValidate
-      className="bg-[#0E1218] p-6 md:p-12 rounded-3xl border border-white/5 relative overflow-hidden"
-    >
-      <div
-        className="absolute top-0 right-0 w-[200px] h-[200px] blur-[60px] pointer-events-none rounded-full"
-        style={{ background: `${accentColor}10` }}
-      />
+    <form onSubmit={submit} noValidate className="glass prism-edge relative rounded-[28px] p-6 md:p-10 overflow-hidden">
+      <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(77,163,255,0.25),transparent_65%)]" />
 
-      <div className="mb-7">
-        <label
-          className="block font-space-grotesk text-[9px] font-bold tracking-[0.22em] uppercase mb-2.5 transition-colors"
-          style={{ color: errors.name ? '#ef4444' : '#E6EDF3' }}
-        >
-          {dict.name}
-        </label>
-        <input
-          type="text"
-          placeholder="Jhon Mendez"
-          value={form.name}
-          onChange={e => {
-            setForm({ ...form, name: e.target.value });
-            if (errors.name) setErrors({ ...errors, name: false });
-          }}
-          className="w-full bg-transparent pb-3.5 font-poppins text-[14px] font-light outline-none select-text"
-          style={{
-            ...inputStyle,
-            borderBottomColor: errors.name ? '#ef4444' : 'rgba(230,237,243,0.1)',
-            color: errors.name ? '#ef4444' : '#E6EDF3'
-          }}
-          onFocus={e => handleFocus(e, 'name')}
-          onBlur={e => handleBlur(e, 'name')}
-        />
+      <div className="relative grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+        <div>
+          <label htmlFor="cf-name" className={labelClass('name')}>{dict.name}</label>
+          <input
+            id="cf-name"
+            type="text"
+            autoComplete="name"
+            placeholder="Jhon Mendez"
+            value={form.name}
+            aria-invalid={errors.name}
+            onChange={e => update('name', e.target.value)}
+            className="field select-text"
+          />
+        </div>
+        <div>
+          <label htmlFor="cf-email" className={labelClass('email')}>{dict.email}</label>
+          <input
+            id="cf-email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            placeholder="john@company.com"
+            value={form.email}
+            aria-invalid={errors.email}
+            onChange={e => update('email', e.target.value)}
+            className="field select-text"
+          />
+        </div>
       </div>
 
-      <div className="mb-7">
-        <label
-          className="block font-space-grotesk text-[9px] font-bold tracking-[0.22em] uppercase mb-2.5 transition-colors"
-          style={{ color: errors.email ? '#ef4444' : '#E6EDF3' }}
-        >
-          {dict.email}
-        </label>
-        <input
-          type="email"
-          placeholder="john@company.com"
-          value={form.email}
-          onChange={e => {
-            setForm({ ...form, email: e.target.value });
-            if (errors.email) setErrors({ ...errors, email: false });
-          }}
-          className="w-full bg-transparent pb-3.5 font-poppins text-[14px] font-light outline-none select-text"
-          style={{
-            ...inputStyle,
-            borderBottomColor: errors.email ? '#ef4444' : 'rgba(230,237,243,0.1)',
-            color: errors.email ? '#ef4444' : '#E6EDF3'
-          }}
-          onFocus={e => handleFocus(e, 'email')}
-          onBlur={e => handleBlur(e, 'email')}
-        />
-      </div>
-
-      <div className="mb-8 relative">
+      <div className="relative mb-7">
         <div className="flex justify-between items-end mb-2.5">
-          <label
-            className="block font-space-grotesk text-[9px] font-bold tracking-[0.22em] uppercase transition-colors"
-            style={{ color: errors.message ? '#ef4444' : '#E6EDF3' }}
-          >
-            {dict.message}
-          </label>
-          <span
-            className="font-space-grotesk text-[9px] font-medium tracking-[0.1em] transition-colors"
-            style={{ color: form.message.length >= MAX_CHARS ? '#ef4444' : '#E6EDF3' }}
-          >
+          <label htmlFor="cf-message" className={cn(labelClass('message'), 'mb-0')}>{dict.message}</label>
+          <span className={cn(
+            'font-space-grotesk text-[11px] font-medium tracking-[0.1em] tabular-nums',
+            form.message.length >= MAX_CHARS ? 'text-red-400' : 'text-[#E6EDF3]/60'
+          )}>
             {form.message.length} / {MAX_CHARS}
           </span>
         </div>
         <textarea
-          rows={4}
+          id="cf-message"
+          rows={5}
           maxLength={MAX_CHARS}
           placeholder={dict.placeholder}
           value={form.message}
-          onChange={e => {
-            setForm({ ...form, message: e.target.value });
-            if (errors.message) setErrors({ ...errors, message: false });
-          }}
-          className="w-full bg-transparent pb-3.5 font-poppins text-[14px] font-light outline-none resize-none min-h-[90px] select-text"
-          style={{
-            ...inputStyle,
-            borderBottomColor: errors.message ? '#ef4444' : 'rgba(230,237,243,0.1)',
-            color: errors.message ? '#ef4444' : '#E6EDF3'
-          }}
-          onFocus={e => handleFocus(e, 'message')}
-          onBlur={e => handleBlur(e, 'message')}
+          aria-invalid={errors.message}
+          onChange={e => update('message', e.target.value)}
+          className="field resize-none select-text"
         />
       </div>
 
       <button
         type="submit"
         disabled={sending}
-        className="w-full text-[#0B0F14] py-4 px-6 rounded-xl border-none cursor-pointer text-[13px] font-bold tracking-[0.1em] uppercase flex items-center justify-center gap-2.5 transition-all duration-300 font-poppins hover:brightness-110"
-        style={{
-          background: sent ? tealColor : accentColor,
-          boxShadow: `0 0 24px ${accentColor}25`,
-          opacity: sending ? 0.8 : 1,
-          cursor: sending ? 'wait' : 'pointer'
-        }}
-        onMouseEnter={e => { if (!sending) e.currentTarget.style.boxShadow = `0 0 40px ${accentColor}50`; }}
-        onMouseLeave={e => e.currentTarget.style.boxShadow = `0 0 24px ${accentColor}25`}
+        className={cn(
+          'btn-prism relative w-full h-14 text-[14px] tracking-[0.08em] uppercase',
+          sending ? 'opacity-80 cursor-wait' : 'cursor-pointer',
+          sent && 'bg-none bg-[#00D1B2]'
+        )}
       >
         {sent ? (
           <span key="sent" className="animate-check-pop flex items-center gap-2.5">
-            <Check size={18} stroke="#0B0F14" /> Enviado
+            <Check size={18} /> Enviado
           </span>
         ) : sending ? (
-          <><Loader2 size={18} stroke="#0B0F14" className="animate-spin" /> Procesando</>
+          <><Loader2 size={18} className="animate-spin" /> Procesando</>
         ) : (
           <>
-            <Send size={16} fill="#0B0F14" stroke="none" />
+            <Send size={16} fill="currentColor" stroke="none" />
             {dict.send}
           </>
         )}

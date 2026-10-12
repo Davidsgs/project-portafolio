@@ -4,6 +4,9 @@ import { StatItem } from '@/components/ui/StatItem';
 import { TerminalWindow } from '@/components/ui/TerminalWindow';
 import { TypewriterText } from '@/components/ui/TypewriterText';
 import { GradientReveal } from '@/components/ui/GradientReveal';
+import { CircuitLines } from '@/components/ui/Backdrops';
+import { SectionChip } from '@/components/ui/SectionHeader';
+import { Rich } from '@/components/ui/Rich';
 
 interface AboutSectionProps {
   dict: Dictionary['about'];
@@ -15,9 +18,10 @@ export function AboutSection({ dict, accentColor = "#4DA3FF", tealColor = "#00D1
   return (
     <section
       id="about"
-      className="relative z-10 py-[100px] border-t border-white/5 bg-[#0B0F14]"
+      className="relative z-10 py-28 md:py-36 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-[clamp(20px,4vw,48px)]">
+      <CircuitLines />
+      <div className="relative max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(40px,8vw,96px)] items-center">
 
           {/* Image / Canvas */}
@@ -27,33 +31,28 @@ export function AboutSection({ dict, accentColor = "#4DA3FF", tealColor = "#00D1
 
           {/* Text */}
           <FadeIn direction="right">
-            <span
-              className="font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase block mb-[18px]"
-              style={{ color: accentColor }}
-            >
-              {dict.label}
-            </span>
-            <h2 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-black tracking-[-0.02em] leading-[1.1] mb-8">
+            <SectionChip index="04" label={dict.label} className="mb-6" />
+            <h2 className="t-h2 mb-7">
               <TypewriterText
                 text={dict.title1}
                 as="span"
-                className="block text-[#E6EDF3]"
+                className="block text-[#F2F6FA]"
                 speed={45}
                 cursorColor={accentColor}
               />
               <GradientReveal
                 text={dict.title2}
-                className="mt-1 text-center"
+                className="mt-1"
                 delay={2.1}
                 fromColor={accentColor}
                 toColor={tealColor}
               />
             </h2>
-            <p className="text-[15px] font-light text-[#E6EDF3] leading-[1.75] mb-[18px]">
-              {dict.p1}
+            <p className="t-lead mb-4">
+              <Rich text={dict.p1} />
             </p>
-            <p className="text-[15px] font-light text-[#E6EDF3] leading-[1.75] mb-11">
-              {dict.p2}
+            <p className="t-lead mb-10">
+              <Rich text={dict.p2} />
             </p>
 
             {/* Stats */}

@@ -11,13 +11,13 @@
     "h1a": "Los",
     "h1b": "Alquimistas",
     "h1c": "Digitales.",
-    "body": "Transformamos tu idea en un producto digital funcional y con la mejor experiencia.",
-    "cta1": "Empecemos a trabajar",
-    "cta2": "Ver portafolio"
+    "body": "Convertimos tu idea en un *producto digital* rápido, claro y listo para *crecer*.",
+    "cta1": "Empezar mi proyecto",
+    "cta2": "Ver trabajos"
   },
   "services": {
     "label": "NUESTROS SERVICIOS",
-    "title": "Impulsamos tu crecimiento",
+    "title": "Todo lo que necesitás para *crecer*",
     "viewMore": "Ver todos los servicios",
     "viewLess": "Ver menos",
     "items": [
@@ -25,69 +25,90 @@
         "icon": "drafting-compass",
         "color": "#4DA3FF",
         "title": "Diseño de Producto",
-        "desc": "De cero a producto validado. Creamos productos enfocados en tracción desde el día uno."
+        "desc": "De la idea a un producto *validado*, con *tracción* desde el día uno."
       },
       {
         "icon": "handshake",
         "color": "#00D1B2",
         "title": "Socio Tecnológico",
-        "desc": "Extensión estratégica de tu equipo. Priorizamos y ejecutamos tecnología alineada a tu crecimiento."
+        "desc": "Somos *parte de tu equipo*: priorizamos y ejecutamos lo que te hace crecer."
       },
       {
         "icon": "code-2",
         "color": "#584DB4",
         "title": "Web & Apps a Medida",
-        "desc": "Plataformas de alto rendimiento pensadas para escalar. Rápidas, personalizadas y listas para demanda real."
+        "desc": "Plataformas *rápidas* y *escalables*, hechas a tu medida."
       },
       {
         "icon": "bot",
         "color": "#584DB4",
         "title": "Automatización con IA",
-        "desc": "Menos trabajo manual. Sistemas de IA diseñados para optimizar operaciones y escalar eficiencia."
+        "desc": "Menos tareas manuales. *IA* que *optimiza* tus operaciones."
       },
       {
         "icon": "monitor-cog",
         "color": "#4DA3FF",
         "title": "Sistemas Internos",
-        "desc": "Simplificá tus operaciones. Sistemas a medida que aportan visibilidad, control y velocidad."
+        "desc": "Herramientas internas con *visibilidad* y *control* total."
       },
       {
         "icon": "sparkles",
         "color": "#00D1B2",
         "title": "Diseño de Marca",
-        "desc": "Identidades modernas que destacan y conectan. Pensadas para generar impacto real."
+        "desc": "Identidades *modernas* que destacan y *conectan*."
       },
       {
         "icon": "refresh-cw",
         "color": "#00D1B2",
         "title": "Mantenimiento y Evolución",
-        "desc": "Tu producto en su mejor versión. Migraciones, actualizaciones y mejoras sin fricción."
+        "desc": "Actualizaciones, migraciones y mejoras *sin fricción*."
       },
       {
         "icon": "shield-check",
         "color": "#584DB4",
         "title": "Seguridad",
-        "desc": "Protegé tu producto y usuarios. Auditorías para detectar riesgos y fortalecer tu sistema."
+        "desc": "*Auditorías* que detectan riesgos y *protegen* a tus usuarios."
       },
       {
         "icon": "chart-line",
         "color": "#4DA3FF",
         "title": "Tecnología para el Crecimiento",
-        "desc": "Marketing, datos y tecnología en un solo motor de crecimiento. Medible, escalable, repetible."
+        "desc": "Marketing, datos y tecnología en un solo *motor de crecimiento*."
       }
     ]
   },
   "urgency": {
-    "eyebrow": "Mientras estás leyendo esto",
-    "slides": [
-      "Tu *competencia* te está ganando *clientes*.",
-      "Perdés un *cliente* por hacerlo *esperar* tanto.",
-      "Perdés *dinero* en una *suscripción* que no necesitás."
-    ]
+    "eyebrow": "Mientras leés esto",
+    "title": "Así se *pierde* un cliente",
+    "steps": [
+      {
+        "time": "00:00",
+        "title": "Te encuentra",
+        "desc": "Busca lo que ofrecés y llega a tu web. *Está listo para comprar.*"
+      },
+      {
+        "time": "+4 seg",
+        "title": "Tu web tarda",
+        "desc": "La página no carga. *Más de la mitad* abandona después de 3 segundos."
+      },
+      {
+        "time": "+3 horas",
+        "title": "Nadie responde",
+        "desc": "Deja una consulta y *no recibe respuesta*. Su interés se enfría."
+      },
+      {
+        "time": "+1 día",
+        "title": "Compra en tu competencia",
+        "desc": "Encontró a alguien *más rápido*. Ese cliente ya no vuelve."
+      }
+    ],
+    "breakTitle": "Cortemos esa *cadena*.",
+    "breakDesc": "Webs *rápidas*, respuestas *automáticas* y sistemas que trabajan por vos *las 24 hs*.",
+    "cta": "Quiero resolverlo"
   },
   "portfolio": {
     "label": "TRABAJOS SELECCIONADOS",
-    "title": "Creando Cosas Increíbles",
+    "title": "Proyectos reales, *resultados reales*",
     "marqueeWords": [
       "CREATIVIDAD",
       "TECNOLOGÍA",
@@ -102,35 +123,35 @@
       {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",
-        "desc": "Landing page moderna, servicios de perforaciones, orientada a la conversión del usuario.",
+        "desc": "Landing para servicios de perforación, pensada para *convertir visitas en clientes*.",
         "link": "https://www.pasoluciones.com.ar",
         "img": "/images/portfolio/pasoluciones.webp"
       },
       {
         "title": "Luz Masoterapeuta",
         "cat": "Landing Page · 2026",
-        "desc": "Landing page moderna, masoterapia y capacitación holística.",
+        "desc": "Landing para masoterapia y *capacitación holística*.",
         "img": "/images/portfolio/luzmasoterapeuta.webp",
         "link": "https://luzmasoterapeuta.com/"
       },
       {
         "title": "Aventurate Más",
         "cat": "Landing Page · 2026",
-        "desc": "Landing page moderna, emprendimiento de coaching personal.",
+        "desc": "Landing para un emprendimiento de *coaching personal*.",
         "img": "/images/portfolio/aventurate-mas.webp",
         "link": "https://aventuratemas.com/"
       },
       {
         "title": "Cuentas Claras",
         "cat": "Aplicación Web · 2025",
-        "desc": "Aplicación web progresiva para la gestión de gastos entre amigos.",
+        "desc": "App web (PWA) para *dividir gastos* entre amigos.",
         "link": "https://davidsgs.github.io/Cuentas-Claras-PWA/",
         "img": "/images/portfolio/cuentas-claras.webp"
       },
       {
         "title": "Tu Proyecto Aquí",
         "cat": "Este lugar es tuyo.",
-        "desc": "Sé parte de nuestros partners y construí tu próxima aplicación con nosotros.",
+        "desc": "Tu próxima aplicación puede estar acá. *Construyámosla juntos.*",
         "img": "/images/portfolio/your-app.webp",
         "placeholder": true
       }
@@ -138,30 +159,30 @@
   },
   "about": {
     "label": "NUESTRA IDENTIDAD",
-    "title1": "Tu negocio no necesita un proveedor más:",
+    "title1": "Tu negocio no necesita otro proveedor.",
     "title2": "Necesita alguien que lo entienda.",
-    "p1": "Entender un negocio es más que leer un brief. Es involucrarse, hacer las preguntas difíciles y comprometerse con el resultado como si fuera propio.",
-    "p2": "Somos un equipo pequeño y directo — sin intermediarios. Cubrimos marca, software, diseño e IA, trabajando 100% remoto con clientes de todo el mundo. Llegamos al fondo de lo que necesitás y lo construimos.",
+    "p1": "Nos *involucramos*, hacemos las preguntas difíciles y cuidamos el resultado *como si fuera nuestro*.",
+    "p2": "Equipo *pequeño y directo*, sin intermediarios. Marca, software, diseño e IA, *100% remoto* para clientes de todo el mundo.",
     "stat3": "AÑOS DE EXPERIENCIA",
     "cta": "Conocé nuestro proceso"
   },
   "contact": {
     "label": "HABLEMOS",
-    "title": "No permitas que eso siga *sucediendo*. Empezá a _trabajar con nosotros_.",
-    "desc": "¿Tenés una visión que necesita ejecución? Escribinos y hablemos sobre cómo podemos llevar tu idea al siguiente nivel.",
+    "title": "No dejes que siga *pasando*. _Hablemos hoy._",
+    "desc": "Contanos tu idea y te decimos *cómo llevarla al siguiente nivel*.",
     "location": "Remoto a Nivel Mundial",
     "name": "Nombre completo",
     "email": "Correo electrónico",
     "message": "Contanos sobre tu proyecto",
-    "placeholder": "Escribí acá tus dudas o detalles del proyecto...",
+    "placeholder": "Tu idea, plazos o dudas…",
     "send": "Enviar Mensaje",
-    "badge1": "Respuesta en menos de 24hs hábiles",
-    "badge2": "Confidencialidad desde el primer minuto",
+    "badge1": "Respuesta en 24 hs hábiles",
+    "badge2": "Confidencialidad total",
     "badge3": "Equipo con experiencia"
   },
   "footer": {
     "tagline": "Los Alquimistas Digitales",
-    "description": "No somos un proveedor más. Somos tu socio tecnologico estratégico.",
+    "description": "No somos un proveedor más. Somos tu socio tecnológico estratégico.",
     "contactTitle": "Contacto",
     "linksTitle": "Navegación",
     "copy": "© 2026 Noster Labs. Todos los derechos reservados.",
@@ -191,12 +212,12 @@
   "team": {
     "label": "NUESTRO EQUIPO",
     "title": "Los que hacen la magia.",
-    "body": "Un equipo de freelancers especializados, distribuido globalmente, unido por la pasión por construir productos extraordinarios.",
+    "body": "Especialistas distribuidos por el mundo, unidos por construir *productos extraordinarios*.",
     "members": [
       {
         "name": "David García",
         "role": "Founder & Product Engineer",
-        "bio": "Fundador de Noster Labs, experto en desarrollo de productos digitales con tecnologías de vanguardia.",
+        "bio": "Fundador. Diseña y desarrolla *productos digitales* con tecnología de vanguardia.",
         "avatar": "DG",
         "image": "/images/team/david.webp",
         "color": "#4DA3FF",
@@ -208,7 +229,7 @@
       {
         "name": "Rocio Gomez",
         "role": "Digital Brand & Social Media Strategist",
-        "bio": "Especialista en potenciar la presencia digital de marcas a través de estrategias de contenido, comunidad y redes sociales.",
+        "bio": "Potencia marcas con *estrategia de contenido*, comunidad y redes.",
         "avatar": "RG",
         "image": "/images/team/rocio.webp",
         "color": "#4DA3FF",
@@ -219,7 +240,7 @@
       {
         "name": "Jonathan Gutiérrez",
         "role": "Sales & Client Relations",
-        "bio": "Encargado de generar oportunidades y construir relaciones comerciales sólidas con clientes de todo el mundo.",
+        "bio": "Genera oportunidades y construye *relaciones comerciales* sólidas.",
         "avatar": "JG",
         "image": "/images/team/jonathan.webp",
         "color": "#4DA3FF",

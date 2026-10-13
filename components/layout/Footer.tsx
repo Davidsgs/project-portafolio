@@ -80,7 +80,7 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
               role="img"
               aria-label="Noster Labs"
               className="w-full h-[22vw] md:h-[16vw] lg:h-[220px] bg-center bg-no-repeat bg-contain opacity-90 transition-[opacity,scale] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 group-hover:scale-[1.01]"
-              style={{ backgroundImage: 'url(/logo.svg)' }}
+              style={{ backgroundImage: 'url(/logo.svg?v=2)' }}
             />
           </a>
         </div>

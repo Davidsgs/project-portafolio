@@ -22,24 +22,24 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
         {/* Top Section: Columns */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 mb-16">
           {/* Description */}
-          <div className="md:col-span-6 flex flex-col gap-4">
-            <span className="font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase" style={{ color: accentColor }}>
+          <div className="md:col-span-6 flex flex-col gap-4 items-center text-center md:items-start md:text-left">
+            <span className="font-space-grotesk text-[14px] md:text-[15px] font-bold tracking-[0.16em] uppercase" style={{ color: accentColor }}>
               NOSTER LABS
             </span>
-            <p className="t-body max-w-[420px]">
+            <p className="t-body max-w-[420px] mx-auto md:mx-0">
               {dict.description}
             </p>
           </div>
 
           {/* Contact Details */}
-          <div className="md:col-span-3 flex flex-col gap-4">
-            <span className="font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase text-[#E6EDF3]">
+          <div className="md:col-span-3 flex flex-col gap-4 items-center text-center md:items-start md:text-left">
+            <span className="font-space-grotesk text-[14px] md:text-[15px] font-bold tracking-[0.16em] uppercase text-[#00D1B2]">
               {dict.contactTitle}
             </span>
-            <div className="flex flex-col gap-2.5 text-[15px] text-[#E6EDF3]">
+            <div className="flex flex-col items-center md:items-start gap-2.5 text-[15px] text-[#E6EDF3]">
               <a
                 href="mailto:info@nosterlabs.com"
-                className="hover:text-[#4DA3FF] transition-colors duration-200 no-underline self-start"
+                className="hover:text-[#4DA3FF] transition-colors duration-200 no-underline self-center md:self-start"
               >
                 info@nosterlabs.com
               </a>
@@ -50,8 +50,8 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
           </div>
 
           {/* Navigation Links */}
-          <div className="md:col-span-3 flex flex-col gap-4">
-            <span className="font-space-grotesk text-[11px] font-bold tracking-[0.18em] uppercase text-[#E6EDF3]">
+          <div className="md:col-span-3 flex flex-col gap-4 items-center text-center md:items-start md:text-left">
+            <span className="font-space-grotesk text-[14px] md:text-[15px] font-bold tracking-[0.16em] uppercase text-[#A39FFF]">
               {dict.linksTitle}
             </span>
             <div className="flex flex-col gap-2.5 text-[15px]">
@@ -59,7 +59,7 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
                 <a
                   key={link.label}
                   href={link.hash}
-                  className="text-[#E6EDF3] hover:text-[#4DA3FF] transition-colors duration-200 no-underline self-start"
+                  className="text-[#E6EDF3] hover:text-[#4DA3FF] transition-colors duration-200 no-underline self-center md:self-start"
                 >
                   {link.label}
                 </a>
@@ -87,7 +87,7 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
 
         {/* Bottom Section: Copyright & Socials */}
         <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[#E6EDF3]/80 text-[12px] font-space-grotesk">
-          <span>
+          <span className="text-center">
             {dict.copy}
           </span>
           <div className="flex gap-6">

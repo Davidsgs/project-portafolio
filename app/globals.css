@@ -42,6 +42,8 @@
   50.01%, 100% { opacity: 0; }
 }
 
+@keyframes aurora-in { from { opacity: 0; } }
+@keyframes aurora-out { to { opacity: 0; } }
 @keyframes aurora-drift {
   0% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(6vw, 5vh, 0) scale(1.1); }
@@ -184,8 +186,10 @@
     --a1: #423F92;
     --a2: rgba(50, 139, 217, 0.85);
     --a3: rgba(0, 209, 178, 0.45);
-    transition: --a1 1.6s ease, --a2 1.6s ease, --a3 1.6s ease;
   }
+  /* Scene change = two layers crossfading (see SceneAurora), never interpolated colors */
+  .aurora-in { animation: aurora-in 1.4s ease both; }
+  .aurora-out { animation: aurora-out 1.4s ease both; }
   .aurora > span {
     position: absolute;
     width: 75vmax;
@@ -193,7 +197,6 @@
     border-radius: 50%;
     opacity: 0.55;
     animation: aurora-drift 34s ease-in-out infinite alternate;
-    transition: translate 2.4s cubic-bezier(0.65, 0, 0.35, 1);
   }
   .aurora > span:nth-child(1) { top: -32vmax; left: -26vmax; background: radial-gradient(circle, var(--a1) 0%, transparent 62%); }
   .aurora > span:nth-child(2) { top: 8vh; right: -36vmax; background: radial-gradient(circle, var(--a2) 0%, transparent 62%); animation-delay: -11s; }
@@ -530,8 +533,15 @@ section[data-idle] *::after {
 /* Lite tier (GlassTier decided this device can't afford the heavy material): a static aurora,
    so an idle page composites nothing instead of moving three full-screen layers forever. */
 html[data-glass="prism"] .aurora > span { animation: none; }
+/* Phones: section backdrops hold a still frame. Each one lives inside .section-fx's mask, so anything
+   moving in it redraws a section-sized surface every frame (flicker + jank on Android GPUs), and the
+   About circuit's dash animation repaints its SVG on the main thread. Same look, zero per-frame cost. */
 @media (max-width: 767px) {
   .aurora > span { animation: none; }
+  .section-fx *,
+  .section-fx *::before,
+  .section-fx *::after { animation: none !important; }
+  .noise-overlay { display: none; } /* invisible at 2.5% on a phone, but a full-screen layer over everything */
 }
 
 /* ---------- Accessibility ---------- */
@@ -626,6 +636,11 @@ html[data-glass="ios"] .glass.prism-edge {
   html[data-glass="ios"] .glass,
   html[data-glass="ios"] .glass.prism-edge {
     background-color: rgba(14, 18, 28, 0.9);
+  }
+  /* Nav: lighter blur (it re-blurs whatever scrolls under it every frame) */
+  html[data-glass] .glass-strong {
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
   }
 }
 html[data-glass="ios"] .field {

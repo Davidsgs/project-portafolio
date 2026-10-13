@@ -1,16 +1,18 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  animate,
   AnimatePresence,
   motion,
+  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue
 } from 'framer-motion';
-import { Search, Lock, RotateCw, CheckCheck, ChevronLeft, Clock, CreditCard, Check } from 'lucide-react';
+import { Search, Lock, RotateCw, CheckCheck, ChevronLeft, Clock, Mail, Check } from 'lucide-react';
 import type { Dictionary } from '@/types';
 import { Rich } from '@/components/ui/Rich';
 import { cn } from '@/lib/utils';
@@ -120,8 +122,12 @@ function ChatScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
         <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[#005C4B] px-3 py-2 text-[11px] text-white leading-snug">
           {p.chatMsg}
           <span className="flex items-center justify-end gap-1 mt-1 text-[8px] text-white/60">
-            12:41 <CheckCheck size={11} className="text-white/50" />
+            12:41 <CheckCheck size={11} className="text-[#53BDEB]" />
           </span>
+        </div>
+        <div className="self-start max-w-[85%] rounded-2xl rounded-bl-md bg-white/[0.09] px-3 py-2 text-[11px] text-[#E6EDF3]/90 leading-snug">
+          {p.autoReply}
+          <span className="block text-right mt-1 text-[8px] text-white/45">12:41</span>
         </div>
         <motion.div
           style={{ opacity: wait, y: waitY }}
@@ -148,7 +154,7 @@ function LostScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
         className="mt-5 mx-2.5 self-stretch flex gap-2.5 items-start rounded-2xl bg-white/[0.12] border border-white/15 p-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.4)]"
       >
         <div className="w-7 h-7 rounded-lg bg-[#22C55E] flex items-center justify-center shrink-0">
-          <CreditCard size={14} className="text-white" />
+          <Mail size={14} className="text-white" />
         </div>
         <div className="min-w-0">
           <div className="text-[8.5px] font-semibold uppercase tracking-wider text-[#E6EDF3]/55">{p.notifApp}</div>
@@ -160,7 +166,7 @@ function LostScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
   );
 }
 
-// Desktop ending: the customer lands on the competitor's checkout instead of yours
+// Desktop ending: the customer's request gets confirmed by the competitor instead of you
 function CheckoutScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
   const pop = useTransform(t, [0.1, 0.35], [0.6, 1]);
   const o = useTransform(t, [0.1, 0.3], [0, 1]);
@@ -196,59 +202,98 @@ const SCENE_FADE = {
   transition: { duration: 0.35, ease: EASE }
 };
 
+// Phone tilt/zoom per stage (mobile steps between stages, so the camera moves per stage, not per pixel)
+const PHONE_TILT = [-4, -1.5, 1, 3];
+const PHONE_SCALE = [0.95, 0.98, 1, 0.97];
+
+const isPhone = () => window.matchMedia('(max-width: 767px)').matches;
+
 // Scrollytelling: the stage pins for the length of the story while a device plays one scene per
-// step — a phone on mobile, a browser window on desktop. Everything is driven by scroll progress,
-// so it scrubs both ways.
+// step — a phone on mobile, a browser window on desktop.
+// Desktop scrubs with the scroll. Mobile moves one whole stage per swipe (native scroll is off over the
+// pinned stage) and each scene plays on its own clock once it lands.
 export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: boolean) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const n = dict.steps.length;
   const [step, setStep] = useState(0);
+  const [pinned, setPinned] = useState(false);
   const doneRef = useRef(false);
   const reduce = useReducedMotion();
 
   const { scrollYProgress: progress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   useMotionValueEvent(progress, 'change', (v) => {
     setStep(Math.min(n - 1, Math.floor(v * n)));
+    setPinned(v > 0 && v < 1);
     if ((v > 0.97) !== doneRef.current) onDone((doneRef.current = v > 0.97));
   });
 
   const scenes = [useScene(progress, 0, n), useScene(progress, 1, n), useScene(progress, 2, n), useScene(progress, 3, n)];
 
   // Camera: the device drifts and tilts as the story goes wrong; the frame closes in with red
-  const rotate = useTransform(progress, [0, 1], reduce ? [0, 0] : [-4, 3]);
   const scale = useTransform(progress, [0, 0.75, 1], reduce ? [1, 1, 1] : [0.94, 1, 0.97]);
   const rotateY = useTransform(progress, [0, 1], reduce ? [0, 0] : [-10, 6]);
   const rotateX = useTransform(progress, [0, 1], reduce ? [0, 0] : [6, -2]);
   const vignette = useTransform(progress, [0.2, 0.9], [0, 1]);
 
-  // Swipe = jump to a scene. Lands 80% into it so its micro-animations have played by the time the
-  // smooth scroll stops; swiping past the last scene leaves the story.
-  const touch = useRef<{ x: number; y: number } | null>(null);
-  const goTo = (k: number) => {
+  // Mobile scenes run on a clock that restarts whenever a new stage lands
+  const timed = useMotionValue(0);
+  useEffect(() => {
+    if (reduce) { timed.set(1); return; }
+    timed.set(0);
+    const c = animate(timed, 1, { duration: 2.2, ease: 'easeOut' });
+    return () => c.stop();
+  }, [step, reduce, timed]);
+
+  // Jump to stage k (centered in its scroll range). k = n leaves below the story, k = -1 above it.
+  const goTo = useCallback((k: number) => {
     const el = ref.current;
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const target = k >= n
       ? top + el.offsetHeight - window.innerHeight * 0.5
-      : top + (el.offsetHeight - window.innerHeight) * ((k + 0.8) / n);
+      : k < 0
+        ? top - window.innerHeight * 0.6
+        : top + (el.offsetHeight - window.innerHeight) * ((k + 0.5) / n);
     window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
-  };
+  }, [n, reduce]);
+
+  // Phone: if momentum leaves the page between two stages (e.g. arriving from above), settle on the nearest
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const v = progress.get();
+        if (v <= 0 || v >= 1 || !isPhone()) return;
+        const k = Math.min(n - 1, Math.floor(v * n));
+        if (Math.abs(v * n - (k + 0.5)) > 0.08) goTo(k);
+      }, 140);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { clearTimeout(timer); window.removeEventListener('scroll', onScroll); };
+  }, [goTo, n, progress]);
+
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const onSwipe = (e: React.TouchEvent) => {
     const start = touch.current;
     touch.current = null;
     if (!start) return;
     const dx = e.changedTouches[0].clientX - start.x;
     const dy = e.changedTouches[0].clientY - start.y;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // a scroll, not a swipe
-    if (dx < 0) goTo(step + 1);
-    else if (step > 0) goTo(step - 1);
+    const ax = Math.abs(dx), ay = Math.abs(dy);
+    if (ax >= 50 && ax > ay * 1.5) {
+      if (dx < 0) goTo(step + 1);
+      else if (step > 0) goTo(step - 1);
+    } else if (pinned && ay >= 40 && isPhone()) {
+      goTo(dy < 0 ? step + 1 : step - 1);
+    }
   };
 
   const color = COLORS[step];
   const s = dict.steps[step];
   const p = dict.phone;
   const t = scenes[step];
-  const urls = [p.query, p.site, `${p.site}/contacto`, `${p.rival}/checkout`];
+  const urls = [p.query, p.site, p.contactUrl, p.rivalUrl];
 
   const glow = `0 30px 80px -20px rgba(0,0,0,0.8), 0 0 60px -10px ${color}55, inset 0 0 0 1px rgba(255,255,255,0.12)`;
   const lossTint = (
@@ -270,9 +315,12 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
     <div ref={ref} className="relative" style={{ height: `${n * 85 + 100}svh` }}>
       {/* Stage is the *large* viewport tall, so when the mobile URL bar hides there's no uncovered strip
           under it; the extra bottom padding (lvh - svh) keeps the content centered in the visible area
-          while the bar is showing. Horizontal swipes step through the scenes. */}
+          while the bar is showing. Swipes step through the scenes; on phones, native scroll is off while pinned. */}
       <div
-        className="sticky top-0 h-lvh flex flex-col md:flex-row items-center justify-center md:gap-14 lg:gap-20 pt-20 pb-[calc(100lvh-100svh+2rem)] px-5 md:px-12 touch-pan-y"
+        className={cn(
+          'sticky top-0 h-lvh flex flex-col md:flex-row items-center justify-center md:gap-14 lg:gap-20 pt-20 pb-[calc(100lvh-100svh+2rem)] px-5 md:px-12',
+          pinned ? 'touch-none md:touch-pan-y' : 'touch-pan-y'
+        )}
         onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
         onTouchEnd={onSwipe}
       >
@@ -345,12 +393,19 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
         </div>
 
         {/* Phone (mobile) */}
-        <motion.div style={{ rotate, scale }} className="md:hidden relative z-10 mt-5 will-change-transform" aria-hidden="true">
+        <motion.div
+          animate={{ rotate: reduce ? 0 : PHONE_TILT[step], scale: reduce ? 1 : PHONE_SCALE[step] }}
+          transition={{ type: 'spring', duration: 0.8, bounce: 0.15 }}
+          className="md:hidden relative z-10 mt-5 will-change-transform"
+          aria-hidden="true"
+        >
           <div
-            className="relative w-[min(56vw,224px)] aspect-[9/18.5] max-h-[46svh] rounded-[36px] p-[7px] bg-gradient-to-b from-[#2A3140] to-[#141821]"
+            className="relative h-[min(50svh,115vw,460px)] aspect-[9/18.5] rounded-[36px] p-[7px] bg-gradient-to-b from-[#2A3140] to-[#141821]"
             style={{ boxShadow: glow }}
           >
-            <div className="relative h-full rounded-[29px] overflow-hidden bg-[#0D1118]">
+            <div className="relative h-full rounded-[29px] overflow-hidden [clip-path:inset(0_round_29px)] bg-[#0D1118]">
+              {/* Device boxes are sized by height (width from aspect-ratio): Safari mis-sizes h-full children of
+                a width + aspect-ratio + max-height box. clip-path: Safari can skip radius clipping for animated layers. */}
               {/* Status bar + island */}
               <div className="relative h-7 flex items-center justify-between px-5 text-[9px] font-semibold text-[#E6EDF3]">
                 <span className="tabular-nums">{CLOCK[step]}</span>
@@ -368,10 +423,10 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
               <div className="absolute inset-x-0 top-7 bottom-0">
                 <AnimatePresence initial={false}>
                   <motion.div key={step} className="absolute inset-0" {...SCENE_FADE}>
-                    {step === 0 && <SearchScene t={t} p={p} />}
-                    {step === 1 && <LoadingScene t={t} p={p} />}
-                    {step === 2 && <ChatScene t={t} p={p} />}
-                    {step === 3 && <LostScene t={t} p={p} />}
+                    {step === 0 && <SearchScene t={timed} p={p} />}
+                    {step === 1 && <LoadingScene t={timed} p={p} />}
+                    {step === 2 && <ChatScene t={timed} p={p} />}
+                    {step === 3 && <LostScene t={timed} p={p} />}
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -384,7 +439,7 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
         <div className="hidden md:block relative z-10 [perspective:1400px]" aria-hidden="true">
           <motion.div
             style={{ rotateY, rotateX, scale, boxShadow: glow }}
-            className="relative will-change-transform w-[min(52vw,760px)] aspect-[16/10] max-h-[66svh] rounded-2xl overflow-hidden bg-[#0D1118] flex flex-col"
+            className="relative will-change-transform h-[min(66svh,32.5vw,475px)] aspect-[16/10] rounded-2xl overflow-hidden [clip-path:inset(0_round_1rem)] bg-[#0D1118] flex flex-col"
           >
             {/* Chrome */}
             <div className="shrink-0 h-11 flex items-center gap-4 px-4 bg-[#161B24] border-b border-white/[0.06]">

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useInView } from '@/hooks/useInView';
 import { Scissors, ArrowRight } from 'lucide-react';
 import type { Dictionary } from '@/types';
 import { FadeIn } from '@/components/ui/FadeIn';
@@ -15,6 +16,8 @@ interface UrgencySectionProps {
 
 export function UrgencySection({ dict }: UrgencySectionProps) {
   const [done, setDone] = useState(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleShown = useInView(titleRef, 0.6);
 
   // overflow-clip, not hidden: hidden would make the section a scroll container and break the sticky phone stage
   return (
@@ -36,7 +39,7 @@ export function UrgencySection({ dict }: UrgencySectionProps) {
             </span>
           </FadeIn>
           <FadeIn delay={0.08}>
-            <h2 className="t-h2 text-[clamp(2.2rem,5vw,4rem)]">
+            <h2 ref={titleRef} data-shown={titleShown || undefined} className="t-h2 text-[clamp(2.2rem,5vw,4rem)] text-balance">
               <Rich text={dict.title} tone="danger" />
             </h2>
           </FadeIn>

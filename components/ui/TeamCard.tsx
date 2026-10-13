@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import Image from 'next/image';
 import { useInView } from '@/hooks/useInView';
 import { cn, trackPointer } from '@/lib/utils';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
@@ -23,6 +24,7 @@ interface TeamCardProps {
 export function TeamCard({ member, index, onSelect }: TeamCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const vis = useInView(ref, 0.1);
+  const [failed, setFailed] = useState(false);
 
   return (
     <div
@@ -87,17 +89,15 @@ export function TeamCard({ member, index, onSelect }: TeamCardProps) {
         </div>
 
         <div className="ml-4 w-[96px] sm:w-[110px] lg:w-[120px] shrink-0 relative z-10 rounded-2xl overflow-hidden border border-white/10 bg-[#0B0F14]/50">
-          <img
-            src={member.image || '/images/team/default.webp'}
+          {/* Box is ~100x220 css px with object-cover on a square photo, so the needed width is the
+              box *height* (~210px): 220px css gets 750w at 3x DPR, decoding ~5x fewer pixels than the 1664px originals */}
+          <Image
+            src={failed ? '/images/team/default.webp' : member.image || '/images/team/default.webp'}
             alt={member.name}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover grayscale opacity-80 transition-[filter,opacity,scale] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] md:group-hover:grayscale-0 md:group-hover:opacity-100 md:group-hover:scale-105"
-            onError={(e) => {
-              if (e.currentTarget.src.indexOf('/images/team/default.webp') === -1) {
-                e.currentTarget.src = '/images/team/default.webp';
-              }
-            }}
+            fill
+            sizes="220px"
+            onError={() => setFailed(true)}
+            className="object-cover grayscale opacity-80 transition-[filter,opacity,scale] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] md:group-hover:grayscale-0 md:group-hover:opacity-100 md:group-hover:scale-105"
           />
         </div>
       </div>

@@ -530,6 +530,9 @@ section[data-idle] *::after {
 /* Lite tier (GlassTier decided this device can't afford the heavy material): a static aurora,
    so an idle page composites nothing instead of moving three full-screen layers forever. */
 html[data-glass="prism"] .aurora > span { animation: none; }
+@media (max-width: 767px) {
+  .aurora > span { animation: none; }
+}
 
 /* ---------- Accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -591,6 +594,19 @@ html[data-glass="ios"] .glass-strong {
   -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.05);
   backdrop-filter: blur(30px) saturate(200%) brightness(1.05);
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5), inset 0 -1px 1px rgba(255, 255, 255, 0.08), 0 16px 48px -20px rgba(0, 0, 0, 0.7);
+}
+/* Phones: blur cost scales with radius and every glass layer re-blurs each scrolled frame,
+   so the material gets a lighter recipe there (same look at arm's length) */
+@media (max-width: 767px) {
+  html[data-glass="ios"] .glass {
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+  }
+}
+html[data-glass] .glass .glass-chip,
+html[data-glass] .glass-strong .glass-chip {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 /* Specular rim instead of the blue/teal prism hairline */
 html[data-glass="ios"] .prism-edge::after {

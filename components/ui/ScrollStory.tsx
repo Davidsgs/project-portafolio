@@ -219,9 +219,7 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
   const scale = useTransform(progress, [0, 0.75, 1], reduce ? [1, 1, 1] : [0.94, 1, 0.97]);
   const rotateY = useTransform(progress, [0, 1], reduce ? [0, 0] : [-10, 6]);
   const rotateX = useTransform(progress, [0, 1], reduce ? [0, 0] : [6, -2]);
-  // Fully gone by 94%: the stage is lvh tall, so on phones with the URL bar showing it unpins a bit
-  // before progress hits 1 — a vignette still visible then would carry its bottom edge up as a line.
-  const vignette = useTransform(progress, [0.2, 0.8, 0.94], [0, 1, 0]);
+  const vignette = useTransform(progress, [0.2, 0.9], [0, 1]);
 
   // Swipe = jump to a scene. Lands 80% into it so its micro-animations have played by the time the
   // smooth scroll stops; swiping past the last scene leaves the story.
@@ -292,11 +290,13 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
             className="absolute inset-0 transition-opacity duration-700"
             style={{ opacity: step === 0 ? 0 : 1, background: 'radial-gradient(80vw 70vh at 50% 70vh, rgba(255,92,92,0.24), transparent 72%)' }}
           />
+          {/* Vignette lives in this tall faded layer too: its opacity is scroll-driven from JS and can lag
+              the compositor's sticky release by a few frames, so it must never have a bottom edge to show. */}
+          <motion.div
+            style={{ opacity: vignette }}
+            className="absolute inset-0 will-change-[opacity] shadow-[inset_0_0_120px_40px_rgba(120,0,0,0.55)] md:shadow-[inset_0_0_220px_60px_rgba(120,0,0,0.5)]"
+          />
         </div>
-        <motion.div
-          style={{ opacity: vignette }}
-          className="absolute inset-0 pointer-events-none will-change-[opacity] shadow-[inset_0_0_120px_40px_rgba(120,0,0,0.55)] md:shadow-[inset_0_0_220px_60px_rgba(120,0,0,0.5)]"
-        />
 
         {/* Giant timestamp behind the device, like a film title card */}
         <AnimatePresence>

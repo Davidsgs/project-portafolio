@@ -191,7 +191,7 @@ export function TeamMemberModal({ member, onClose }: TeamMemberModalProps) {
             ref={closeRef}
             onClick={onClose}
             aria-label="Cerrar"
-            className="btn-glass glass-chip fixed top-5 right-5 md:top-7 md:right-7 z-10 w-11 h-11 cursor-pointer"
+            className="btn-glass glass-chip fixed top-5 right-5 md:top-7 md:right-7 z-10 w-11 h-11 cursor-pointer text-black md:text-[#E6EDF3]"
           >
             <X size={18} />
           </button>

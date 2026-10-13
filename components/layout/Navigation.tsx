@@ -77,7 +77,8 @@ export function Navigation({ dict, lang }: NavigationProps) {
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex items-center no-underline"
           >
-            <img src="/logo.svg" alt="Noster Labs" width={400} height={70} fetchPriority="high" className="h-[20px] md:h-[22px] w-auto" />
+            {/* ?v=N: bump when logo.svg changes — the file is cached for hours (old copies had live text that Safari rendered in a fallback font) */}
+            <img src="/logo.svg?v=2" alt="Noster Labs" width={400} height={60} fetchPriority="high" className="h-[20px] md:h-[22px] w-auto" />
           </a>
 
           {/* Desktop links: the active one gets a sliding glass pill */}

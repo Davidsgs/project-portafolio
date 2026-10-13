@@ -178,7 +178,13 @@
     "send": "Send Message",
     "badge1": "Reply within 24 business hours",
     "badge2": "Full confidentiality",
-    "badge3": "Experienced team"
+    "badge3": "Experienced team",
+    "left": "{n} left",
+    "errName": "At least 2 characters.",
+    "errEmail": "Invalid email. E.g. name@company.com",
+    "errMessage": "Tell us a bit more (at least 10 characters).",
+    "sending": "Sending",
+    "sent": "Sent"
   },
   "footer": {
     "tagline": "The Digital Alchemists",

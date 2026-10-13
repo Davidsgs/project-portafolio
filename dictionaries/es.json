@@ -178,7 +178,13 @@
     "send": "Enviar Mensaje",
     "badge1": "Respuesta en 24 hs hábiles",
     "badge2": "Confidencialidad total",
-    "badge3": "Equipo con experiencia"
+    "badge3": "Equipo con experiencia",
+    "left": "Quedan {n}",
+    "errName": "Mínimo 2 caracteres.",
+    "errEmail": "Correo inválido. Ej: nombre@empresa.com",
+    "errMessage": "Contanos un poco más (mínimo 10 caracteres).",
+    "sending": "Procesando",
+    "sent": "Enviado"
   },
   "footer": {
     "tagline": "Los Alquimistas Digitales",

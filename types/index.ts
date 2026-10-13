@@ -69,6 +69,12 @@ export interface Dictionary {
     message: string;
     placeholder: string;
     send: string;
+    sending: string;
+    sent: string;
+    left: string;
+    errName: string;
+    errEmail: string;
+    errMessage: string;
     badge1: string;
     badge2: string;
     badge3: string;

@@ -78,28 +78,31 @@
     ]
   },
   "urgency": {
-    "eyebrow": "Mientras leés esto",
-    "title": "No lo perdiste por ~precio~. Lo perdiste por *tiempo*.",
+    "lead": "Pensá en el *último cliente* que perdiste.",
+    "title": "No lo perdiste por ~precio~.\nLo perdiste por",
     "steps": [
       {
         "time": "00:00",
         "title": "Te encuentra",
-        "desc": "Busca lo que necesita y llega a tu web. *Está listo para avanzar.*"
+        "desc": "Busca lo que necesita y llega a vos. *Está listo para avanzar.*"
       },
       {
-        "time": "+4 seg",
-        "title": "Tu web tarda",
-        "desc": "La página no carga. *Más de la mitad* abandona después de 3 segundos."
+        "time": "+5 min",
+        "title": "Te pide precio",
+        "desc": "Consulta precio y disponibilidad. Recibe una respuesta automática *y nada más*.",
+        "reason": 2
       },
       {
-        "time": "+3 horas",
-        "title": "Queda en espera",
-        "desc": "Pidió precio o disponibilidad y *quedó en la pila de pendientes*. Su interés se enfría."
+        "time": "+8 horas",
+        "title": "Lo armás a mano",
+        "desc": "El presupuesto sale de una planilla, *copiando y pegando* datos. Sigue esperando.",
+        "reason": 4
       },
       {
         "time": "+1 día",
         "title": "Elige a tu competencia",
-        "desc": "Encontró a alguien que *respondió primero*. Ese cliente ya no vuelve."
+        "desc": "Otro le respondió *primero*. Ese cliente ya no vuelve.",
+        "reason": 0
       }
     ],
     "breakTitle": "Cortemos esa *cadena*.",
@@ -116,13 +119,24 @@
       "chatName": "Tu Empresa",
       "chatMsg": "¡Hola! ¿Precio y disponibilidad?",
       "autoReply": "Recibimos tu consulta. Te respondemos a la brevedad.",
-      "lastSeen": "últ. vez hace 3 h",
-      "noReply": "3 h en espera",
+      "lastSeen": "en línea hace 5 min",
+      "noReply": "Esperando respuesta…",
       "notifApp": "Correo",
       "notifTitle": "¡Todo confirmado!",
       "notifBody": "Competencia S.A. · Gracias por elegirnos",
-      "tomorrow": "Mañana"
-    }
+      "tomorrow": "Mañana",
+      "sheetName": "presupuesto_final_v3.xlsx"
+    },
+    "titleWords": [
+      "procesos lentos",
+      "no aparecer en Google",
+      "olvidarte de responderle",
+      "cotizar tarde",
+      "hacer todo a mano",
+      "un pedido traspapelado",
+      "no tener turnos online"
+    ],
+    "reasonLabel": "Lo perdiste por"
   },
   "portfolio": {
     "label": "TRABAJOS SELECCIONADOS",
@@ -193,7 +207,7 @@
     "email": "Correo electrónico",
     "message": "Contanos sobre tu proyecto",
     "placeholder": "Tu idea, plazos o dudas…",
-    "send": "Enviar Mensaje",
+    "send": "Enviar mensaje por WhatsApp",
     "badge1": "Respuesta en 24 hs hábiles",
     "badge2": "Confidencialidad total",
     "badge3": "Equipo con experiencia",

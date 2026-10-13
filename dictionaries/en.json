@@ -78,28 +78,31 @@
     ]
   },
   "urgency": {
-    "eyebrow": "While you're reading this",
-    "title": "You didn't lose them on ~price~. You lost them on *time*.",
+    "lead": "Think about the *last client* you lost.",
+    "title": "You didn't lose them over ~price~.\nYou lost them over",
     "steps": [
       {
         "time": "00:00",
         "title": "They find you",
-        "desc": "They search for what they need and land on your site. *Ready to move forward.*"
+        "desc": "They search for what they need and land on you. *Ready to move forward.*"
       },
       {
-        "time": "+4 sec",
-        "title": "Your site is slow",
-        "desc": "The page won’t load. *More than half* leave after 3 seconds."
+        "time": "+5 min",
+        "title": "They ask for a price",
+        "desc": "They ask about price and availability. They get an auto-reply *and nothing else*.",
+        "reason": 2
       },
       {
-        "time": "+3 hours",
-        "title": "Left waiting",
-        "desc": "They asked for price or availability and *landed in the to-do pile*. Interest fades."
+        "time": "+8 hours",
+        "title": "You build it by hand",
+        "desc": "The quote comes out of a spreadsheet, *copy-pasting* data. They're still waiting.",
+        "reason": 4
       },
       {
         "time": "+1 day",
         "title": "They choose a competitor",
-        "desc": "They found someone who *answered first*. That client is gone for good."
+        "desc": "Someone else answered *first*. That client is gone for good.",
+        "reason": 0
       }
     ],
     "breakTitle": "Let's break the *chain*.",
@@ -116,13 +119,24 @@
       "chatName": "Your Company",
       "chatMsg": "Hi! Price and availability?",
       "autoReply": "We got your inquiry. We'll get back to you shortly.",
-      "lastSeen": "last seen 3 h ago",
-      "noReply": "3 h waiting",
+      "lastSeen": "online 5 min ago",
+      "noReply": "Waiting for a reply…",
       "notifApp": "Mail",
       "notifTitle": "All confirmed!",
       "notifBody": "Competitor Inc. · Thanks for choosing us",
-      "tomorrow": "Tomorrow"
-    }
+      "tomorrow": "Tomorrow",
+      "sheetName": "quote_final_v3.xlsx"
+    },
+    "titleWords": [
+      "slow processes",
+      "not showing up on Google",
+      "forgetting to reply",
+      "quoting too late",
+      "doing everything by hand",
+      "a misplaced order",
+      "no online booking"
+    ],
+    "reasonLabel": "You lost them over"
   },
   "portfolio": {
     "label": "SELECTED WORKS",
@@ -193,7 +207,7 @@
     "email": "Email address",
     "message": "Tell us about your project",
     "placeholder": "Your idea, timeline or questions…",
-    "send": "Send Message",
+    "send": "Send message via WhatsApp",
     "badge1": "Reply within 24 business hours",
     "badge2": "Full confidentiality",
     "badge3": "Experienced team",

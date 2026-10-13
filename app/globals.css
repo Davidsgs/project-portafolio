@@ -29,11 +29,6 @@
 
 
 
-  @keyframes ellipsis-blink {
-    0%, 20% { opacity: 0; }
-    50% { opacity: 1; }
-    100% { opacity: 0; }
-  }
 }
 
 /* ---------- Ambient motion (all transform/opacity only) ---------- */
@@ -116,9 +111,6 @@
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  .ellipsis-dot { animation: ellipsis-blink 1.4s infinite; }
-  .ellipsis-dot:nth-child(2) { animation-delay: 0.2s; }
-  .ellipsis-dot:nth-child(3) { animation-delay: 0.4s; }
 
 
 }
@@ -588,10 +580,6 @@ html[data-glass="prism"] .aurora > span { animation: none; }
 /* ---------- Accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
   .strike, .strike::after, [data-shown] .hl, [data-shown] .hl::after { transition: none !important; animation: none !important; }
-  .ellipsis-dot {
-    animation: none !important;
-    opacity: 1 !important;
-  }
   .aurora > span,
   .halo,
   .grid-floor-plane,

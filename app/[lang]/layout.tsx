@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Poppins, Space_Grotesk } from 'next/font/google';
+import { Caveat, Poppins, Space_Grotesk } from 'next/font/google';
 import '../globals.css';
 import { getDictionary } from '../i18n';
 import { Navigation } from '@/components/layout/Navigation';
@@ -12,6 +12,8 @@ const Footer = dynamic(() => import('@/components/layout/Footer').then(mod => mo
 
 const poppins = Poppins({ weight: ['400', '500', '600', '700'], subsets: ['latin'], variable: '--font-poppins', display: 'swap' });
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk', display: 'swap' });
+// Handwritten look for one rotating headline phrase; not preloaded since it's below the fold
+const caveat = Caveat({ weight: ['700'], subsets: ['latin'], variable: '--font-hand', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
   title: 'Noster Labs | Digital Products Studio',
@@ -38,7 +40,7 @@ export default async function RootLayout({
       <head>
         <link rel="preload" href="/logo.svg?v=2" as="image" type="image/svg+xml" fetchPriority="high" />
       </head>
-      <body className={`${poppins.variable} ${spaceGrotesk.variable} bg-[#0B0F14] text-[#E6EDF3] font-body selection:bg-[#4DA3FF]/30 overflow-x-clip select-none`}>
+      <body className={`${poppins.variable} ${spaceGrotesk.variable} ${caveat.variable} bg-[#0B0F14] text-[#E6EDF3] font-body selection:bg-[#4DA3FF]/30 overflow-x-clip select-none`}>
         <div className="noise-overlay" aria-hidden="true" />
         <SceneAurora />
         <GlassTier />

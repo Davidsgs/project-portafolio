@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import {
   animate,
   AnimatePresence,
@@ -12,10 +12,11 @@ import {
   useTransform,
   type MotionValue
 } from 'framer-motion';
-import { Search, Lock, RotateCw, CheckCheck, ChevronLeft, Clock, Mail, Check } from 'lucide-react';
+import { Search, Lock, CheckCheck, ChevronLeft, Clock, Mail, Check, FileSpreadsheet } from 'lucide-react';
 import type { Dictionary } from '@/types';
 import { Rich } from '@/components/ui/Rich';
 import { cn } from '@/lib/utils';
+import { Phrase, STYLES } from '@/components/ui/WordRotator';
 
 type Urgency = Dictionary['urgency'];
 type Phone = Urgency['phone'];
@@ -23,7 +24,7 @@ type Phone = Urgency['phone'];
 const EASE = [0.23, 1, 0.32, 1] as const;
 const COLORS = ['#4DA3FF', '#FF5C5C', '#FF5C5C', '#FF5C5C'];
 // Status-bar clock per scene: the story jumps hours, then a day
-const CLOCK = ['12:40', '12:40', '15:41', '09:12'];
+const CLOCK = ['12:40', '12:45', '20:45', '09:12'];
 
 // 0→1 progress inside scene `i` of `n`, from the story's overall scroll progress
 function useScene(progress: MotionValue<number>, i: number, n: number) {
@@ -33,8 +34,9 @@ function useScene(progress: MotionValue<number>, i: number, n: number) {
 /* ---------- Scenes (each fills the phone screen) ---------- */
 
 function SearchScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
-  const [chars, setChars] = useState(0);
-  useMotionValueEvent(t, 'change', (v) => setChars(Math.round(Math.min(1, v / 0.55) * p.query.length)));
+  const typed = (v: number) => Math.round(Math.min(1, v / 0.55) * p.query.length);
+  const [chars, setChars] = useState(() => typed(t.get()));
+  useMotionValueEvent(t, 'change', (v) => setChars(typed(v)));
   const tap = useTransform(t, [0.65, 0.8], [0, 1]);
 
   return (
@@ -63,42 +65,6 @@ function SearchScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
           <div className="h-1.5 w-3/5 rounded-full bg-white/10" />
         </div>
       ))}
-    </div>
-  );
-}
-
-function LoadingScene({ t, p, bare }: { t: MotionValue<number>; p: Phone; bare?: boolean }) {
-  // The bar crawls, then stalls at 72% — the page never arrives
-  const bar = useTransform(t, [0, 0.6], [0.05, 0.72]);
-  const secs = useTransform(t, (v) => `${(Math.min(1, v / 0.8) * 4).toFixed(1)} s`);
-  const late = useTransform(t, [0.4, 0.8], ['#E6EDF3', '#FF5C5C']);
-
-  return (
-    <div className="h-full flex flex-col">
-      {/* The browser frame has its own address bar */}
-      {!bare && (
-        <div className="mx-3 mt-2 flex items-center gap-1.5 h-7 rounded-lg bg-white/[0.08] px-2.5 text-[10px] text-[#E6EDF3]/80">
-          <Lock size={10} />
-          <span className="flex-1 truncate">{p.site}</span>
-          <RotateCw size={10} className="animate-spin" />
-        </div>
-      )}
-      <div className="mx-3 mt-1.5 h-[2px] rounded-full bg-white/10 overflow-hidden">
-        <motion.div style={{ scaleX: bar }} className="h-full origin-left bg-[#4DA3FF]" />
-      </div>
-
-      <div className="flex-1 flex flex-col items-center justify-center gap-4">
-        <div className="w-9 h-9 rounded-full border-2 border-white/10 border-t-[#FF5C5C] animate-spin" />
-        <motion.span style={{ color: late }} className="font-space-grotesk text-[34px] font-bold tabular-nums tracking-tight">
-          {secs}
-        </motion.span>
-      </div>
-
-      <div className="px-3.5 pb-6 space-y-2 animate-pulse">
-        <div className="h-16 rounded-xl bg-white/[0.05]" />
-        <div className="h-2 w-3/4 rounded-full bg-white/[0.07]" />
-        <div className="h-2 w-1/2 rounded-full bg-white/[0.07]" />
-      </div>
     </div>
   );
 }
@@ -135,6 +101,60 @@ function ChatScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
         >
           <Clock size={11} /> {p.noReply}
         </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// The quote, built by hand: spreadsheet cells fill one by one while the clock keeps running
+const SHEET_ROWS = 6;
+const SHEET_CELLS = SHEET_ROWS * 3;
+
+function SheetScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
+  const cells = (v: number) => Math.floor(Math.min(1, v / 0.85) * SHEET_CELLS);
+  // Start from the current value: on desktop the scene can mount mid-scrub
+  const [filled, setFilled] = useState(() => cells(t.get()));
+  useMotionValueEvent(t, 'change', (v) => setFilled(cells(v)));
+  // 7 h 35 min -> 8 h 04 min
+  const elapsed = useTransform(t, (v) => {
+    const m = 455 + Math.round(Math.min(1, v) * 29);
+    return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
+  });
+
+  return (
+    <div className="h-full flex flex-col">
+      <div className="flex items-center gap-1.5 px-2.5 py-2 bg-[#1D6F42]/25 border-b border-white/[0.06] text-[9px] font-semibold text-[#E6EDF3]/85">
+        <FileSpreadsheet size={11} className="text-[#3DDC84] shrink-0" />
+        <span className="truncate">{p.sheetName}</span>
+      </div>
+      <div className="grid grid-cols-[14px_repeat(3,1fr)] mx-2 mt-2 rounded-sm overflow-hidden border border-white/10 text-[7px] text-[#E6EDF3]/40">
+        <span className="bg-white/[0.04]" />
+        {['A', 'B', 'C'].map((c) => (
+          <span key={c} className="text-center py-0.5 bg-white/[0.04] border-l border-white/10">{c}</span>
+        ))}
+        {Array.from({ length: SHEET_ROWS }, (_, r) => (
+          <Fragment key={r}>
+            <span className="flex items-center justify-center bg-white/[0.04] border-t border-white/10">{r + 1}</span>
+            {[0, 1, 2].map((c) => {
+              const i = r * 3 + c;
+              return (
+                <span
+                  key={c}
+                  className={cn(
+                    'h-[18px] flex items-center px-1 border-t border-l border-white/10',
+                    i === filled && 'bg-[#3DDC84]/10 outline outline-1 -outline-offset-1 outline-[#3DDC84]'
+                  )}
+                >
+                  {i < filled && <span className="block h-1 rounded-full bg-white/25" style={{ width: `${40 + ((i * 37) % 50)}%` }} />}
+                </span>
+              );
+            })}
+          </Fragment>
+        ))}
+      </div>
+      <div className="flex-1 flex flex-col items-center justify-center gap-1">
+        <Clock size={14} className="text-[#FF5C5C]" />
+        <motion.span className="font-space-grotesk text-[20px] font-bold tabular-nums text-[#FF8A8A]">{elapsed}</motion.span>
       </div>
     </div>
   );
@@ -293,7 +313,7 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
   const s = dict.steps[step];
   const p = dict.phone;
   const t = scenes[step];
-  const urls = [p.query, p.site, p.contactUrl, p.rivalUrl];
+  const urls = [p.query, p.contactUrl, p.sheetName, p.rivalUrl];
 
   const glow = `0 30px 80px -20px rgba(0,0,0,0.8), 0 0 60px -10px ${color}55, inset 0 0 0 1px rgba(255,255,255,0.12)`;
   const lossTint = (
@@ -368,7 +388,7 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
 
         {/* Caption */}
         <div className="relative z-10 w-full max-w-[340px] md:max-w-[380px] text-center md:text-left" aria-hidden="true">
-          <div className="min-h-[124px] md:min-h-[210px]">
+          <div className="min-h-[158px] md:min-h-[262px]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={step}
@@ -386,6 +406,15 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
                 <p className="t-body text-[15px] md:text-[18px] leading-snug md:leading-relaxed">
                   <Rich text={s.desc} />
                 </p>
+                {s.reason !== undefined && (
+                  // Ties the step back to the headline: same phrase, same animation
+                  <span className="mt-3 md:mt-5 flex flex-wrap items-baseline justify-center md:justify-start gap-x-[0.35em] text-[15px] md:text-[19px] font-semibold">
+                    <span className="font-medium text-[#E6EDF3]/60">{dict.reasonLabel}</span>
+                    <motion.span initial={reduce ? false : 'in'} animate="show" className="whitespace-nowrap text-[#FF5C5C]">
+                      <Phrase word={dict.titleWords[s.reason]} style={STYLES[s.reason % STYLES.length]} />
+                    </motion.span>
+                  </span>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -424,8 +453,8 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
                 <AnimatePresence initial={false}>
                   <motion.div key={step} className="absolute inset-0" {...SCENE_FADE}>
                     {step === 0 && <SearchScene t={timed} p={p} />}
-                    {step === 1 && <LoadingScene t={timed} p={p} />}
-                    {step === 2 && <ChatScene t={timed} p={p} />}
+                    {step === 1 && <ChatScene t={timed} p={p} />}
+                    {step === 2 && <SheetScene t={timed} p={p} />}
                     {step === 3 && <LostScene t={timed} p={p} />}
                   </motion.div>
                 </AnimatePresence>
@@ -449,9 +478,8 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
                 <span className="w-3 h-3 rounded-full bg-[#28C840]" />
               </span>
               <div className="flex-1 max-w-[460px] mx-auto flex items-center gap-2 h-7 rounded-lg bg-white/[0.06] px-3 text-[12px] text-[#E6EDF3]/75">
-                {step === 0 ? <Search size={12} /> : <Lock size={12} />}
+                {step === 0 ? <Search size={12} /> : step === 2 ? <FileSpreadsheet size={12} /> : <Lock size={12} />}
                 <span className="flex-1 truncate tabular-nums">{urls[step]}</span>
-                {step === 1 && <RotateCw size={12} className="animate-spin" />}
               </div>
               <span className="w-[54px]" />
             </div>
@@ -463,8 +491,8 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
                 <AnimatePresence initial={false}>
                   <motion.div key={step} className="absolute inset-0 max-w-[360px] mx-auto pt-2" {...SCENE_FADE}>
                     {step === 0 && <SearchScene t={t} p={p} />}
-                    {step === 1 && <LoadingScene t={t} p={p} bare />}
-                    {step === 2 && <ChatScene t={t} p={p} />}
+                    {step === 1 && <ChatScene t={t} p={p} />}
+                    {step === 2 && <SheetScene t={t} p={p} />}
                     {step === 3 && <CheckoutScene t={t} p={p} />}
                   </motion.div>
                 </AnimatePresence>

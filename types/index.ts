@@ -30,9 +30,12 @@ export interface Dictionary {
     }[];
   };
   urgency: {
-    eyebrow: string;
+    lead: string;
     title: string;
-    steps: { time: string; title: string; desc: string }[];
+    titleWords: string[];
+    // reason: index into titleWords, shown as "Lo perdiste por …" under the step
+    steps: { time: string; title: string; desc: string; reason?: number }[];
+    reasonLabel: string;
     breakTitle: string;
     breakDesc: string;
     cta: string;
@@ -41,6 +44,7 @@ export interface Dictionary {
       site: string;
       contactUrl: string;
       rivalUrl: string;
+      sheetName: string;
       resultTitle: string;
       resultDesc: string;
       ad: string;

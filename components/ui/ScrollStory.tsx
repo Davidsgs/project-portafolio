@@ -190,9 +190,9 @@ function CheckoutScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
 /* ---------- Story ---------- */
 
 const SCENE_FADE = {
-  initial: { opacity: 0, scale: 0.96, filter: 'blur(3px)' },
-  animate: { opacity: 1, scale: 1, filter: 'blur(0px)' },
-  exit: { opacity: 0, scale: 1.03, filter: 'blur(3px)' },
+  initial: { opacity: 0, scale: 0.97 },
+  animate: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 1.02 },
   transition: { duration: 0.35, ease: EASE }
 };
 
@@ -203,12 +203,13 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
   const ref = useRef<HTMLDivElement>(null);
   const n = dict.steps.length;
   const [step, setStep] = useState(0);
+  const doneRef = useRef(false);
   const reduce = useReducedMotion();
 
   const { scrollYProgress: progress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   useMotionValueEvent(progress, 'change', (v) => {
     setStep(Math.min(n - 1, Math.floor(v * n)));
-    onDone(v > 0.97);
+    if ((v > 0.97) !== doneRef.current) onDone((doneRef.current = v > 0.97));
   });
 
   const scenes = [useScene(progress, 0, n), useScene(progress, 1, n), useScene(progress, 2, n), useScene(progress, 3, n)];
@@ -292,16 +293,16 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
         </div>
         <motion.div
           style={{ opacity: vignette }}
-          className="absolute inset-0 pointer-events-none shadow-[inset_0_0_120px_40px_rgba(120,0,0,0.55)] md:shadow-[inset_0_0_220px_60px_rgba(120,0,0,0.5)]"
+          className="absolute inset-0 pointer-events-none will-change-[opacity] shadow-[inset_0_0_120px_40px_rgba(120,0,0,0.55)] md:shadow-[inset_0_0_220px_60px_rgba(120,0,0,0.5)]"
         />
 
         {/* Giant timestamp behind the device, like a film title card */}
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence>
           <motion.div
             key={'bg' + step}
-            initial={{ opacity: 0, scale: 1.08 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: EASE }}
             aria-hidden="true"
             className="absolute top-[56%] md:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-space-grotesk font-bold text-[16vw] md:text-[14vw] leading-none tracking-[-0.05em] text-transparent [-webkit-text-stroke:1px_rgba(230,237,243,0.12)] md:[-webkit-text-stroke:1px_rgba(230,237,243,0.08)]"
@@ -321,9 +322,9 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={step}
-                initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.35, ease: EASE }}
               >
                 <span className="t-label inline-block rounded-full px-2.5 py-1 mb-2.5 md:mb-4 tabular-nums text-[#0B0F14]" style={{ background: color }}>
@@ -342,9 +343,9 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
         </div>
 
         {/* Phone (mobile) */}
-        <motion.div style={{ rotate, scale }} className="md:hidden relative z-10 mt-5" aria-hidden="true">
+        <motion.div style={{ rotate, scale }} className="md:hidden relative z-10 mt-5 will-change-transform" aria-hidden="true">
           <div
-            className="relative w-[min(56vw,224px)] aspect-[9/18.5] max-h-[46svh] rounded-[36px] p-[7px] bg-gradient-to-b from-[#2A3140] to-[#141821] transition-[box-shadow] duration-700"
+            className="relative w-[min(56vw,224px)] aspect-[9/18.5] max-h-[46svh] rounded-[36px] p-[7px] bg-gradient-to-b from-[#2A3140] to-[#141821]"
             style={{ boxShadow: glow }}
           >
             <div className="relative h-full rounded-[29px] overflow-hidden bg-[#0D1118]">
@@ -363,7 +364,7 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
               </div>
 
               <div className="absolute inset-x-0 top-7 bottom-0">
-                <AnimatePresence mode="popLayout" initial={false}>
+                <AnimatePresence initial={false}>
                   <motion.div key={step} className="absolute inset-0" {...SCENE_FADE}>
                     {step === 0 && <SearchScene t={t} p={p} />}
                     {step === 1 && <LoadingScene t={t} p={p} />}
@@ -381,7 +382,7 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
         <div className="hidden md:block relative z-10 [perspective:1400px]" aria-hidden="true">
           <motion.div
             style={{ rotateY, rotateX, scale, boxShadow: glow }}
-            className="relative w-[min(52vw,760px)] aspect-[16/10] max-h-[66svh] rounded-2xl overflow-hidden bg-[#0D1118] flex flex-col transition-[box-shadow] duration-700"
+            className="relative will-change-transform w-[min(52vw,760px)] aspect-[16/10] max-h-[66svh] rounded-2xl overflow-hidden bg-[#0D1118] flex flex-col"
           >
             {/* Chrome */}
             <div className="shrink-0 h-11 flex items-center gap-4 px-4 bg-[#161B24] border-b border-white/[0.06]">
@@ -402,7 +403,7 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
                 scale transform, which would upscale the scene's own layer as a bitmap) fills the window */}
             <div className="relative flex-1 overflow-hidden">
               <div className="absolute inset-0" style={{ zoom: 1.5 }}>
-                <AnimatePresence mode="popLayout" initial={false}>
+                <AnimatePresence initial={false}>
                   <motion.div key={step} className="absolute inset-0 max-w-[360px] mx-auto pt-2" {...SCENE_FADE}>
                     {step === 0 && <SearchScene t={t} p={p} />}
                     {step === 1 && <LoadingScene t={t} p={p} bare />}

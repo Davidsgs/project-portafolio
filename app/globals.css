@@ -595,12 +595,13 @@ html[data-glass="ios"] .glass-strong {
   backdrop-filter: blur(30px) saturate(200%) brightness(1.05);
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5), inset 0 -1px 1px rgba(255, 255, 255, 0.08), 0 16px 48px -20px rgba(0, 0, 0, 0.7);
 }
-/* Phones: blur cost scales with radius and every glass layer re-blurs each scrolled frame,
-   so the material gets a lighter recipe there (same look at arm's length) */
+/* Phones: no backdrop blur on cards. Every glass card re-blurs each scrolled frame (and every frame
+   while something animates behind it, like the Team constellation), which flickers/janks on Android
+   Chrome. The aurora is static on phones, so blur added little; a denser tint keeps the same material. */
 @media (max-width: 767px) {
   html[data-glass="ios"] .glass {
-    -webkit-backdrop-filter: blur(14px) saturate(170%);
-    backdrop-filter: blur(14px) saturate(170%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 html[data-glass] .glass .glass-chip,
@@ -618,6 +619,14 @@ html[data-glass="ios"] .glass.prism-edge {
   background:
     radial-gradient(120% 60% at 20% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
     linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.08) 100%);
+}
+/* Phones (no blur, see above): a dense base under the highlights so what's behind doesn't show through.
+   After the rules above so it wins over their `background` shorthand. */
+@media (max-width: 767px) {
+  html[data-glass="ios"] .glass,
+  html[data-glass="ios"] .glass.prism-edge {
+    background-color: rgba(14, 18, 28, 0.9);
+  }
 }
 html[data-glass="ios"] .field {
   background: rgba(255, 255, 255, 0.07);

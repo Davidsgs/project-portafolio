@@ -9,7 +9,7 @@ interface FooterProps {
 
 export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
   return (
-    <footer className="relative z-[60] overflow-hidden pt-20 pb-10 [background:radial-gradient(130%_160%_at_50%_10%,transparent_40%,#4DA3FF_100%),linear-gradient(to_bottom,transparent,#05070B_240px)]">
+    <footer className="relative z-[42] overflow-hidden pt-20 pb-10 [background:radial-gradient(130%_160%_at_50%_10%,transparent_40%,#4DA3FF_100%),linear-gradient(to_bottom,transparent,#05070B_240px)]">
       {/* Gradient transition zone at the top of the footer */}
       <div
         className="absolute top-0 left-0 right-0 h-[1px]"

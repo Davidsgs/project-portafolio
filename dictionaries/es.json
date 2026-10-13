@@ -79,12 +79,12 @@
   },
   "urgency": {
     "eyebrow": "Mientras leés esto",
-    "title": "Así se *pierde* un cliente",
+    "title": "No lo perdiste por ~precio~. Lo perdiste por *tiempo*.",
     "steps": [
       {
         "time": "00:00",
         "title": "Te encuentra",
-        "desc": "Busca lo que ofrecés y llega a tu web. *Está listo para comprar.*"
+        "desc": "Busca lo que necesita y llega a tu web. *Está listo para avanzar.*"
       },
       {
         "time": "+4 seg",
@@ -93,33 +93,35 @@
       },
       {
         "time": "+3 horas",
-        "title": "Nadie responde",
-        "desc": "Deja una consulta y *no recibe respuesta*. Su interés se enfría."
+        "title": "Queda en espera",
+        "desc": "Pidió precio o disponibilidad y *quedó en la pila de pendientes*. Su interés se enfría."
       },
       {
         "time": "+1 día",
-        "title": "Compra en tu competencia",
-        "desc": "Encontró a alguien *más rápido*. Ese cliente ya no vuelve."
+        "title": "Elige a tu competencia",
+        "desc": "Encontró a alguien que *respondió primero*. Ese cliente ya no vuelve."
       }
     ],
     "breakTitle": "Cortemos esa *cadena*.",
-    "breakDesc": "Webs *rápidas*, respuestas *automáticas* y sistemas que trabajan por vos *las 24 hs*.",
+    "breakDesc": "Webs *rápidas*, respuestas *automáticas* y procesos que avanzan solos, *las 24 hs*.",
     "cta": "Quiero resolverlo",
     "phone": {
-      "query": "desarrollo web a medida",
+      "query": "mejor opción cerca de mí",
       "site": "tuempresa.com",
-      "resultTitle": "Tu Empresa · Soluciones digitales",
-      "resultDesc": "Webs y apps que convierten.",
+      "contactUrl": "tuempresa.com/contacto",
+      "rivalUrl": "competencia.com/confirmacion",
+      "resultTitle": "Tu Empresa · Productos y servicios",
+      "resultDesc": "Calidad y atención personalizada.",
       "ad": "Patrocinado",
       "chatName": "Tu Empresa",
-      "chatMsg": "¡Hola! ¿Me pasás precio?",
+      "chatMsg": "¡Hola! ¿Precio y disponibilidad?",
+      "autoReply": "Recibimos tu consulta. Te respondemos a la brevedad.",
       "lastSeen": "últ. vez hace 3 h",
-      "noReply": "3 h sin respuesta",
-      "notifApp": "Pagos",
-      "notifTitle": "Compra confirmada",
-      "notifBody": "Competencia S.A. · ¡Gracias por elegirnos!",
-      "tomorrow": "Mañana",
-      "rival": "competencia.com"
+      "noReply": "3 h en espera",
+      "notifApp": "Correo",
+      "notifTitle": "¡Todo confirmado!",
+      "notifBody": "Competencia S.A. · Gracias por elegirnos",
+      "tomorrow": "Mañana"
     }
   },
   "portfolio": {

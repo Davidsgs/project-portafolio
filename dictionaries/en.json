@@ -79,12 +79,12 @@
   },
   "urgency": {
     "eyebrow": "While you're reading this",
-    "title": "How a client gets *lost*",
+    "title": "You didn't lose them on ~price~. You lost them on *time*.",
     "steps": [
       {
         "time": "00:00",
         "title": "They find you",
-        "desc": "They search for what you offer and land on your site. *Ready to buy.*"
+        "desc": "They search for what they need and land on your site. *Ready to move forward.*"
       },
       {
         "time": "+4 sec",
@@ -93,33 +93,35 @@
       },
       {
         "time": "+3 hours",
-        "title": "No one replies",
-        "desc": "They send a question and *get no answer*. Interest fades."
+        "title": "Left waiting",
+        "desc": "They asked for price or availability and *landed in the to-do pile*. Interest fades."
       },
       {
         "time": "+1 day",
-        "title": "They buy from a competitor",
-        "desc": "They found someone *faster*. That client is gone for good."
+        "title": "They choose a competitor",
+        "desc": "They found someone who *answered first*. That client is gone for good."
       }
     ],
     "breakTitle": "Let's break the *chain*.",
-    "breakDesc": "*Fast* websites, *automated* replies and systems that work for you *24/7*.",
+    "breakDesc": "*Fast* websites, *automated* replies and processes that run on their own, *24/7*.",
     "cta": "Fix it for me",
     "phone": {
-      "query": "custom web development",
+      "query": "best option near me",
       "site": "yourcompany.com",
-      "resultTitle": "Your Company · Digital solutions",
-      "resultDesc": "Websites and apps that convert.",
+      "contactUrl": "yourcompany.com/contact",
+      "rivalUrl": "competitor.com/confirmation",
+      "resultTitle": "Your Company · Products & services",
+      "resultDesc": "Quality and personal attention.",
       "ad": "Sponsored",
       "chatName": "Your Company",
-      "chatMsg": "Hi! Could you send me a price?",
+      "chatMsg": "Hi! Price and availability?",
+      "autoReply": "We got your inquiry. We'll get back to you shortly.",
       "lastSeen": "last seen 3 h ago",
-      "noReply": "3 h without a reply",
-      "notifApp": "Payments",
-      "notifTitle": "Purchase confirmed",
-      "notifBody": "Competitor Inc. · Thanks for choosing us!",
-      "tomorrow": "Tomorrow",
-      "rival": "competitor.com"
+      "noReply": "3 h waiting",
+      "notifApp": "Mail",
+      "notifTitle": "All confirmed!",
+      "notifBody": "Competitor Inc. · Thanks for choosing us",
+      "tomorrow": "Tomorrow"
     }
   },
   "portfolio": {

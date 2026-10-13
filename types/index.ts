@@ -39,18 +39,20 @@ export interface Dictionary {
     phone: {
       query: string;
       site: string;
+      contactUrl: string;
+      rivalUrl: string;
       resultTitle: string;
       resultDesc: string;
       ad: string;
       chatName: string;
       chatMsg: string;
+      autoReply: string;
       lastSeen: string;
       noReply: string;
       notifApp: string;
       notifTitle: string;
       notifBody: string;
       tomorrow: string;
-      rival: string;
     };
   };
   portfolio: {

@@ -35,12 +35,14 @@ export function SpotlightCard({ item, index }: SpotlightCardProps) {
       <div className="relative z-10 flex items-start justify-between mb-8">
         <div
           className="w-12 h-12 rounded-2xl flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] md:group-hover:scale-110 md:group-hover:-rotate-6"
+          // Opaque base under the tint: on the light iOS glass a see-through tile washed the icon out
           style={{
-            background: `linear-gradient(135deg, ${item.color}30, ${item.color}08)`,
-            boxShadow: `inset 0 0 0 1px ${item.color}40, 0 8px 24px -8px ${item.color}60`,
+            background: `linear-gradient(135deg, ${item.color}45, ${item.color}12), #0B0F14`,
+            boxShadow: `inset 0 0 0 1px ${item.color}70, 0 8px 24px -8px ${item.color}80`,
+            color: `color-mix(in srgb, ${item.color} 60%, white)`,
           }}
         >
-          <IconComponent size={20} strokeWidth={1.8} color={item.color} />
+          <IconComponent size={21} strokeWidth={2} />
         </div>
         <span className="font-space-grotesk text-[11px] font-semibold tracking-[0.2em] text-[#E6EDF3]/45">
           {String(index + 1).padStart(2, '0')}

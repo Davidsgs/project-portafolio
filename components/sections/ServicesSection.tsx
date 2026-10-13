@@ -5,7 +5,7 @@ import type { Dictionary } from '@/types';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ChevronDown } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { GridFloor } from '@/components/ui/Backdrops';
 
 interface ServicesSectionProps {
@@ -13,6 +13,10 @@ interface ServicesSectionProps {
 }
 
 const EASE = [0.23, 1, 0.32, 1] as const;
+const VISIBLE = 6;
+// Collapse: extra cards leave last-first, then they're unmounted
+const OUT_STAGGER = 0.05;
+const OUT_DURATION = 0.22;
 
 // Moves the glow layer itself (composite-only) rather than writing an inherited CSS variable on
 // the section, which would restyle every card on each pointer move.
@@ -25,19 +29,29 @@ function moveGlow(e: React.PointerEvent<HTMLElement>) {
 
 export function ServicesSection({ dict }: ServicesSectionProps) {
   const [showAll, setShowAll] = useState(false);
-  const shown = showAll ? dict.items : dict.items.slice(0, 6);
+  const [closing, setClosing] = useState(false);
+  const shown = showAll ? dict.items : dict.items.slice(0, VISIBLE);
+  const extra = dict.items.length - VISIBLE;
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const reduce = useReducedMotion();
 
   // No layout animation here: scaling the grid + glass cards while the section doubles in height
   // (single column on mobile) made the cards flicker. Extra cards just fade in; on collapse the
   // page is shifted so the button stays under the finger instead of the user being dropped 6 cards down.
-  const toggle = () => {
+  // Collapsing first plays the extra cards' exit, then unmounts them.
+  const collapse = () => {
     const btn = toggleRef.current;
     const before = btn?.getBoundingClientRect().top ?? 0;
-    setShowAll(!showAll);
-    if (showAll && btn) {
-      requestAnimationFrame(() => window.scrollBy({ top: btn.getBoundingClientRect().top - before, behavior: 'instant' }));
-    }
+    setShowAll(false);
+    setClosing(false);
+    if (btn) requestAnimationFrame(() => window.scrollBy({ top: btn.getBoundingClientRect().top - before, behavior: 'instant' }));
+  };
+  const toggle = () => {
+    if (closing) return;
+    if (!showAll) return setShowAll(true);
+    if (reduce) return collapse();
+    setClosing(true);
+    setTimeout(collapse, ((extra - 1) * OUT_STAGGER + OUT_DURATION) * 1000 + 30);
   };
 
   return (
@@ -55,12 +69,20 @@ export function ServicesSection({ dict }: ServicesSectionProps) {
               whileInView={{ opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE, delay: (i % 6) * 0.05 } }}
               viewport={{ once: true, margin: '-40px' }}
             >
-              <SpotlightCard item={item} index={i} />
+              {/* Separate layer for the exit, so it doesn't fight whileInView on the parent */}
+              <motion.div
+                className="h-full"
+                animate={closing && i >= VISIBLE
+                  ? { opacity: 0, y: 14, scale: 0.97, transition: { duration: OUT_DURATION, ease: 'easeIn', delay: (dict.items.length - 1 - i) * OUT_STAGGER } }
+                  : { opacity: 1, y: 0, scale: 1 }}
+              >
+                <SpotlightCard item={item} index={i} />
+              </motion.div>
             </motion.div>
           ))}
         </div>
 
-        {dict.items.length > 6 && (
+        {extra > 0 && (
           <div className="mt-10 flex justify-center">
             <button
               ref={toggleRef}
@@ -68,11 +90,11 @@ export function ServicesSection({ dict }: ServicesSectionProps) {
               aria-expanded={showAll}
               className="btn-glass glass-chip h-11 px-6 text-[14px] font-medium cursor-pointer"
             >
-              {showAll ? dict.viewLess : dict.viewMore}
+              {showAll && !closing ? dict.viewLess : dict.viewMore}
               <ChevronDown
                 size={16}
                 className="transition-transform duration-300"
-                style={{ transform: showAll ? 'rotate(180deg)' : 'none' }}
+                style={{ transform: showAll && !closing ? 'rotate(180deg)' : 'none' }}
               />
             </button>
           </div>

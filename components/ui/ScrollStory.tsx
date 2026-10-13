@@ -219,7 +219,9 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
   const scale = useTransform(progress, [0, 0.75, 1], reduce ? [1, 1, 1] : [0.94, 1, 0.97]);
   const rotateY = useTransform(progress, [0, 1], reduce ? [0, 0] : [-10, 6]);
   const rotateX = useTransform(progress, [0, 1], reduce ? [0, 0] : [6, -2]);
-  const vignette = useTransform(progress, [0.2, 0.88, 1], [0, 1, 0]);
+  // Fully gone by 94%: the stage is lvh tall, so on phones with the URL bar showing it unpins a bit
+  // before progress hits 1 — a vignette still visible then would carry its bottom edge up as a line.
+  const vignette = useTransform(progress, [0.2, 0.8, 0.94], [0, 1, 0]);
 
   // Swipe = jump to a scene. Lands 80% into it so its micro-animations have played by the time the
   // smooth scroll stops; swiping past the last scene leaves the story.

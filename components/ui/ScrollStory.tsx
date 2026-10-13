@@ -118,7 +118,7 @@ function ChatScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
         </div>
       </div>
 
-      <div className="flex-1 px-3 pt-5 flex flex-col items-end gap-3">
+      <div className="flex-1 px-3 pt-4 flex flex-col items-end gap-2.5">
         <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[#005C4B] px-3 py-2 text-[11px] text-white leading-snug">
           {p.chatMsg}
           <span className="flex items-center justify-end gap-1 mt-1 text-[8px] text-white/60">
@@ -131,7 +131,7 @@ function ChatScene({ t, p }: { t: MotionValue<number>; p: Phone }) {
         </div>
         <motion.div
           style={{ opacity: wait, y: waitY }}
-          className="self-center mt-4 flex items-center gap-1.5 rounded-full bg-[#FF5C5C]/15 border border-[#FF5C5C]/40 px-3 py-1.5 text-[10px] font-semibold text-[#FF8A8A]"
+          className="self-center mt-1.5 flex items-center gap-1.5 rounded-full bg-[#FF5C5C]/15 border border-[#FF5C5C]/40 px-3 py-1.5 text-[10px] font-semibold text-[#FF8A8A]"
         >
           <Clock size={11} /> {p.noReply}
         </motion.div>

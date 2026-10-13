@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useInView } from '@/hooks/useInView';
 import { Scissors, ArrowRight } from 'lucide-react';
 import type { Dictionary } from '@/types';
@@ -8,6 +8,8 @@ import { FadeIn } from '@/components/ui/FadeIn';
 import { Rich } from '@/components/ui/Rich';
 import { TimeRings } from '@/components/ui/Backdrops';
 import { ScrollStory } from '@/components/ui/ScrollStory';
+import { WordRotator } from '@/components/ui/WordRotator';
+import { LeadIn } from '@/components/ui/LeadIn';
 import { cn } from '@/lib/utils';
 
 interface UrgencySectionProps {
@@ -17,7 +19,14 @@ interface UrgencySectionProps {
 export function UrgencySection({ dict }: UrgencySectionProps) {
   const [done, setDone] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const titleShown = useInView(titleRef, 0.6);
+  const titleSeen = useInView(titleRef, 0.6);
+  // The headline waits for the lead-in sentence to finish rising, then arms its own effects
+  const [titleShown, setTitleShown] = useState(false);
+  useEffect(() => {
+    if (!titleSeen) return;
+    const t = setTimeout(() => setTitleShown(true), 850);
+    return () => clearTimeout(t);
+  }, [titleSeen]);
 
   // overflow-clip, not hidden: hidden would make the section a scroll container and break the sticky phone stage
   return (
@@ -26,21 +35,17 @@ export function UrgencySection({ dict }: UrgencySectionProps) {
 
       <div className="relative max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
         {/* Header */}
-        <div className="flex flex-col items-center text-center gap-5 mb-16 md:mb-20">
-          <FadeIn>
-            <span className="t-label glass-chip inline-flex items-center gap-2 rounded-full py-2 px-4 text-[#E6EDF3]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5C5C] animate-pulse-dot" />
-              {dict.eyebrow}
-              <span className="inline-flex">
-                <span className="ellipsis-dot">.</span>
-                <span className="ellipsis-dot">.</span>
-                <span className="ellipsis-dot">.</span>
-              </span>
-            </span>
-          </FadeIn>
-          <FadeIn delay={0.08}>
-            <h2 ref={titleRef} data-shown={titleShown || undefined} className="t-h2 text-[clamp(2.2rem,5vw,4rem)] text-balance">
+        <div className="flex flex-col items-center text-center gap-6 mb-16 md:mb-20">
+          <LeadIn text={dict.lead} />
+          <FadeIn delay={0.85} className="w-full">
+            {/* Line break comes from the dictionary (pre-line); the rotating phrase gets its own line */}
+            <h2 ref={titleRef} data-shown={titleShown || undefined} className="t-h2 w-full text-[clamp(2.2rem,5vw,4rem)] whitespace-pre-line">
               <Rich text={dict.title} tone="danger" />
+              <span className="sr-only"> {dict.titleWords[0]}.</span>
+              {/* Fixed-height line: phrases have different looks/sizes, the content below must not jump */}
+              <span className="block text-[#FF5C5C] text-[min(1em,7vw)]" style={{ height: '1.2em' }}>
+                <WordRotator words={dict.titleWords} suffix="." start={titleShown} />
+              </span>
             </h2>
           </FadeIn>
         </div>

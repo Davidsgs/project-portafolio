@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { X } from 'lucide-react';
@@ -36,6 +36,38 @@ const itemVariants: Variants = {
   hidden: { opacity: 0, y: 18 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } }
 };
+
+// Tinted shimmer + spinner while the photo downloads, then it develops in (fade, de-blur, settle).
+function Photo({ src, alt, color }: { src: string; alt: string; color: string }) {
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 overflow-hidden transition-opacity duration-500 ${loaded ? 'opacity-0' : 'opacity-100'}`}
+        style={{ background: `linear-gradient(135deg, ${color}26, #0B0F14 75%)` }}
+      >
+        <div className="absolute inset-0 photo-shimmer" />
+        <div
+          className="absolute top-1/2 left-1/2 -mt-5 -ml-5 w-10 h-10 rounded-full border-2 border-white/10 animate-spin motion-reduce:animate-none"
+          style={{ borderTopColor: color }}
+        />
+      </div>
+      <Image
+        src={failed ? '/images/team/default.webp' : src}
+        alt={alt}
+        fill
+        sizes="(min-width: 768px) 50vw, 100vw"
+        onLoad={() => setLoaded(true)}
+        onError={() => (failed ? setLoaded(true) : setFailed(true))}
+        className={`object-cover transition-[opacity,scale,filter] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:scale-100 motion-reduce:blur-none ${
+          loaded ? 'opacity-100 scale-100 blur-none' : 'opacity-0 scale-[1.06] blur-[10px]'
+        }`}
+      />
+    </>
+  );
+}
 
 export function TeamMemberModal({ member, onClose }: TeamMemberModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -83,13 +115,7 @@ export function TeamMemberModal({ member, onClose }: TeamMemberModalProps) {
           >
             {/* Photo */}
             <div className="relative w-full h-[42vh] md:h-full md:w-1/2 shrink-0 overflow-hidden">
-              <Image
-                src={member.image || '/images/team/default.webp'}
-                alt={member.name}
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-              />
+              <Photo key={member.name} src={member.image || '/images/team/default.webp'} alt={member.name} color={member.color} />
               <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#0B0F14]/90 via-transparent to-transparent" />
               <div
                 className="absolute inset-0 pointer-events-none"

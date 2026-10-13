@@ -35,10 +35,12 @@ export function HeroSection({ dict }: HeroSectionProps) {
           </span>
         </FadeIn>
 
-        <div className="w-[92vw] md:w-[min(88vw,820px)]" style={{ aspectRatio: '400/106' }}>
+        {/* Width is also capped by viewport height (3.77 = 400/106) so short screens like 1280x720 fit the
+            whole hero; never below 280px */}
+        <div className="w-[92vw] md:w-[clamp(280px,calc((100svh-470px)*3.77),min(88vw,820px))]" style={{ aspectRatio: '400/106' }}>
           {/* SMIL-animated logo; reduced-motion users get the static one */}
           <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcSet="/logo.svg" />
+            <source media="(prefers-reduced-motion: reduce)" srcSet="/logo.svg?v=2" />
             <img
               src="/videos/loop-animado.svg"
               alt="Noster Labs"
@@ -76,7 +78,7 @@ export function HeroSection({ dict }: HeroSectionProps) {
       </div>
 
       {/* Scroll cue: a light dropping down a hairline */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 z-[2]">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 z-[2] [@media(max-height:700px)]:hidden">
         <span className="font-space-grotesk text-[11px] font-semibold tracking-[0.3em] uppercase text-[#E6EDF3]/60">
           Scroll
         </span>

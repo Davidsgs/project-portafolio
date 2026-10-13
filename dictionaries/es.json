@@ -104,7 +104,23 @@
     ],
     "breakTitle": "Cortemos esa *cadena*.",
     "breakDesc": "Webs *rápidas*, respuestas *automáticas* y sistemas que trabajan por vos *las 24 hs*.",
-    "cta": "Quiero resolverlo"
+    "cta": "Quiero resolverlo",
+    "phone": {
+      "query": "desarrollo web a medida",
+      "site": "tuempresa.com",
+      "resultTitle": "Tu Empresa · Soluciones digitales",
+      "resultDesc": "Webs y apps que convierten.",
+      "ad": "Patrocinado",
+      "chatName": "Tu Empresa",
+      "chatMsg": "¡Hola! ¿Me pasás precio?",
+      "lastSeen": "últ. vez hace 3 h",
+      "noReply": "3 h sin respuesta",
+      "notifApp": "Pagos",
+      "notifTitle": "Compra confirmada",
+      "notifBody": "Competencia S.A. · ¡Gracias por elegirnos!",
+      "tomorrow": "Mañana",
+      "rival": "competencia.com"
+    }
   },
   "portfolio": {
     "label": "TRABAJOS SELECCIONADOS",

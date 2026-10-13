@@ -104,7 +104,23 @@
     ],
     "breakTitle": "Let's break the *chain*.",
     "breakDesc": "*Fast* websites, *automated* replies and systems that work for you *24/7*.",
-    "cta": "Fix it for me"
+    "cta": "Fix it for me",
+    "phone": {
+      "query": "custom web development",
+      "site": "yourcompany.com",
+      "resultTitle": "Your Company · Digital solutions",
+      "resultDesc": "Websites and apps that convert.",
+      "ad": "Sponsored",
+      "chatName": "Your Company",
+      "chatMsg": "Hi! Could you send me a price?",
+      "lastSeen": "last seen 3 h ago",
+      "noReply": "3 h without a reply",
+      "notifApp": "Payments",
+      "notifTitle": "Purchase confirmed",
+      "notifBody": "Competitor Inc. · Thanks for choosing us!",
+      "tomorrow": "Tomorrow",
+      "rival": "competitor.com"
+    }
   },
   "portfolio": {
     "label": "SELECTED WORKS",

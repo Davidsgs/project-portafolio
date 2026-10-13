@@ -36,6 +36,22 @@ export interface Dictionary {
     breakTitle: string;
     breakDesc: string;
     cta: string;
+    phone: {
+      query: string;
+      site: string;
+      resultTitle: string;
+      resultDesc: string;
+      ad: string;
+      chatName: string;
+      chatMsg: string;
+      lastSeen: string;
+      noReply: string;
+      notifApp: string;
+      notifTitle: string;
+      notifBody: string;
+      tomorrow: string;
+      rival: string;
+    };
   };
   portfolio: {
     label: string;

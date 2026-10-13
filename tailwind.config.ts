@@ -14,6 +14,7 @@ const config: Config = {
         body: ["var(--font-poppins)", "sans-serif"],
         poppins: ["var(--font-poppins)", "sans-serif"],
         "space-grotesk": ["var(--font-space-grotesk)", "sans-serif"],
+        hand: ["var(--font-hand)", "cursive"],
       },
     },
   },

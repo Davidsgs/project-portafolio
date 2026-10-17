@@ -44,7 +44,7 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
                 info@nosterlabs.com
               </a>
               <span className="glass-chip font-space-grotesk text-[11px] tracking-[0.1em] uppercase rounded-full px-3 py-1.5 w-max">
-                Worldwide Remote
+                {dict.remote}
               </span>
             </div>
           </div>
@@ -90,7 +90,10 @@ export function Footer({ dict, accentColor = "#4DA3FF" }: FooterProps) {
           <span className="text-center">
             {dict.copy}
           </span>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {dict.legal.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-white transition-colors duration-200 no-underline">{l.label}</a>
+            ))}
             <a
               href="https://wa.me/5491173650421"
               target="_blank"

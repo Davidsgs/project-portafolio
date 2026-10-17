@@ -118,7 +118,7 @@ export function ContactForm({ dict }: ContactFormProps) {
 
       <div className="relative grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
         {renderField('name',
-          <input {...fieldProps('name')} type="text" autoComplete="name" placeholder="Jhon Mendez" onChange={(e) => update('name', e.target.value)} />
+          <input {...fieldProps('name')} type="text" autoComplete="name" placeholder={dict.namePh} onChange={(e) => update('name', e.target.value)} />
         )}
         {renderField('email',
           <input
@@ -128,7 +128,7 @@ export function ContactForm({ dict }: ContactFormProps) {
             inputMode="email"
             autoCapitalize="none"
             spellCheck={false}
-            placeholder="john@company.com"
+            placeholder={dict.emailPh}
             onChange={(e) => update('email', e.target.value.replace(/\s/g, ''))}
           />
         )}
@@ -168,6 +168,10 @@ export function ContactForm({ dict }: ContactFormProps) {
           </>
         )}
       </button>
+      <p className="relative mt-4 text-center text-[13px] text-[#E6EDF3]/70">
+        {dict.consent}{' '}
+        <a href={dict.privacyHref} className="underline underline-offset-2 hover:text-[#4DA3FF]">{dict.consentLink}</a>.
+      </p>
     </form>
   );
 }

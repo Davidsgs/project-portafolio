@@ -53,6 +53,8 @@ export function Navigation({ dict, lang }: NavigationProps) {
     if (el) {
       const y = el.getBoundingClientRect().top + window.scrollY - 80;
       window.scrollTo({ top: y, behavior: 'smooth' });
+    } else {
+      window.location.assign(`/${lang}#${id.replace('#', '')}`);
     }
   };
 

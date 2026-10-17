@@ -15,7 +15,7 @@ export function HeroSection({ dict }: HeroSectionProps) {
     <section id="hero" className="relative z-[1] min-h-[640px] h-svh flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]">
         <BeamsCanvas />
-        <div className="bg-grid" />
+        <div className="editorial-guides" aria-hidden="true" />
       </div>
 
       {/* Glow pooled behind the logo */}
@@ -26,13 +26,7 @@ export function HeroSection({ dict }: HeroSectionProps) {
 
       <div className="relative z-[2] w-full max-w-[1200px] mx-auto px-[clamp(20px,5vw,64px)] py-24 flex flex-col items-center text-center">
         <FadeIn delay={0.1} className="mb-7">
-          <span className="t-label glass-chip inline-flex items-center gap-2.5 text-[#E6EDF3] py-2 px-4 rounded-full">
-            <span className="relative flex w-1.5 h-1.5">
-              <span className="absolute inset-0 rounded-full bg-[#00D1B2] animate-ring-pulse" />
-              <span className="relative w-1.5 h-1.5 rounded-full bg-[#00D1B2]" />
-            </span>
-            {dict.eyebrow}
-          </span>
+          <span className="t-label text-[#E6EDF3]/80">{dict.eyebrow}</span>
         </FadeIn>
 
         {/* Width is also capped by viewport height (3.77 = 400/106) so short screens like 1280x720 fit the

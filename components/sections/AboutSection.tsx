@@ -1,7 +1,7 @@
 import type { Dictionary } from '@/types';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { StatItem } from '@/components/ui/StatItem';
-import { TerminalWindow } from '@/components/ui/TerminalWindow';
+import { ProcessSteps } from '@/components/ui/ProcessSteps';
 import { TypewriterText } from '@/components/ui/TypewriterText';
 import { GradientReveal } from '@/components/ui/GradientReveal';
 import { CircuitLines } from '@/components/ui/Backdrops';
@@ -24,15 +24,15 @@ export function AboutSection({ dict, accentColor = "#4DA3FF", tealColor = "#00D1
       <div className="relative max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(40px,8vw,96px)] items-center">
 
-          {/* Image / Canvas */}
+          {/* How we work */}
           <FadeIn direction="left" className="flex justify-center md:justify-end">
-            <TerminalWindow accent={accentColor} teal={tealColor} />
+            <ProcessSteps label={dict.processLabel} steps={dict.steps} />
           </FadeIn>
 
           {/* Text */}
           <FadeIn direction="right">
-            <SectionChip index="04" label={dict.label} className="mb-6" />
-            <h2 className="t-h2 mb-7">
+            <div className="mb-6 flex justify-center"><SectionChip index="04" label={dict.label} /></div>
+            <h2 className="t-h2 mb-7 text-center">
               <TypewriterText
                 text={dict.title1}
                 as="span"
@@ -48,16 +48,16 @@ export function AboutSection({ dict, accentColor = "#4DA3FF", tealColor = "#00D1
                 toColor={tealColor}
               />
             </h2>
-            <p className="t-lead mb-4">
+            <p className="t-lead mb-4 md:text-justify md:hyphens-auto">
               <Rich text={dict.p1} />
             </p>
-            <p className="t-lead mb-10">
+            <p className="t-lead mb-10 md:text-justify md:hyphens-auto">
               <Rich text={dict.p2} />
             </p>
 
             {/* Stats */}
-            <div className="flex gap-[clamp(20px,4vw,48px)] flex-wrap">
-              <StatItem value="5+" label={dict.stat3} color="#E6EDF3" />
+            <div className="flex justify-center">
+              <StatItem value="5+" label={dict.stat3} />
             </div>
           </FadeIn>
         </div>

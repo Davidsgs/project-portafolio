@@ -33,12 +33,8 @@ export function LeadIn({ text }: { text: string }) {
 
   return (
     <motion.div ref={ref} initial={reduce ? 'show' : 'hide'} animate={state} className="flex flex-col items-center gap-4">
-      <div className="flex items-center gap-3" aria-hidden="true">
+      <div className="flex items-center" aria-hidden="true">
         <motion.span variants={rule(1)} className="block h-px w-[min(18vw,120px)] bg-gradient-to-l from-[#FF5C5C]/70 to-transparent" />
-        <span className="relative flex w-2 h-2">
-          <span className="absolute inset-0 rounded-full bg-[#FF5C5C] animate-ring-pulse" />
-          <span className="relative w-2 h-2 rounded-full bg-[#FF5C5C] shadow-[0_0_12px_rgba(255,92,92,0.8)]" />
-        </span>
         <motion.span variants={rule(0)} className="block h-px w-[min(18vw,120px)] bg-gradient-to-r from-[#FF5C5C]/70 to-transparent" />
       </div>
       <p className="text-[clamp(1.1rem,1.7vw,1.4rem)] leading-snug tracking-[-0.005em] text-[#E6EDF3]/70 text-balance max-w-[42ch]">

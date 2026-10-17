@@ -2,7 +2,7 @@ import type { Dictionary } from '@/types';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { ContactForm } from '@/components/features/ContactForm';
 import { SectionChip } from '@/components/ui/SectionHeader';
-import { ShieldCheck, Lock, Users } from 'lucide-react';
+import { ShieldCheck, Lock, Globe } from 'lucide-react';
 import { LightCurtains } from '@/components/ui/Backdrops';
 import { Rich } from '@/components/ui/Rich';
 
@@ -14,7 +14,6 @@ export function ContactSection({ dict }: ContactSectionProps) {
   const badges = [
     { icon: ShieldCheck, color: '#4DA3FF', text: dict.badge1 },
     { icon: Lock, color: '#00D1B2', text: dict.badge2 },
-    { icon: Users, color: '#8B84FF', text: dict.badge3 }
   ];
 
   const titleParts = dict.title.split(/(\*[^*]+\*|_[^_]+_)/g).filter(Boolean);
@@ -44,10 +43,7 @@ export function ContactSection({ dict }: ContactSectionProps) {
             </p>
 
             <div className="flex items-center gap-3 mb-8">
-              <span className="relative flex w-2.5 h-2.5">
-                <span className="absolute inset-0 rounded-full border-2 border-[#00D1B2] animate-ring-pulse" />
-                <span className="relative w-2.5 h-2.5 rounded-full bg-[#00D1B2] shadow-[0_0_10px_#00D1B2]" />
-              </span>
+              <Globe size={16} color="#00D1B2" aria-hidden="true" />
               <span className="t-label text-[#E6EDF3]">
                 {dict.location}
               </span>

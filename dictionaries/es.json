@@ -8,9 +8,9 @@
   },
   "hero": {
     "eyebrow": "ESTUDIO DE INGENIERÍA DIGITAL",
-    "h1a": "Los",
-    "h1b": "Alquimistas",
-    "h1c": "Digitales.",
+    "h1a": "Noster Labs,",
+    "h1b": "Estudio de",
+    "h1c": "Ingeniería Digital",
     "body": "Convertimos tu idea en un *producto digital* rápido, claro y listo para *crecer*.",
     "cta1": "Empezar mi proyecto",
     "cta2": "Ver trabajos"
@@ -18,62 +18,81 @@
   "services": {
     "label": "NUESTROS SERVICIOS",
     "title": "Todo lo que necesitás para *crecer*",
-    "viewMore": "Ver todos los servicios",
-    "viewLess": "Ver menos",
-    "items": [
+    "groups": [
       {
-        "icon": "drafting-compass",
+        "label": "CONSTRUIR",
+        "title": "Lo que tu cliente ve y usa",
         "color": "#4DA3FF",
-        "title": "Diseño de Producto",
-        "desc": "De la idea a un producto *validado*, con *tracción* desde el día uno."
+        "items": [
+          {
+            "icon": "drafting-compass",
+            "color": "#4DA3FF",
+            "title": "Diseño de Producto",
+            "desc": "De la idea a un producto *validado*, con *tracción* desde el día uno."
+          },
+          {
+            "icon": "code-2",
+            "color": "#584DB4",
+            "title": "Web & Apps a Medida",
+            "desc": "Plataformas *rápidas* y *escalables*, hechas a tu medida."
+          },
+          {
+            "icon": "sparkles",
+            "color": "#00D1B2",
+            "title": "Diseño de Marca",
+            "desc": "Identidades *modernas* que destacan y *conectan*."
+          }
+        ]
       },
       {
-        "icon": "handshake",
+        "label": "AUTOMATIZAR",
+        "title": "Lo que corre solo, detrás de escena",
         "color": "#00D1B2",
-        "title": "Socio Tecnológico",
-        "desc": "Somos *parte de tu equipo*: priorizamos y ejecutamos lo que te hace crecer."
+        "items": [
+          {
+            "icon": "bot",
+            "color": "#584DB4",
+            "title": "Automatización con IA",
+            "desc": "Menos tareas manuales. *IA* que *optimiza* tus operaciones."
+          },
+          {
+            "icon": "monitor-cog",
+            "color": "#4DA3FF",
+            "title": "Sistemas Internos",
+            "desc": "Herramientas internas con *visibilidad* y *control* total."
+          },
+          {
+            "icon": "chart-line",
+            "color": "#4DA3FF",
+            "title": "Tecnología para el Crecimiento",
+            "desc": "Marketing, datos y tecnología en un solo *motor de crecimiento*."
+          }
+        ]
       },
       {
-        "icon": "code-2",
-        "color": "#584DB4",
-        "title": "Web & Apps a Medida",
-        "desc": "Plataformas *rápidas* y *escalables*, hechas a tu medida."
-      },
-      {
-        "icon": "bot",
-        "color": "#584DB4",
-        "title": "Automatización con IA",
-        "desc": "Menos tareas manuales. *IA* que *optimiza* tus operaciones."
-      },
-      {
-        "icon": "monitor-cog",
-        "color": "#4DA3FF",
-        "title": "Sistemas Internos",
-        "desc": "Herramientas internas con *visibilidad* y *control* total."
-      },
-      {
-        "icon": "sparkles",
-        "color": "#00D1B2",
-        "title": "Diseño de Marca",
-        "desc": "Identidades *modernas* que destacan y *conectan*."
-      },
-      {
-        "icon": "refresh-cw",
-        "color": "#00D1B2",
-        "title": "Mantenimiento y Evolución",
-        "desc": "Actualizaciones, migraciones y mejoras *sin fricción*."
-      },
-      {
-        "icon": "shield-check",
-        "color": "#584DB4",
-        "title": "Seguridad",
-        "desc": "*Auditorías* que detectan riesgos y *protegen* a tus usuarios."
-      },
-      {
-        "icon": "chart-line",
-        "color": "#4DA3FF",
-        "title": "Tecnología para el Crecimiento",
-        "desc": "Marketing, datos y tecnología en un solo *motor de crecimiento*."
+        "label": "ACOMPAÑAR",
+        "title": "Lo que pasa después del lanzamiento",
+        "color": "#8B84FF",
+        "items": [
+          {
+            "icon": "handshake",
+            "color": "#00D1B2",
+            "title": "Socio Tecnológico",
+            "desc": "Somos *parte de tu equipo*: priorizamos y ejecutamos lo que te hace crecer."
+          },
+          {
+            "icon": "refresh-cw",
+            "color": "#00D1B2",
+            "title": "Mantenimiento y Evolución",
+            "desc": "Actualizaciones, migraciones y mejoras *sin fricción*."
+          },
+          {
+            "icon": "shield-check",
+            "color": "#584DB4",
+            "title": "Seguridad",
+            "desc": "*Auditorías* que detectan riesgos y *protegen* a tus usuarios."
+          }
+        ]
       }
     ]
   },
@@ -140,16 +159,16 @@
   },
   "portfolio": {
     "label": "TRABAJOS SELECCIONADOS",
-    "title": "Proyectos reales, *resultados reales*",
+    "title": "Proyectos reales para *negocios reales*",
     "marqueeWords": [
-      "CREATIVIDAD",
-      "TECNOLOGÍA",
-      "DISEÑO",
       "PRODUCTO",
-      "CÓDIGO",
-      "IMPACTO",
-      "INNOVACIÓN",
-      "DIGITAL"
+      "WEB",
+      "APPS",
+      "AUTOMATIZACIÓN",
+      "MARCA",
+      "SISTEMAS",
+      "DISEÑO",
+      "CÓDIGO"
     ],
     "items": [
       {
@@ -196,30 +215,52 @@
     "p1": "Nos *involucramos*, hacemos las preguntas difíciles y cuidamos el resultado *como si fuera nuestro*.",
     "p2": "Equipo *pequeño y directo*, sin intermediarios. Marca, software, diseño e IA, *100% remoto* para clientes de todo el mundo.",
     "stat3": "AÑOS DE EXPERIENCIA",
-    "cta": "Conocé nuestro proceso"
+    "processLabel": "CÓMO TRABAJAMOS",
+    "steps": [
+      {
+        "title": "Exploración",
+        "desc": "Entendemos *tu negocio*, tus clientes y qué problema conviene *resolver primero*."
+      },
+      {
+        "title": "Propuesta",
+        "desc": "Te pasamos *por escrito* el alcance, los plazos y el precio *antes de empezar*."
+      },
+      {
+        "title": "Implementación",
+        "desc": "Diseñamos y construimos *por etapas*, con avances que *ves y probás*."
+      },
+      {
+        "title": "Mantenimiento",
+        "desc": "Después del lanzamiento *seguimos con vos*: soporte, mejoras y seguridad."
+      }
+    ]
   },
   "contact": {
     "label": "HABLEMOS",
     "title": "No dejes que siga *pasando*. _Hablemos hoy._",
-    "desc": "Contanos tu idea y te decimos *cómo llevarla al siguiente nivel*.",
+    "desc": "Contanos tu idea y te decimos *qué construir primero* y cuánto cuesta.",
     "location": "Remoto a Nivel Mundial",
     "name": "Nombre completo",
     "email": "Correo electrónico",
     "message": "Contanos sobre tu proyecto",
     "placeholder": "Tu idea, plazos o dudas…",
     "send": "Enviar mensaje por WhatsApp",
-    "badge1": "Respuesta en 24 hs hábiles",
+    "badge1": "Propuesta con alcance, plazos y precio claros",
     "badge2": "Confidencialidad total",
-    "badge3": "Equipo con experiencia",
     "left": "Quedan {n}",
     "errName": "Mínimo 2 caracteres.",
     "errEmail": "Correo inválido. Ej: nombre@empresa.com",
     "errMessage": "Contanos un poco más (mínimo 10 caracteres).",
     "sending": "Procesando",
-    "sent": "Enviado"
+    "sent": "Enviado",
+    "namePh": "Tu nombre",
+    "emailPh": "nombre@empresa.com",
+    "consent": "Al enviar aceptás nuestra",
+    "consentLink": "política de privacidad",
+    "privacyHref": "/es/privacy"
   },
   "footer": {
-    "tagline": "Los Alquimistas Digitales",
+    "tagline": "Estudio de Ingeniería Digital",
     "description": "No somos un proveedor más. Somos tu socio tecnológico estratégico.",
     "contactTitle": "Contacto",
     "linksTitle": "Navegación",
@@ -227,23 +268,34 @@
     "links": [
       {
         "label": "Servicios",
-        "hash": "#services"
+        "hash": "/es#services"
       },
       {
         "label": "Contacto",
-        "hash": "#contact"
+        "hash": "/es#contact"
       },
       {
         "label": "Portafolio",
-        "hash": "#portfolio"
+        "hash": "/es#portfolio"
       },
       {
         "label": "Nosotros",
-        "hash": "#about"
+        "hash": "/es#about"
       },
       {
         "label": "Equipo",
-        "hash": "#team"
+        "hash": "/es#team"
+      }
+    ],
+    "remote": "Remoto a nivel mundial",
+    "legal": [
+      {
+        "label": "Privacidad",
+        "href": "/es/privacy"
+      },
+      {
+        "label": "Términos",
+        "href": "/es/terms"
       }
     ]
   },

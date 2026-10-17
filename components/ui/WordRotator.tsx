@@ -111,17 +111,6 @@ export function Phrase({ word, style }: { word: string; style: Style }) {
           >
             {word}
           </motion.span>
-          {/* The hand rides the leading edge of the reveal, then leaves */}
-          <motion.span
-            className="absolute top-[-0.15em] text-[0.55em] -translate-x-[30%] pointer-events-none"
-            variants={{
-              in: { left: '0%', opacity: 0 },
-              show: { left: ['0%', '100%', '100%'], opacity: [1, 1, 0], transition: { duration: 1.5, times: [0, 0.73, 1], ease: 'linear' } },
-              out: { opacity: 0 },
-            }}
-          >
-            ✍️
-          </motion.span>
         </span>
       );
     case 'offline':

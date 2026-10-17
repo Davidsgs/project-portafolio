@@ -51,3 +51,6 @@ next-env.d.ts
 /.vscode/
 /.idea/
 /.markdown-collab/
+# social video project (Remotion), kept out of the site repo
+/video/
+DESIGN.md

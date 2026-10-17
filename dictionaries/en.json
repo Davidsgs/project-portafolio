@@ -8,9 +8,9 @@
   },
   "hero": {
     "eyebrow": "DIGITAL ENGINEERING STUDIO",
-    "h1a": "The",
+    "h1a": "Noster Labs,",
     "h1b": "Digital",
-    "h1c": "Alchemists.",
+    "h1c": "Engineering Studio",
     "body": "We turn your idea into a *digital product* that is fast, clear and ready to *grow*.",
     "cta1": "Start my project",
     "cta2": "See our work"
@@ -18,62 +18,81 @@
   "services": {
     "label": "OUR SERVICES",
     "title": "Everything you need to *grow*",
-    "viewMore": "View all services",
-    "viewLess": "View less",
-    "items": [
+    "groups": [
       {
-        "icon": "drafting-compass",
+        "label": "BUILD",
+        "title": "What your customers see and use",
         "color": "#4DA3FF",
-        "title": "Product Design",
-        "desc": "From idea to a *validated* product with *traction* from day one."
+        "items": [
+          {
+            "icon": "drafting-compass",
+            "color": "#4DA3FF",
+            "title": "Product Design",
+            "desc": "From idea to a *validated* product with *traction* from day one."
+          },
+          {
+            "icon": "code-2",
+            "color": "#584DB4",
+            "title": "Custom Web & Apps",
+            "desc": "*Fast*, *scalable* platforms built around your needs."
+          },
+          {
+            "icon": "sparkles",
+            "color": "#00D1B2",
+            "title": "Brand Design",
+            "desc": "*Modern* identities that stand out and *connect*."
+          }
+        ]
       },
       {
-        "icon": "handshake",
+        "label": "AUTOMATE",
+        "title": "What runs on its own, behind the scenes",
         "color": "#00D1B2",
-        "title": "Tech Partner",
-        "desc": "We act as *part of your team*: we prioritize and ship what drives growth."
+        "items": [
+          {
+            "icon": "bot",
+            "color": "#584DB4",
+            "title": "AI Automation",
+            "desc": "Less manual work. *AI* that *streamlines* your operations."
+          },
+          {
+            "icon": "monitor-cog",
+            "color": "#4DA3FF",
+            "title": "Internal Systems",
+            "desc": "Internal tools with full *visibility* and *control*."
+          },
+          {
+            "icon": "chart-line",
+            "color": "#4DA3FF",
+            "title": "Growth Technology",
+            "desc": "Marketing, data and tech in one *growth engine*."
+          }
+        ]
       },
       {
-        "icon": "code-2",
-        "color": "#584DB4",
-        "title": "Custom Web & Apps",
-        "desc": "*Fast*, *scalable* platforms built around your needs."
-      },
-      {
-        "icon": "bot",
-        "color": "#584DB4",
-        "title": "AI Automation",
-        "desc": "Less manual work. *AI* that *streamlines* your operations."
-      },
-      {
-        "icon": "monitor-cog",
-        "color": "#4DA3FF",
-        "title": "Internal Systems",
-        "desc": "Internal tools with full *visibility* and *control*."
-      },
-      {
-        "icon": "sparkles",
-        "color": "#00D1B2",
-        "title": "Brand Design",
-        "desc": "*Modern* identities that stand out and *connect*."
-      },
-      {
-        "icon": "refresh-cw",
-        "color": "#00D1B2",
-        "title": "Maintenance & Evolution",
-        "desc": "Updates, migrations and improvements *without friction*."
-      },
-      {
-        "icon": "shield-check",
-        "color": "#584DB4",
-        "title": "Security",
-        "desc": "*Audits* that catch risks and *protect* your users."
-      },
-      {
-        "icon": "chart-line",
-        "color": "#4DA3FF",
-        "title": "Growth Technology",
-        "desc": "Marketing, data and tech in one *growth engine*."
+        "label": "SUPPORT",
+        "title": "What happens after launch",
+        "color": "#8B84FF",
+        "items": [
+          {
+            "icon": "handshake",
+            "color": "#00D1B2",
+            "title": "Tech Partner",
+            "desc": "We act as *part of your team*: we prioritize and ship what drives growth."
+          },
+          {
+            "icon": "refresh-cw",
+            "color": "#00D1B2",
+            "title": "Maintenance & Evolution",
+            "desc": "Updates, migrations and improvements *without friction*."
+          },
+          {
+            "icon": "shield-check",
+            "color": "#584DB4",
+            "title": "Security",
+            "desc": "*Audits* that catch risks and *protect* your users."
+          }
+        ]
       }
     ]
   },
@@ -140,16 +159,16 @@
   },
   "portfolio": {
     "label": "SELECTED WORKS",
-    "title": "Real projects, *real results*",
+    "title": "Real projects for *real businesses*",
     "marqueeWords": [
-      "CREATIVITY",
-      "TECHNOLOGY",
-      "DESIGN",
       "PRODUCT",
-      "CODE",
-      "IMPACT",
-      "INNOVATION",
-      "DIGITAL"
+      "WEB",
+      "APPS",
+      "AUTOMATION",
+      "BRAND",
+      "SYSTEMS",
+      "DESIGN",
+      "CODE"
     ],
     "items": [
       {
@@ -196,30 +215,52 @@
     "p1": "We *get involved*, ask the hard questions and own the outcome *like it’s our own*.",
     "p2": "A *small, direct* team, no middlemen. Brand, software, design and AI, *fully remote* for clients worldwide.",
     "stat3": "YEARS OF EXPERIENCE",
-    "cta": "Learn our process"
+    "processLabel": "HOW WE WORK",
+    "steps": [
+      {
+        "title": "Discovery",
+        "desc": "We get to know *your business*, your customers and which problem to *solve first*."
+      },
+      {
+        "title": "Proposal",
+        "desc": "You get scope, timeline and price *in writing*, *before we start*."
+      },
+      {
+        "title": "Implementation",
+        "desc": "We design and build *in stages*, with progress you can *see and try*."
+      },
+      {
+        "title": "Maintenance",
+        "desc": "After launch *we stay on*: support, improvements and security."
+      }
+    ]
   },
   "contact": {
     "label": "LET'S TALK",
     "title": "Don't let it keep *happening*. _Let's talk today._",
-    "desc": "Tell us your idea and we’ll show you *how to take it to the next level*.",
+    "desc": "Tell us your idea and we’ll tell you *what to build first* and what it costs.",
     "location": "Worldwide Remote",
     "name": "Full name",
     "email": "Email address",
     "message": "Tell us about your project",
     "placeholder": "Your idea, timeline or questions…",
     "send": "Send message via WhatsApp",
-    "badge1": "Reply within 24 business hours",
+    "badge1": "Clear scope, timeline and price",
     "badge2": "Full confidentiality",
-    "badge3": "Experienced team",
     "left": "{n} left",
     "errName": "At least 2 characters.",
     "errEmail": "Invalid email. E.g. name@company.com",
     "errMessage": "Tell us a bit more (at least 10 characters).",
     "sending": "Sending",
-    "sent": "Sent"
+    "sent": "Sent",
+    "namePh": "Your name",
+    "emailPh": "name@company.com",
+    "consent": "By sending, you accept our",
+    "consentLink": "privacy policy",
+    "privacyHref": "/en/privacy"
   },
   "footer": {
-    "tagline": "The Digital Alchemists",
+    "tagline": "Digital Engineering Studio",
     "description": "Not just another vendor. Your strategic technology partner.",
     "contactTitle": "Contact",
     "linksTitle": "Navigation",
@@ -227,23 +268,34 @@
     "links": [
       {
         "label": "Services",
-        "hash": "#services"
+        "hash": "/en#services"
       },
       {
         "label": "Contact",
-        "hash": "#contact"
+        "hash": "/en#contact"
       },
       {
         "label": "Portfolio",
-        "hash": "#portfolio"
+        "hash": "/en#portfolio"
       },
       {
         "label": "About",
-        "hash": "#about"
+        "hash": "/en#about"
       },
       {
         "label": "Team",
-        "hash": "#team"
+        "hash": "/en#team"
+      }
+    ],
+    "remote": "Worldwide remote",
+    "legal": [
+      {
+        "label": "Privacy",
+        "href": "/en/privacy"
+      },
+      {
+        "label": "Terms",
+        "href": "/en/terms"
       }
     ]
   },

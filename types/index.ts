@@ -20,13 +20,11 @@ export interface Dictionary {
   services: {
     label: string;
     title: string;
-    viewMore: string;
-    viewLess: string;
-    items: {
-      icon: string;
-      color: string;
+    groups: {
+      label: string;
       title: string;
-      desc: string;
+      color: string;
+      items: { icon: string; color: string; title: string; desc: string }[];
     }[];
   };
   urgency: {
@@ -79,7 +77,8 @@ export interface Dictionary {
     p1: string;
     p2: string;
     stat3: string;
-    cta: string;
+    processLabel: string;
+    steps: { title: string; desc: string }[];
   };
   contact: {
     label: string;
@@ -97,9 +96,13 @@ export interface Dictionary {
     errName: string;
     errEmail: string;
     errMessage: string;
+    namePh: string;
+    emailPh: string;
+    consent: string;
+    consentLink: string;
+    privacyHref: string;
     badge1: string;
     badge2: string;
-    badge3: string;
   };
   footer: {
     tagline: string;
@@ -108,6 +111,8 @@ export interface Dictionary {
     linksTitle: string;
     copy: string;
     links: { label: string; hash: string }[];
+    remote: string;
+    legal: { label: string; href: string }[];
   };
   team: {
     label: string;

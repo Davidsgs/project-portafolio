@@ -5,7 +5,6 @@ import type { Dictionary } from '@/types';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { TeamCard } from '@/components/ui/TeamCard';
 import { TeamMemberModal } from '@/components/ui/TeamMemberModal';
-import { Constellation } from '@/components/ui/Backdrops';
 
 interface TeamSectionProps {
   dict: Dictionary['team'];
@@ -20,7 +19,6 @@ export function TeamSection({ dict }: TeamSectionProps) {
       id="team"
       className="relative z-10 py-28 md:py-36 overflow-hidden"
     >
-      <Constellation />
 
       <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)] relative z-10">
         <SectionHeader label={dict.label} title={dict.title} body={dict.body} index="05" />

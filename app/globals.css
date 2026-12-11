@@ -55,30 +55,6 @@
   100% { transform: scale(1); opacity: 0; }
 }
 
-@keyframes curtain-sway {
-  0% { transform: skewX(-14deg) translateX(-4vw); opacity: 0.5; }
-  50% { opacity: 1; }
-  100% { transform: skewX(-8deg) translateX(5vw); opacity: 0.65; }
-}
-
-@keyframes beam-sweep {
-  0% { transform: translateX(-60vw) rotate(18deg); }
-  65%, 100% { transform: translateX(130vw) rotate(18deg); }
-}
-
-@keyframes circuit-pulse {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes constellation-drift {
-  to { transform: translate3d(-3%, 2%, 0); }
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-
 @property --a1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --a2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --a3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
@@ -361,40 +337,6 @@
     mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
   }
 
-  /* Services */
-  .cursor-glow {
-    position: absolute;
-    top: -520px;
-    left: -520px;
-    width: 1040px;
-    height: 1040px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(77, 163, 255, 0.12), transparent 60%);
-    transform: translate3d(-9999px, 0, 0);
-  }
-  .grid-floor {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 720px; /* fixed, not %: "ver más" doubles the section height and would warp the floor */
-    perspective: 520px;
-    mask-image: linear-gradient(to top, #000 10%, transparent 95%);
-  }
-  .grid-floor-plane {
-    position: absolute;
-    left: -50%;
-    right: -50%;
-    bottom: 0;
-    height: 300%;
-    background-image:
-      linear-gradient(rgba(77, 163, 255, 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(77, 163, 255, 0.3) 1px, transparent 1px);
-    background-size: 64px 64px;
-    /* pivot at the near edge so the plane recedes to a horizon instead of passing the camera */
-    transform-origin: bottom center;
-    transform: rotateX(64deg) translateY(0);
-    animation: floor-move 5s linear infinite;
-  }
-
   /* Urgency */
   .time-rings > span {
     position: absolute;
@@ -412,59 +354,6 @@
   .time-rings > span:nth-child(3) { animation-delay: -4s; }
   .time-rings > span:nth-child(4) { animation-delay: -6s; border-color: rgba(77, 163, 255, 0.35); }
 
-  /* Contact */
-  .curtains {
-    position: absolute;
-    inset: 0;
-    mask-image: radial-gradient(ellipse 70% 70% at 60% 45%, #000 20%, transparent 75%);
-  }
-  .curtains > span {
-    position: absolute;
-    top: -15%;
-    height: 130%;
-    width: 16vw;
-    min-width: 120px;
-    transform: skewX(-14deg);
-    background: linear-gradient(to bottom, transparent, rgba(0, 209, 178, 0.22) 40%, rgba(77, 163, 255, 0.12) 70%, transparent);
-    animation: curtain-sway 16s ease-in-out infinite alternate;
-  }
-  .curtains > span:nth-child(1) { left: 8%; animation-duration: 18s; }
-  .curtains > span:nth-child(2) { left: 28%; width: 9vw; animation-delay: -5s; background: linear-gradient(to bottom, transparent, rgba(77, 163, 255, 0.24) 45%, transparent); }
-  .curtains > span:nth-child(3) { left: 48%; animation-delay: -9s; animation-duration: 21s; }
-  .curtains > span:nth-child(4) { left: 66%; width: 11vw; animation-delay: -3s; background: linear-gradient(to bottom, transparent, rgba(139, 132, 255, 0.2) 50%, transparent); }
-  .curtains > span:nth-child(5) { left: 84%; width: 7vw; animation-delay: -12s; }
-
-  /* Portfolio */
-  .beam-sweep {
-    position: absolute;
-    top: -40%;
-    left: 0;
-    width: 34vw;
-    min-width: 260px;
-    height: 180%;
-    background: linear-gradient(90deg, transparent, rgba(77, 163, 255, 0.14), rgba(0, 209, 178, 0.2), rgba(77, 163, 255, 0.14), transparent);
-    transform: translateX(-60vw) rotate(18deg);
-    animation: beam-sweep 11s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  }
-
-  /* About */
-  .circuit { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .circuit-pulse {
-    stroke-dasharray: 70 1000;
-    stroke-dashoffset: 1070;
-    animation: circuit-pulse 6s linear infinite;
-  }
-
-  /* Team */
-  .constellation {
-    position: absolute;
-    inset: -5%;
-    width: 110%;
-    height: 110%;
-    animation: constellation-drift 40s ease-in-out infinite alternate;
-  }
-  .star-layer { animation: twinkle 5s ease-in-out infinite; }
-
   .marquee-outline {
     color: transparent;
     -webkit-text-stroke: 1px rgba(77, 163, 255, 0.55);
@@ -475,8 +364,7 @@
 }
 
 /* ---------- Performance ---------- */
-/* Ambient loops in sections that are far off-screen stop ticking (several repaint on the
-   main thread, e.g. the SVG circuit strokes). */
+/* Ambient loops in sections that are far off-screen stop ticking. */
 section[data-idle] *,
 section[data-idle] *::before,
 section[data-idle] *::after {
@@ -487,8 +375,8 @@ section[data-idle] *::after {
    so an idle page composites nothing instead of moving three full-screen layers forever. */
 html[data-glass="prism"] .aurora > span { animation: none; }
 /* Phones: section backdrops hold a still frame. Each one lives inside .section-fx's mask, so anything
-   moving in it redraws a section-sized surface every frame (flicker + jank on Android GPUs), and the
-   About circuit's dash animation repaints its SVG on the main thread. Same look, zero per-frame cost. */
+   moving in it redraws a section-sized surface every frame (flicker + jank on Android GPUs).
+   Same look, zero per-frame cost. */
 @media (max-width: 767px) {
   .aurora > span { animation: none; }
   .section-fx *,
@@ -605,14 +493,7 @@ nav.nav-bare {
   .strike, .strike::after, [data-shown] .hl, [data-shown] .hl::after { transition: none !important; animation: none !important; }
   .aurora > span,
   .halo,
-  .grid-floor-plane,
   .time-rings > span,
-  .curtains > span,
-  .beam-sweep,
-  .circuit-pulse,
-  .constellation,
-  .star-layer,
-  .sweep > span,
   .photo-shimmer,
   .animate-marquee {
     animation: none !important;
@@ -659,7 +540,7 @@ html[data-glass="ios"] .glass-strong {
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5), inset 0 -1px 1px rgba(255, 255, 255, 0.08), 0 16px 48px -20px rgba(0, 0, 0, 0.7);
 }
 /* Phones: no backdrop blur on cards. Every glass card re-blurs each scrolled frame (and every frame
-   while something animates behind it, like the Team constellation), which flickers/janks on Android
+   while something animates behind it), which flickers/janks on Android
    Chrome. The aurora is static on phones, so blur added little; a denser tint keeps the same material. */
 @media (max-width: 767px) {
   html[data-glass="ios"] .glass {

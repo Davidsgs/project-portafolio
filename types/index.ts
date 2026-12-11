@@ -18,6 +18,7 @@ export interface Dictionary {
   services: {
     label: string;
     title: string;
+    body: string;
     groups: {
       label: string;
       title: string;

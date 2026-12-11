@@ -16,6 +16,7 @@
   "services": {
     "label": "NUESTROS SERVICIOS",
     "title": "Todo lo que necesitás para *crecer*",
+    "body": "Convertimos tu idea en un *producto digital* rápido, claro y listo para *crecer*.",
     "groups": [
       {
         "label": "CONSTRUIR",

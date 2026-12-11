@@ -4,7 +4,6 @@ import { StatItem } from '@/components/ui/StatItem';
 import { ProcessSteps } from '@/components/ui/ProcessSteps';
 import { TypewriterText } from '@/components/ui/TypewriterText';
 import { GradientReveal } from '@/components/ui/GradientReveal';
-import { CircuitLines } from '@/components/ui/Backdrops';
 import { SectionChip } from '@/components/ui/SectionHeader';
 import { Rich } from '@/components/ui/Rich';
 
@@ -20,7 +19,6 @@ export function AboutSection({ dict, accentColor = "#4DA3FF", tealColor = "#00D1
       id="about"
       className="relative z-10 py-28 md:py-36 overflow-hidden"
     >
-      <CircuitLines />
       <div className="relative max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[clamp(40px,8vw,96px)] items-center">
 

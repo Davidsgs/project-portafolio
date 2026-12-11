@@ -49,44 +49,10 @@
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-@keyframes scroll-cue {
-  0% { transform: translateY(-100%); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translateY(200%); opacity: 0; }
-}
-
-@keyframes floor-move {
-  to { transform: rotateX(64deg) translateY(64px); }
-}
-
 @keyframes ring-expand {
   0% { transform: scale(0.15); opacity: 0; }
   15% { opacity: 1; }
   100% { transform: scale(1); opacity: 0; }
-}
-
-@keyframes curtain-sway {
-  0% { transform: skewX(-14deg) translateX(-4vw); opacity: 0.5; }
-  50% { opacity: 1; }
-  100% { transform: skewX(-8deg) translateX(5vw); opacity: 0.65; }
-}
-
-@keyframes beam-sweep {
-  0% { transform: translateX(-60vw) rotate(18deg); }
-  65%, 100% { transform: translateX(130vw) rotate(18deg); }
-}
-
-@keyframes circuit-pulse {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes constellation-drift {
-  to { transform: translate3d(-3%, 2%, 0); }
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
 }
 
 @property --a1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
@@ -118,10 +84,8 @@
 .noise-overlay {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 1; /* above the aurora (0), behind every section (z-10): grain on backgrounds, not on text */
   pointer-events: none;
-  opacity: 0.025; /* plain blend: overlay mode would blend the entire page on every frame */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -209,23 +173,6 @@
   .aurora[data-scene="team"] > span:nth-child(3) { translate: 30vw -20vh; }
 
   /* ---------- Section textures ---------- */
-  /* Hero: editorial column guides (6 columns on the content width, 4 on phones), faded top and bottom */
-  .editorial-guides {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: min(1200px, calc(100% - 40px));
-    transform: translateX(-50%);
-    pointer-events: none;
-    border-left: 1px solid rgba(255, 255, 255, 0.06);
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
-    background-image: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(255, 255, 255, 0.045) calc(25% - 1px) 25%);
-    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
-  }
-  @media (min-width: 768px) {
-    .editorial-guides { background-image: repeating-linear-gradient(90deg, transparent 0 calc(100% / 6 - 1px), rgba(255, 255, 255, 0.045) calc(100% / 6 - 1px) calc(100% / 6)); }
-  }
   .bg-grid {
     position: absolute;
     inset: 0;
@@ -307,6 +254,7 @@
   }
 
   /* ---------- Buttons ---------- */
+  /* Primary CTA: flat brand blue (2026-12-11), no gradient or colored halo. Text #06101C on #4DA3FF = 7.3:1 */
   .btn-prism {
     position: relative;
     isolation: isolate;
@@ -317,42 +265,14 @@
     border-radius: 9999px;
     color: #06101C;
     font-weight: 700;
-    background: linear-gradient(135deg, #4DA3FF, #00D1B2);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      0 10px 36px -10px rgba(77, 163, 255, 0.65);
-    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms ease, filter 200ms ease;
+    background: #4DA3FF;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease;
   }
   @media (hover: hover) and (pointer: fine) {
-    .btn-prism:hover {
-      filter: brightness(1.08);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        0 14px 44px -8px rgba(77, 163, 255, 0.8);
-    }
+    .btn-prism:hover { background-color: #6BB3FF; }
   }
   .btn-prism:active { transform: scale(0.97); }
-
-  /* Light travelling around the border. Use on one hero-level CTA only (markup: <span class="sweep"><span/></span>). */
-  .sweep {
-    position: absolute;
-    inset: -2px;
-    padding: 2px;
-    border-radius: inherit;
-    overflow: hidden;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    pointer-events: none;
-  }
-  .sweep > span {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 300%;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    background: conic-gradient(transparent 0 65%, rgba(255, 255, 255, 0.95) 82%, transparent 92%);
-    animation: spin 3.6s linear infinite;
-  }
 
   .btn-glass {
     display: inline-flex;
@@ -417,40 +337,6 @@
     mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
   }
 
-  /* Services */
-  .cursor-glow {
-    position: absolute;
-    top: -520px;
-    left: -520px;
-    width: 1040px;
-    height: 1040px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(77, 163, 255, 0.12), transparent 60%);
-    transform: translate3d(-9999px, 0, 0);
-  }
-  .grid-floor {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 720px; /* fixed, not %: "ver más" doubles the section height and would warp the floor */
-    perspective: 520px;
-    mask-image: linear-gradient(to top, #000 10%, transparent 95%);
-  }
-  .grid-floor-plane {
-    position: absolute;
-    left: -50%;
-    right: -50%;
-    bottom: 0;
-    height: 300%;
-    background-image:
-      linear-gradient(rgba(77, 163, 255, 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(77, 163, 255, 0.3) 1px, transparent 1px);
-    background-size: 64px 64px;
-    /* pivot at the near edge so the plane recedes to a horizon instead of passing the camera */
-    transform-origin: bottom center;
-    transform: rotateX(64deg) translateY(0);
-    animation: floor-move 5s linear infinite;
-  }
-
   /* Urgency */
   .time-rings > span {
     position: absolute;
@@ -468,59 +354,6 @@
   .time-rings > span:nth-child(3) { animation-delay: -4s; }
   .time-rings > span:nth-child(4) { animation-delay: -6s; border-color: rgba(77, 163, 255, 0.35); }
 
-  /* Contact */
-  .curtains {
-    position: absolute;
-    inset: 0;
-    mask-image: radial-gradient(ellipse 70% 70% at 60% 45%, #000 20%, transparent 75%);
-  }
-  .curtains > span {
-    position: absolute;
-    top: -15%;
-    height: 130%;
-    width: 16vw;
-    min-width: 120px;
-    transform: skewX(-14deg);
-    background: linear-gradient(to bottom, transparent, rgba(0, 209, 178, 0.22) 40%, rgba(77, 163, 255, 0.12) 70%, transparent);
-    animation: curtain-sway 16s ease-in-out infinite alternate;
-  }
-  .curtains > span:nth-child(1) { left: 8%; animation-duration: 18s; }
-  .curtains > span:nth-child(2) { left: 28%; width: 9vw; animation-delay: -5s; background: linear-gradient(to bottom, transparent, rgba(77, 163, 255, 0.24) 45%, transparent); }
-  .curtains > span:nth-child(3) { left: 48%; animation-delay: -9s; animation-duration: 21s; }
-  .curtains > span:nth-child(4) { left: 66%; width: 11vw; animation-delay: -3s; background: linear-gradient(to bottom, transparent, rgba(139, 132, 255, 0.2) 50%, transparent); }
-  .curtains > span:nth-child(5) { left: 84%; width: 7vw; animation-delay: -12s; }
-
-  /* Portfolio */
-  .beam-sweep {
-    position: absolute;
-    top: -40%;
-    left: 0;
-    width: 34vw;
-    min-width: 260px;
-    height: 180%;
-    background: linear-gradient(90deg, transparent, rgba(77, 163, 255, 0.14), rgba(0, 209, 178, 0.2), rgba(77, 163, 255, 0.14), transparent);
-    transform: translateX(-60vw) rotate(18deg);
-    animation: beam-sweep 11s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  }
-
-  /* About */
-  .circuit { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .circuit-pulse {
-    stroke-dasharray: 70 1000;
-    stroke-dashoffset: 1070;
-    animation: circuit-pulse 6s linear infinite;
-  }
-
-  /* Team */
-  .constellation {
-    position: absolute;
-    inset: -5%;
-    width: 110%;
-    height: 110%;
-    animation: constellation-drift 40s ease-in-out infinite alternate;
-  }
-  .star-layer { animation: twinkle 5s ease-in-out infinite; }
-
   .marquee-outline {
     color: transparent;
     -webkit-text-stroke: 1px rgba(77, 163, 255, 0.55);
@@ -531,8 +364,7 @@
 }
 
 /* ---------- Performance ---------- */
-/* Ambient loops in sections that are far off-screen stop ticking (several repaint on the
-   main thread, e.g. the SVG circuit strokes). */
+/* Ambient loops in sections that are far off-screen stop ticking. */
 section[data-idle] *,
 section[data-idle] *::before,
 section[data-idle] *::after {
@@ -543,14 +375,13 @@ section[data-idle] *::after {
    so an idle page composites nothing instead of moving three full-screen layers forever. */
 html[data-glass="prism"] .aurora > span { animation: none; }
 /* Phones: section backdrops hold a still frame. Each one lives inside .section-fx's mask, so anything
-   moving in it redraws a section-sized surface every frame (flicker + jank on Android GPUs), and the
-   About circuit's dash animation repaints its SVG on the main thread. Same look, zero per-frame cost. */
+   moving in it redraws a section-sized surface every frame (flicker + jank on Android GPUs).
+   Same look, zero per-frame cost. */
 @media (max-width: 767px) {
   .aurora > span { animation: none; }
   .section-fx *,
   .section-fx *::before,
   .section-fx *::after { animation: none !important; }
-  .noise-overlay { display: none; } /* invisible at 2.5% on a phone, but a full-screen layer over everything */
 }
 
 /* ---------- Headline keyword effects (Rich `~word~` / `*word*`, armed by [data-shown]) ---------- */
@@ -594,19 +425,75 @@ html[data-glass="prism"] .aurora > span { animation: none; }
 @keyframes hl-sweep { from { transform: scaleX(0); } }
 @keyframes hl-glow { 50% { text-shadow: 0 0 28px rgba(255, 92, 92, 0.65); } }
 
+/* ---------- Scroll-driven motion (follows the scroll, reverses when scrolling back) ----------
+   Progressive enhancement: content is static by default; motion only where the browser supports
+   view timelines (the animation-range check filters partial support) and the user allows motion. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sd-dist: 32px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Rise: fade + short lift while the element enters */
+    @keyframes sd-rise { from { opacity: 0; translate: 0 var(--sd-dist); } }
+    .sd-rise {
+      animation: sd-rise var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+    /* Mask: the block rises from behind an invisible edge (titles). Padding keeps descenders inside the clip */
+    @keyframes sd-mask {
+      from { clip-path: inset(0 0 100% 0); translate: 0 0.4em; }
+      to { clip-path: inset(0 0 0 0); translate: 0 0; }
+    }
+    .sd-mask {
+      padding-block: 0.12em;
+      margin-block: -0.12em;
+      animation: sd-mask var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 35%;
+    }
+  }
+}
+
+/* ---------- Nav over the hero: no surface (wins over the glass tiers' html[data-glass] rules) ---------- */
+nav.nav-bare {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-color: transparent !important;
+}
+
+/* ---------- Hero ---------- */
+/* Grain for every background (static, so it costs nothing per frame): page layer, hero, services stage */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.06;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Load (time-based): the mark rises in, then the label from behind a mask, then the buttons */
+  @keyframes hero-mark-in { from { opacity: 0; translate: 0 24px; } }
+  @keyframes hero-rise { from { clip-path: inset(0 0 100% 0); translate: 0 0.5em; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
+  @keyframes hero-fade { from { opacity: 0; translate: 0 14px; } }
+  .hero-mark-in { animation: hero-mark-in 1.1s var(--ease-out) both; }
+  .hero-rise { animation: hero-rise 0.9s var(--ease-out) both; padding-block: 0.1em; margin-block: -0.1em; }
+  .hero-fade { animation: hero-fade 0.8s var(--ease-out) both; }
+
+  /* Scroll (follows the scroll): as the hero leaves, its content lags behind and recedes */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    #hero { view-timeline: --hero block; }
+    @keyframes hero-content-out { to { translate: 0 16vh; scale: 0.94; opacity: 0.15; } }
+    .hero-content { animation: hero-content-out linear both; animation-timeline: --hero; animation-range: exit 0% exit 85%; }
+  }
+}
+
 /* ---------- Accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
   .strike, .strike::after, [data-shown] .hl, [data-shown] .hl::after { transition: none !important; animation: none !important; }
   .aurora > span,
   .halo,
-  .grid-floor-plane,
   .time-rings > span,
-  .curtains > span,
-  .beam-sweep,
-  .circuit-pulse,
-  .constellation,
-  .star-layer,
-  .sweep > span,
   .photo-shimmer,
   .animate-marquee {
     animation: none !important;
@@ -653,7 +540,7 @@ html[data-glass="ios"] .glass-strong {
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5), inset 0 -1px 1px rgba(255, 255, 255, 0.08), 0 16px 48px -20px rgba(0, 0, 0, 0.7);
 }
 /* Phones: no backdrop blur on cards. Every glass card re-blurs each scrolled frame (and every frame
-   while something animates behind it, like the Team constellation), which flickers/janks on Android
+   while something animates behind it), which flickers/janks on Android
    Chrome. The aurora is static on phones, so blur added little; a denser tint keeps the same material. */
 @media (max-width: 767px) {
   html[data-glass="ios"] .glass {

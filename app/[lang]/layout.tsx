@@ -41,7 +41,7 @@ export default async function RootLayout({
         <link rel="preload" href="/logo.svg?v=2" as="image" type="image/svg+xml" fetchPriority="high" />
       </head>
       <body className={`${poppins.variable} ${spaceGrotesk.variable} ${caveat.variable} bg-[#0B0F14] text-[#E6EDF3] font-body selection:bg-[#4DA3FF]/30 overflow-x-clip select-none`}>
-        <div className="noise-overlay" aria-hidden="true" />
+        <div className="noise-overlay grain" aria-hidden="true" />
         <SceneAurora />
         <GlassTier />
 

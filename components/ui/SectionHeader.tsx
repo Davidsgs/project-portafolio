@@ -1,4 +1,3 @@
-import { FadeIn } from '@/components/ui/FadeIn';
 import { Rich } from '@/components/ui/Rich';
 import { cn } from '@/lib/utils';
 
@@ -22,22 +21,16 @@ interface SectionHeaderProps {
 }
 
 // Shared header: numbered label chip + title (+ optional body). `*word*` highlights.
+// Scroll-driven (follows the scroll, reverses going back): the chip and body rise in, the title rises from behind
+// a mask. Static where view timelines aren't supported or motion is reduced (see .sd-* in globals.css).
 export function SectionHeader({ label, title, index, body, className }: SectionHeaderProps) {
   return (
     <div className={cn('flex flex-col items-center text-center gap-5 mb-14 md:mb-16', className)}>
-      <FadeIn>
-        <SectionChip index={index} label={label} />
-      </FadeIn>
-      <FadeIn delay={0.08}>
-        <h2 className="t-h2 max-w-[760px]">
-          <Rich text={title} tone="accent" />
-        </h2>
-      </FadeIn>
-      {body && (
-        <FadeIn delay={0.16}>
-          <p className="t-lead max-w-[560px]"><Rich text={body} /></p>
-        </FadeIn>
-      )}
+      <SectionChip index={index} label={label} className="sd-rise" />
+      <h2 className="t-h2 sd-mask max-w-[760px]">
+        <Rich text={title} tone="accent" />
+      </h2>
+      {body && <p className="t-lead sd-rise max-w-[600px]"><Rich text={body} /></p>}
     </div>
   );
 }

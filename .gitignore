@@ -56,4 +56,6 @@ next-env.d.ts
 video/
 /video/
 video/**
-DESIGN.md
+DESIGN.md
+# local working notes (redesign plan), kept out of the repo like DESIGN.md
+/docs/

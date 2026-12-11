@@ -150,9 +150,9 @@ export function ContactForm({ dict }: ContactFormProps) {
         type="submit"
         disabled={sending}
         className={cn(
-          'btn-prism relative w-full h-14 text-[14px] tracking-[0.08em] uppercase',
+          'btn-prism relative w-full h-14 px-4 text-[13px] tracking-[0.04em] uppercase min-[360px]:whitespace-nowrap min-[400px]:text-[14px] min-[400px]:tracking-[0.08em]',
           sending ? 'opacity-80 cursor-wait' : 'cursor-pointer',
-          sent && 'bg-none bg-[#00D1B2]'
+          sent && 'bg-[#00D1B2]'
         )}
       >
         {sent ? (
@@ -163,7 +163,7 @@ export function ContactForm({ dict }: ContactFormProps) {
           <><Loader2 size={18} className="animate-spin" /> {dict.sending}</>
         ) : (
           <>
-            <Send size={16} fill="currentColor" stroke="none" />
+            <Send size={16} fill="currentColor" stroke="none" className="shrink-0" />
             {dict.send}
           </>
         )}

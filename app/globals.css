@@ -594,6 +594,37 @@ html[data-glass="prism"] .aurora > span { animation: none; }
 @keyframes hl-sweep { from { transform: scaleX(0); } }
 @keyframes hl-glow { 50% { text-shadow: 0 0 28px rgba(255, 92, 92, 0.65); } }
 
+/* ---------- Scroll-driven motion (follows the scroll, reverses when scrolling back) ----------
+   Progressive enhancement: content is static by default; motion only where the browser supports
+   view timelines (the animation-range check filters partial support) and the user allows motion. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sd-dist: 32px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Rise: fade + short lift while the element enters */
+    @keyframes sd-rise { from { opacity: 0; translate: 0 var(--sd-dist); } }
+    .sd-rise {
+      animation: sd-rise var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+    /* Mask: the block rises from behind an invisible edge (titles). Padding keeps descenders inside the clip */
+    @keyframes sd-mask {
+      from { clip-path: inset(0 0 100% 0); translate: 0 0.4em; }
+      to { clip-path: inset(0 0 0 0); translate: 0 0; }
+    }
+    .sd-mask {
+      padding-block: 0.12em;
+      margin-block: -0.12em;
+      animation: sd-mask var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 35%;
+    }
+  }
+}
+
 /* ---------- Accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
   .strike, .strike::after, [data-shown] .hl, [data-shown] .hl::after { transition: none !important; animation: none !important; }

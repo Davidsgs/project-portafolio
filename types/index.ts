@@ -60,6 +60,7 @@ export interface Dictionary {
     label: string;
     title: string;
     marqueeWords: string[];
+    carousel: { name: string; label: string; slide: string; of: string; prev: string; next: string; goTo: string; status: string; newTab: string; soon: string };
     items: {
       title: string;
       cat: string;

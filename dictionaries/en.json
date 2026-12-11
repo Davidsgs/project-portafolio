@@ -169,6 +169,18 @@
       "DESIGN",
       "CODE"
     ],
+    "carousel": {
+      "name": "carousel",
+      "label": "Projects",
+      "slide": "project",
+      "of": "{n} of {total}",
+      "prev": "Previous project",
+      "next": "Next project",
+      "goTo": "Go to {title}",
+      "status": "Project {n} of {total}: {title}",
+      "newTab": "opens in a new tab",
+      "soon": "COMING SOON"
+    },
     "items": [
       {
         "title": "PAS Solutions",

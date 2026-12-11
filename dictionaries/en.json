@@ -183,6 +183,13 @@
     },
     "items": [
       {
+        "title": "Filum Labs",
+        "cat": "E-commerce · 2026",
+        "desc": "3D printing store with an *instant quote*: upload your file and see the price before ordering.",
+        "link": "https://www.filumlabs.com",
+        "img": "/images/portfolio/filumlabs.webp"
+      },
+      {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",
         "desc": "Landing page for a drilling services company, built to *turn visits into clients*.",

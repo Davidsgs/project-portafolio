@@ -183,6 +183,13 @@
     },
     "items": [
       {
+        "title": "Filum Labs",
+        "cat": "E-commerce · 2026",
+        "desc": "Tienda de impresión 3D con *cotizador instantáneo*: subís tu archivo y sabés el precio antes de pedir.",
+        "link": "https://www.filumlabs.com",
+        "img": "/images/portfolio/filumlabs.webp"
+      },
+      {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",
         "desc": "Landing para servicios de perforación, pensada para *convertir visitas en clientes*.",

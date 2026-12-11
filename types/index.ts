@@ -10,10 +10,8 @@ export interface Dictionary {
   };
   hero: {
     eyebrow: string;
-    h1a: string;
-    h1b: string;
-    h1c: string;
-    body: string;
+    left: string;
+    right: string;
     cta1: string;
     cta2: string;
   };

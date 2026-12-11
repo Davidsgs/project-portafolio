@@ -8,10 +8,8 @@
   },
   "hero": {
     "eyebrow": "ESTUDIO DE INGENIERÍA DIGITAL",
-    "h1a": "Noster Labs,",
-    "h1b": "Estudio de",
-    "h1c": "Ingeniería Digital",
-    "body": "Convertimos tu idea en un *producto digital* rápido, claro y listo para *crecer*.",
+    "left": "Diseñamos lo que *se ve*.",
+    "right": "Automatizamos lo que *no*.",
     "cta1": "Empezar mi proyecto",
     "cta2": "Ver trabajos"
   },

@@ -10,16 +10,15 @@ export interface Dictionary {
   };
   hero: {
     eyebrow: string;
-    h1a: string;
-    h1b: string;
-    h1c: string;
-    body: string;
+    left: string;
+    right: string;
     cta1: string;
     cta2: string;
   };
   services: {
     label: string;
     title: string;
+    body: string;
     groups: {
       label: string;
       title: string;
@@ -61,6 +60,7 @@ export interface Dictionary {
     label: string;
     title: string;
     marqueeWords: string[];
+    carousel: { name: string; label: string; slide: string; of: string; prev: string; next: string; goTo: string; status: string; newTab: string; soon: string };
     items: {
       title: string;
       cat: string;

@@ -8,16 +8,15 @@
   },
   "hero": {
     "eyebrow": "ESTUDIO DE INGENIERÍA DIGITAL",
-    "h1a": "Noster Labs,",
-    "h1b": "Estudio de",
-    "h1c": "Ingeniería Digital",
-    "body": "Convertimos tu idea en un *producto digital* rápido, claro y listo para *crecer*.",
+    "left": "Diseñamos lo que *se ve*.",
+    "right": "Automatizamos lo que *no*.",
     "cta1": "Empezar mi proyecto",
     "cta2": "Ver trabajos"
   },
   "services": {
     "label": "NUESTROS SERVICIOS",
     "title": "Todo lo que necesitás para *crecer*",
+    "body": "Convertimos tu idea en un *producto digital* rápido, claro y listo para *crecer*.",
     "groups": [
       {
         "label": "CONSTRUIR",
@@ -170,7 +169,26 @@
       "DISEÑO",
       "CÓDIGO"
     ],
+    "carousel": {
+      "name": "carrusel",
+      "label": "Proyectos",
+      "slide": "proyecto",
+      "of": "{n} de {total}",
+      "prev": "Proyecto anterior",
+      "next": "Proyecto siguiente",
+      "goTo": "Ir a {title}",
+      "status": "Proyecto {n} de {total}: {title}",
+      "newTab": "se abre en otra pestaña",
+      "soon": "PRÓXIMAMENTE"
+    },
     "items": [
+      {
+        "title": "Filum Labs",
+        "cat": "E-commerce · 2026",
+        "desc": "Tienda de impresión 3D con *cotizador instantáneo*: subís tu archivo y sabés el precio antes de pedir.",
+        "link": "https://www.filumlabs.com",
+        "img": "/images/portfolio/filumlabs.webp"
+      },
       {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",

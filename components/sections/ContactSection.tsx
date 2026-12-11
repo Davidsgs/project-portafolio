@@ -3,7 +3,6 @@ import { FadeIn } from '@/components/ui/FadeIn';
 import { ContactForm } from '@/components/features/ContactForm';
 import { SectionChip } from '@/components/ui/SectionHeader';
 import { ShieldCheck, Lock, Globe } from 'lucide-react';
-import { LightCurtains } from '@/components/ui/Backdrops';
 import { Rich } from '@/components/ui/Rich';
 
 interface ContactSectionProps {
@@ -20,7 +19,6 @@ export function ContactSection({ dict }: ContactSectionProps) {
 
   return (
     <section id="contact" className="relative z-10 py-28 md:py-36 overflow-hidden">
-      <LightCurtains />
 
       <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)] relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-[clamp(48px,6vw,96px)] items-center">

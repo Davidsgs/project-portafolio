@@ -8,16 +8,15 @@
   },
   "hero": {
     "eyebrow": "DIGITAL ENGINEERING STUDIO",
-    "h1a": "Noster Labs,",
-    "h1b": "Digital",
-    "h1c": "Engineering Studio",
-    "body": "We turn your idea into a *digital product* that is fast, clear and ready to *grow*.",
+    "left": "We design what *you see*.",
+    "right": "We automate what *you don’t*.",
     "cta1": "Start my project",
     "cta2": "See our work"
   },
   "services": {
     "label": "OUR SERVICES",
     "title": "Everything you need to *grow*",
+    "body": "We turn your idea into a *digital product* that is fast, clear and ready to *grow*.",
     "groups": [
       {
         "label": "BUILD",
@@ -170,7 +169,26 @@
       "DESIGN",
       "CODE"
     ],
+    "carousel": {
+      "name": "carousel",
+      "label": "Projects",
+      "slide": "project",
+      "of": "{n} of {total}",
+      "prev": "Previous project",
+      "next": "Next project",
+      "goTo": "Go to {title}",
+      "status": "Project {n} of {total}: {title}",
+      "newTab": "opens in a new tab",
+      "soon": "COMING SOON"
+    },
     "items": [
+      {
+        "title": "Filum Labs",
+        "cat": "E-commerce · 2026",
+        "desc": "3D printing store with an *instant quote*: upload your file and see the price before ordering.",
+        "link": "https://www.filumlabs.com",
+        "img": "/images/portfolio/filumlabs.webp"
+      },
       {
         "title": "PAS Solutions",
         "cat": "Landing Page · 2026",

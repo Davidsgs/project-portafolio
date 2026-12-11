@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useScroll } from 'framer-motion';
 import type { Dictionary, Locale } from '@/types';
 import { cn } from '@/lib/utils';
@@ -15,15 +16,23 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 
 export function Navigation({ dict, lang }: NavigationProps) {
   const [scrolled, setScrolled] = useState(false);
+  // At the top of a page with the hero the bar has no surface (the hero is a plain black stage);
+  // its glass comes back as soon as the page scrolls
+  const [overHero, setOverHero] = useState(false);
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+      setOverHero(window.scrollY <= 40 && !!document.getElementById('hero'));
+    };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const ids = Object.keys(dict).filter((k) => k !== 'start');
@@ -69,8 +78,9 @@ export function Navigation({ dict, lang }: NavigationProps) {
 
       <nav
         className={cn(
-          'fixed left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-[1120px] rounded-full glass-strong border transition-[top,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]',
-          scrolled ? 'top-2.5 border-white/12' : 'top-4 border-white/8'
+          'fixed left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-[1120px] rounded-full glass-strong border transition-[top,border-color,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]',
+          scrolled ? 'top-2.5 border-white/12' : 'top-4 border-white/8',
+          overHero && !mobileOpen && 'nav-bare'
         )}
       >
         <div className="flex justify-between items-center py-2.5 pl-5 pr-2.5 md:pl-6">

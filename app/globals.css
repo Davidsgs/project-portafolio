@@ -625,6 +625,15 @@ html[data-glass="prism"] .aurora > span { animation: none; }
   }
 }
 
+/* ---------- Nav over the hero: no surface (wins over the glass tiers' html[data-glass] rules) ---------- */
+nav.nav-bare {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-color: transparent !important;
+}
+
 /* ---------- Accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
   .strike, .strike::after, [data-shown] .hl, [data-shown] .hl::after { transition: none !important; animation: none !important; }

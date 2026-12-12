@@ -44,14 +44,14 @@ const fit = (w: string) => `min(${(90 / (w.length * 0.6)).toFixed(2)}vw, 30svh)`
 
 function Door({ g, n, offset, intro }: { g: S['groups'][number]; n: number; offset: number; intro?: { title: string; body: string } }) {
   const word = <span className="block whitespace-nowrap text-center font-bold leading-none tracking-[-0.05em] text-[#F2F6FA]" style={{ fontSize: fit(g.label) }}>{cap(g.label)}</span>;
-  const leaf = 'absolute inset-x-0 z-20 h-1/2 overflow-hidden bg-black';
+  const leaf = 'stage-black absolute inset-x-0 z-20 h-1/2 overflow-hidden';
   const seam = { background: g.color, boxShadow: `0 0 18px ${g.color}, 0 0 60px ${g.color}88` };
   // A band of halftone dots glinting along the seam (brand texture)
   const dots = { backgroundImage: `radial-gradient(${g.color} 1.2px, transparent 1.6px)`, backgroundSize: '9px 9px', opacity: 0.5 };
   return (
     <>
       <div className={`${leaf} top-0`} style={{ transform: `translateY(${-offset * 100}%)` }}>
-        <div className="grain absolute inset-0" />
+        <div className="grain grain-hi absolute inset-0" />
         {/* The section title rides on the first door (decorative copy: the real h2 is in the section) */}
         {intro && (
           <div aria-hidden="true" className="absolute inset-x-[clamp(20px,4vw,48px)] bottom-[calc(15svh+2vw+3.5rem)] flex flex-col items-center gap-4 text-center">
@@ -68,7 +68,7 @@ function Door({ g, n, offset, intro }: { g: S['groups'][number]; n: number; offs
         <div className="absolute inset-x-0 bottom-0 h-[2px]" style={seam} />
       </div>
       <div className={`${leaf} bottom-0`} style={{ transform: `translateY(${offset * 100}%)` }}>
-        <div className="grain absolute inset-0" />
+        <div className="grain grain-hi absolute inset-0" />
         <div className="absolute inset-x-0 top-0 -translate-y-1/2">{word}</div>
         <div className="absolute inset-x-0 top-0 h-10 [mask-image:linear-gradient(to_bottom,#000,transparent)]" style={dots} />
         <p className="absolute inset-x-[clamp(20px,4vw,48px)] top-[calc(15svh+2vw)] text-center text-[15px] text-[#E6EDF3]/70 md:hidden">{g.title}</p>
@@ -83,20 +83,28 @@ function Door({ g, n, offset, intro }: { g: S['groups'][number]; n: number; offs
    while it plays, and trackpad/wheel inertia after it is ignored until the gesture ends, so titles and text get
    read. Steps: door k closed (2k) → door k open with its services (2k + 1). At the first step going up and the
    last going down the page scrolls normally again. Scrollbar drags / anchor jumps resync from the scroll position.
+   Phones work like the urgency story: native scroll is off over the pinned stage, each swipe (vertical or
+   horizontal) is one step, and a swipe past either end glides out of the section; momentum that stops between two steps settles on the nearest.
    Reduced motion: no stepping, the scene just follows the scroll. */
 const STEPS = 6;
 const stepQ = (i: number) => (Math.floor(i / 2) + (i % 2 ? 0.75 : 0)) / 3; // scene progress shown at step i
+const isPhone = () => matchMedia('(max-width: 767px)').matches;
 const posToQ = (pos: number) => { const p = Math.min(STEPS - 1, Math.max(0, pos)), i = Math.floor(p), f = p - i; return stepQ(i) + (stepQ(Math.min(STEPS - 1, i + 1)) - stepQ(i)) * f; };
 
 function useDoorSteps() {
   const ref = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(0);
+  const [pinned, setPinned] = useState(false);
   useEffect(() => {
-    const track = ref.current!;
+    const track = ref.current!, stage = stageRef.current!;
     const reduce = reducedMotion();
     let cur = 0, shown = 0, animating = false, raf = 0, ours = false;
-    let quietSince = 0, lastInput = 0, wasPinned = false, touchY = 0, touchUsed = false;
-    const geo = () => { const r = track.getBoundingClientRect(); return { top: r.top + scrollY, len: r.height - innerHeight, pinned: r.top <= 1 && r.bottom >= innerHeight - 1 }; };
+    let quietSince = 0, lastInput = 0, wasPinned = false, touchY = 0, touchUsed = false, swipeX = 0, swipeY = 0;
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    // Measured against the stage (lvh), not innerHeight: with the URL bar showing, innerHeight is shorter and the
+    // last step would sit past the sticky range, lifting the stage by the bar's height
+    const geo = () => { const r = track.getBoundingClientRect(), h = stage.offsetHeight; return { top: r.top + scrollY, len: r.height - h, pinned: r.top <= 1 && r.bottom >= h - 1 }; };
     const yOf = (i: number) => { const g = geo(); return g.top + (g.len * i) / (STEPS - 1); };
     const fromScroll = () => { const g = geo(); return Math.min(STEPS - 1, Math.max(0, ((scrollY - g.top) / g.len) * (STEPS - 1))); };
     const jump = (y: number) => { ours = true; scrollTo({ top: y, behavior: 'instant' }); requestAnimationFrame(() => { ours = false; }); };
@@ -132,10 +140,11 @@ function useDoorSteps() {
       const now = performance.now(), fresh = now - lastInput > 220; lastInput = now;
       if (step(Math.sign(e.deltaY), fresh)) e.preventDefault();
     };
+    // Tablets and other wide touch screens: step mid-gesture (phones use the stage swipe below)
     const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; touchUsed = false; };
     const onTouchMove = (e: TouchEvent) => {
       const dy = touchY - e.touches[0].clientY;
-      if (!geo().pinned) return;
+      if (isPhone() || !geo().pinned) return;
       if (touchUsed) { e.preventDefault(); return; }
       if (Math.abs(dy) < 28) { e.preventDefault(); return; }
       if (step(Math.sign(dy), true)) { e.preventDefault(); touchUsed = true; }
@@ -146,12 +155,35 @@ function useDoorSteps() {
       const dir = ['ArrowDown', 'PageDown', ' '].includes(e.key) && !e.shiftKey ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey) ? -1 : 0;
       if (dir && step(dir, true)) e.preventDefault();
     };
+    // Phones: one step per swipe, vertical (up = next) or horizontal (left = next) like the urgency story;
+    // past the last step, or above the first with a vertical swipe, glide out of the section
+    const onSwipeStart = (e: TouchEvent) => { swipeX = e.touches[0].clientX; swipeY = e.touches[0].clientY; };
+    const onSwipeEnd = (e: TouchEvent) => {
+      if (!isPhone()) return;
+      const dx = swipeX - e.changedTouches[0].clientX, dy = swipeY - e.changedTouches[0].clientY;
+      const across = Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5;
+      if (!across && Math.abs(dy) < 40) return;
+      const dir = Math.sign(across ? dx : dy);
+      if (step(dir, true) || (across && dir < 0)) return;
+      const g = geo();
+      if (g.pinned) scrollTo({ top: dir > 0 ? g.top + g.len + innerHeight * 0.5 : g.top - innerHeight * 0.6, behavior: 'smooth' });
+    };
     const onScroll = () => {
+      setPinned(geo().pinned);
       if (ours || animating) return;
       const g = geo();
       if (!g.pinned) wasPinned = false;
       const p = fromScroll(); shown = p; setPos(p);
-      if (reduce) cur = Math.round(p);
+      if (reduce) { cur = Math.round(p); return; }
+      if (!isPhone()) return;
+      // Momentum that ends between two steps settles on the nearest one
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        if (animating || !geo().pinned) return;
+        const q = fromScroll(), r = Math.round(q);
+        wasPinned = true;
+        if (Math.abs(q - r) > 0.02) go(r); else cur = r;
+      }, 140);
     };
     addEventListener('scroll', onScroll, { passive: true });
     if (!reduce) {
@@ -159,20 +191,23 @@ function useDoorSteps() {
       addEventListener('touchstart', onTouchStart, { passive: true });
       addEventListener('touchmove', onTouchMove, { passive: false });
       addEventListener('keydown', onKey);
+      stage.addEventListener('touchstart', onSwipeStart, { passive: true });
+      stage.addEventListener('touchend', onSwipeEnd, { passive: true });
     }
     onScroll();
     return () => {
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf); clearTimeout(settle);
+      stage.removeEventListener('touchstart', onSwipeStart); stage.removeEventListener('touchend', onSwipeEnd);
       removeEventListener('scroll', onScroll); removeEventListener('wheel', onWheel);
       removeEventListener('touchstart', onTouchStart); removeEventListener('touchmove', onTouchMove); removeEventListener('keydown', onKey);
     };
   }, []);
-  return { ref, q: posToQ(pos), pos };
+  return { ref, stageRef, pinned, q: posToQ(pos), pos };
 }
 
 export function ServicesSection({ dict: s }: { dict: S }) {
   const items = flat(s);
-  const { ref, q, pos } = useDoorSteps();
+  const { ref, stageRef, pinned, q, pos } = useDoorSteps();
   const k = Math.min(2, Math.floor(q * 3 + 1e-6)), local = q * 3 - k, g = s.groups[k];
   const open = ease(clamp01((local - 0.04) / 0.3));
   const closing = k < 2 ? ease(clamp01((local - 0.82) / 0.18)) : 0;
@@ -182,11 +217,13 @@ export function ServicesSection({ dict: s }: { dict: S }) {
       <h2 className="sr-only"><Rich text={s.title} /></h2>
       {/* Full-bleed stage: edge to edge, one screen tall */}
       <div ref={ref} className="relative h-[500svh]">
-        <div className="sticky top-0 h-svh w-full overflow-hidden bg-[#0B0F14]">
+        {/* Large-viewport tall, so no strip shows under it when the mobile URL bar hides; the bottom padding
+            and the dots' offset (lvh - dvh) follow the bar, so the content stays centered in what's visible */}
+        <div ref={stageRef} className={`sticky top-0 h-lvh w-full overflow-hidden bg-[#0B0F14] ${pinned ? 'max-md:motion-safe:touch-none' : ''}`}>
           <div className="absolute inset-0" style={{ transform: `scale(${1.1 - open * 0.1})` }}>
             <div className="absolute inset-0" style={{ background: `linear-gradient(to top, #0B0F14, transparent 30%), radial-gradient(ellipse 75% 65% at 60% 55%, ${g.color}38, transparent 70%), radial-gradient(ellipse 50% 50% at 10% 90%, ${g.color}1f, transparent 70%), #0B0F14` }} />
             <div aria-hidden="true" className="absolute right-[3vw] top-[8svh] font-bold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_rgba(230,237,243,0.14)]" style={{ fontSize: 'min(34vw,60svh)', transform: `translateY(${(1 - open) * 8}svh)` }}>{String(k + 1).padStart(2, '0')}</div>
-            <div className="relative z-10 mx-auto flex h-full max-w-[1240px] flex-col justify-center px-[clamp(20px,4vw,48px)] pt-16">
+            <div className="relative z-10 mx-auto flex h-full max-w-[1240px] flex-col justify-center px-[clamp(20px,4vw,48px)] pb-[calc(100lvh-100dvh)] pt-24 md:pt-16">
               <p className="t-label" style={{ color: g.color, opacity: open }}>{cap(g.label)} · {g.title}</p>
               {items.filter((it) => it.gi === k).map((it, j) => {
                 const e = ease(clamp01((local - 0.3 - j * 0.1) / 0.22));
@@ -202,18 +239,19 @@ export function ServicesSection({ dict: s }: { dict: S }) {
               })}
             </div>
           </div>
-          <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 z-10" />
+          <div aria-hidden="true" className="grain grain-hi pointer-events-none absolute inset-0 z-10" />
           {open < 1 && <Door g={g} n={k} offset={open} intro={k === 0 ? { title: s.title, body: s.body } : undefined} />}
           {/* Step indicator + hint: the section moves one step per scroll gesture */}
-          <div className="absolute bottom-[4svh] right-[clamp(20px,4vw,48px)] z-30 flex items-center gap-1.5" aria-hidden="true">
+          <div className="absolute bottom-[calc(4svh+100lvh-100dvh)] right-[clamp(20px,4vw,48px)] z-30 flex items-center gap-1.5" aria-hidden="true">
             {Array.from({ length: STEPS }, (_, i) => <span key={i} className="h-1.5 rounded-full transition-all duration-300" style={{ width: Math.round(pos) === i ? 18 : 6, background: Math.round(pos) === i ? g.color : 'rgba(230,237,243,0.3)' }} />)}
           </div>
           {closing > 0 && <Door g={s.groups[k + 1]} n={k + 1} offset={1 - closing} />}
         </div>
         {/* Exit: the stage's bottom edge is flat #0B0F14 (see the scene background); this fades it into the next scene */}
         {/* Its grain fades with it, handing over to the page grain underneath (no brightness step at the edge) */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full h-[35svh] bg-gradient-to-b from-[#0B0F14] to-transparent">
-          <div className="grain absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
+        {/* Eased stops and a long run so the end of the fade doesn't read as a band over the urgency light */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full h-[55svh] bg-[linear-gradient(to_bottom,#0B0F14,rgba(11,15,20,0.85)_25%,rgba(11,15,20,0.45)_60%,transparent)]">
+          <div className="grain grain-hi absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
         </div>
       </div>
     </section>

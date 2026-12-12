@@ -15,10 +15,41 @@ const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space
 // Handwritten look for one rotating headline phrase; not preloaded since it's below the fold
 const caveat = Caveat({ weight: ['700'], subsets: ['latin'], variable: '--font-hand', display: 'swap', preload: false });
 
-export const metadata: Metadata = {
-  title: 'Noster Labs | Digital Products Studio',
-  description: 'High-end digital products, where code meets design.',
+const TITLE = 'Noster Labs | Digital Products Studio';
+const DESCRIPTION: Record<Locale, string> = {
+  en: 'High-end digital products, where code meets design.',
+  es: 'Productos digitales de alto nivel, donde el código se encuentra con el diseño.',
 };
+
+// Share card per locale: public/og/og-{lang}.jpg, rendered from docs/og/12-horizonte.html (docs/og/render.sh)
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const lang = (await params).lang as Locale;
+  const description = DESCRIPTION[lang];
+  const image = {
+    url: `/og/og-${lang}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: lang === 'es'
+      ? 'Noster Labs: webs, apps y automatizaciones que hacen crecer tu negocio.'
+      : 'Noster Labs: websites, apps and automations that grow your business.',
+  };
+  return {
+    metadataBase: new URL('https://nosterlabs.com'),
+    title: TITLE,
+    description,
+    openGraph: {
+      type: 'website',
+      siteName: 'Noster Labs',
+      title: TITLE,
+      description,
+      url: `/${lang}`,
+      locale: lang === 'es' ? 'es_ES' : 'en_US',
+      alternateLocale: lang === 'es' ? 'en_US' : 'es_ES',
+      images: [image],
+    },
+    twitter: { card: 'summary_large_image', title: TITLE, description, images: [image] },
+  };
+}
 
 export function generateStaticParams() {
   return [{ lang: 'en' }, { lang: 'es' }];

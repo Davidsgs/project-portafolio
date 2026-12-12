@@ -4,7 +4,6 @@
 @theme {
   --animate-ring-pulse: ring-pulse 2.2s ease-out infinite;
   --animate-pulse-dot: pulse-dot 2.2s ease-in-out infinite;
-  --animate-marquee: marquee 40s linear infinite;
   --animate-check-pop: check-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @keyframes check-pop {
@@ -22,10 +21,6 @@
     50% { opacity: 0.6; transform: scale(0.9); }
   }
 
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
 
 
 
@@ -355,8 +350,9 @@
   .time-rings > span:nth-child(4) { animation-delay: -6s; border-color: rgba(77, 163, 255, 0.35); }
 
   .marquee-outline {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(77, 163, 255, 0.65); /* 3.6:1, large-text minimum */
+    fill: transparent;
+    stroke: rgba(77, 163, 255, 0.65);
+    stroke-width: 1px; /* 3.6:1, large-text minimum */
   }
   .marquee-mask {
     mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
@@ -507,8 +503,7 @@ nav.nav-bare {
   .aurora > span,
   .halo,
   .time-rings > span,
-  .photo-shimmer,
-  .animate-marquee {
+  .photo-shimmer {
     animation: none !important;
   }
 }

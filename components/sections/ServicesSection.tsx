@@ -100,7 +100,7 @@ function useDoorSteps() {
     const track = ref.current!, stage = stageRef.current!;
     const reduce = reducedMotion();
     let cur = 0, shown = 0, animating = false, raf = 0, ours = false;
-    let quietSince = 0, lastInput = 0, wasPinned = false, touchY = 0, touchUsed = false, swipeX = 0, swipeY = 0;
+    let quietSince = 0, lastInput = 0, wasPinned = false, touchY = 0, touchUsed = false, swipeX = 0, swipeY = 0, prevY = scrollY;
     let settle: ReturnType<typeof setTimeout> | undefined;
     // Measured against the stage (lvh), not innerHeight: with the URL bar showing, innerHeight is shorter and the
     // last step would sit past the sticky range, lifting the stage by the bar's height
@@ -153,6 +153,7 @@ function useDoorSteps() {
       const t = e.target as HTMLElement;
       if (t.closest('input, textarea, select, [contenteditable]')) return;
       const dir = ['ArrowDown', 'PageDown', ' '].includes(e.key) && !e.shiftKey ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey) ? -1 : 0;
+      if (dir) lastInput = performance.now();
       if (dir && step(dir, true)) e.preventDefault();
     };
     // Phones: one step per swipe, vertical (up = next) or horizontal (left = next) like the urgency story;
@@ -169,11 +170,20 @@ function useDoorSteps() {
       if (g.pinned) scrollTo({ top: dir > 0 ? g.top + g.len + innerHeight * 0.5 : g.top - innerHeight * 0.6, behavior: 'smooth' });
     };
     const onScroll = () => {
+      const down = scrollY >= prevY; prevY = scrollY;
       setPinned(geo().pinned);
       if (ours || animating) return;
       const g = geo();
       if (!g.pinned) wasPinned = false;
-      const p = fromScroll(); shown = p; setPos(p);
+      const p = fromScroll();
+      // A wheel/key scroll that started before the pin overshoots into the stage mid-step (half-open door that
+      // snaps shut on the next tick): land on the step on the side it came from. Nav-link smooth scrolls pass through.
+      if (!reduce && !isPhone() && g.pinned && !wasPinned && Math.abs(p - Math.round(p)) > 0.01 && performance.now() - lastInput < 500) {
+        wasPinned = true; cur = down ? Math.floor(p) : Math.ceil(p); shown = cur; setPos(cur);
+        jump(yOf(cur)); quietSince = performance.now();
+        return;
+      }
+      shown = p; setPos(p);
       if (reduce) { cur = Math.round(p); return; }
       if (!isPhone()) return;
       // Momentum that ends between two steps settles on the nearest one

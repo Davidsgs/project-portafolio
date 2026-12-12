@@ -100,8 +100,13 @@ export function HalftoneReveal({ children, colors = PALETTES.blue, delay = 0, at
     if (!el || !inner || reducedMotion()) return;
     let timer = 0;
     if (at !== undefined) {
-      inner.style.clipPath = `inset(100% 0 0 0 round ${radius}px)`;
-      timer = window.setTimeout(() => setPlaying(true), at * 1000);
+      // Timed entrance: the clip is a CSS animation (.ht-at), so the text paints without waiting for JS (LCP).
+      // JS only lays the dot band over it, synced to that animation, and skips it if hydration came too late.
+      const anim = inner.getAnimations()[0];
+      if (!anim) return;
+      const wait = at * 1000 - Number(anim.currentTime ?? 0);
+      if (wait < 0) return;
+      timer = window.setTimeout(() => setPlaying(true), wait);
       return () => clearTimeout(timer);
     }
     const r = el.getBoundingClientRect();
@@ -120,13 +125,14 @@ export function HalftoneReveal({ children, colors = PALETTES.blue, delay = 0, at
     const el = wrap.current, inner = content.current, cv = canvas.current;
     if (!playing || !el || !inner || !cv) return;
     const { width, height } = el.getBoundingClientRect();
-    runWave(cv, width, height, colors, (y) => { inner.style.clipPath = `inset(${Math.max(0, y)}px 0 0 0 round ${radius}px)`; })
-      .then(() => { inner.style.clipPath = ''; setPlaying(false); });
-  }, [playing, colors, radius]);
+    const timed = at !== undefined; // its clip runs in CSS
+    runWave(cv, width, height, colors, timed ? undefined : (y) => { inner.style.clipPath = `inset(${Math.max(0, y)}px 0 0 0 round ${radius}px)`; })
+      .then(() => { if (!timed) inner.style.clipPath = ''; setPlaying(false); });
+  }, [playing, colors, radius, at]);
 
   return (
     <div ref={wrap} className={className} style={{ position: 'relative', ...style }}>
-      <div ref={content} style={{ height: '100%' }}>{children}</div>
+      <div ref={content} className={at !== undefined ? 'ht-at' : undefined} style={{ height: '100%', animationDelay: at !== undefined ? `${at}s` : undefined }}>{children}</div>
       {playing && <canvas ref={canvas} aria-hidden="true" style={{ position: 'absolute', inset: -PAD, width: `calc(100% + ${PAD * 2}px)`, height: `calc(100% + ${PAD * 2}px)`, pointerEvents: 'none' }} />}
     </div>
   );

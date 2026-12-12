@@ -471,6 +471,13 @@ nav.nav-bare {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   opacity: 0.06;
 }
+/* Black stages (hero, service doors). Phones: lifted off pure black and with a denser grain, so the texture
+   reads on small, often dimmed screens */
+.stage-black { background-color: #000; }
+@media (max-width: 767px) {
+  .stage-black { background-color: #0a0c10; }
+  .grain.grain-hi { opacity: 0.12; }
+}
 @media (prefers-reduced-motion: no-preference) {
   /* Load (time-based): the mark rises in, then the label from behind a mask, then the buttons */
   @keyframes hero-mark-in { from { opacity: 0; translate: 0 24px; } }

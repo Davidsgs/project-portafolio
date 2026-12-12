@@ -151,10 +151,10 @@ export function HeroSection({ dict: h }: { dict: Dictionary['hero'] }) {
   return (
     <section id="hero" className="relative z-[1] min-h-[680px] h-svh overflow-hidden">
       {/* Solid black stage over the aurora */}
-      <div className="absolute inset-0 bg-black" />
+      <div className="stage-black absolute inset-0" />
       {/* Studio backlight behind the mark (static): lifts the black so the grain reads, and fades out before the
           bottom edge so the hand-over to the first Services door stays seamless */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(230,237,243,0.16),rgba(77,163,255,0.07)_20%,transparent_44%)] [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(230,237,243,0.16),rgba(77,163,255,0.07)_20%,transparent_44%)] max-md:bg-[radial-gradient(circle_at_50%_40%,rgba(230,237,243,0.22),rgba(77,163,255,0.1)_24%,transparent_56%)] [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]" />
 
       {/* Phones: one centered column. Desktop: [line · mark · line] on one row, aligned to the mark's middle,
           then the label and buttons centered below; the whole block centered in the screen (equal top/bottom
@@ -177,7 +177,7 @@ export function HeroSection({ dict: h }: { dict: Dictionary['hero'] }) {
         </div>
       </div>
 
-      <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="grain grain-hi pointer-events-none absolute inset-0" aria-hidden="true" />
     </section>
   );
 }

@@ -356,7 +356,7 @@
 
   .marquee-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(77, 163, 255, 0.55);
+    -webkit-text-stroke: 1px rgba(77, 163, 255, 0.65); /* 3.6:1, large-text minimum */
   }
   .marquee-mask {
     mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);

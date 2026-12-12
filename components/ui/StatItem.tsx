@@ -23,7 +23,8 @@ export function StatItem({ value, label }: StatItemProps) {
 
   return (
     <div ref={ref} className="inline-flex items-center gap-5 text-left">
-      <div className="relative" aria-label={value}>
+      <div className="relative">
+        <span className="sr-only">{value}</span>
         <div aria-hidden="true" className="flex text-[clamp(84px,10vw,128px)] font-bold leading-none tracking-[-0.05em] text-[#F2F6FA]">
           <span className="relative block h-[1em] overflow-hidden">
             <motion.span

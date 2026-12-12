@@ -13,14 +13,11 @@ import { HalftoneReveal, reducedMotion } from '@/components/ui/Halftone';
 
 const hash = (a: number, b: number) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
 
-// The N bars (no dot) as SVG paths, in the mark's own viewBox
-function Bars({ fill, className, style }: { fill: string; className?: string; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox={ISOTYPE_VIEWBOX} preserveAspectRatio="xMidYMin meet" aria-hidden="true" className={className} style={style}>
-      <g transform={BARS.groupTransform}><g transform={BARS.transform}>{BARS.subpaths.map((d) => <path key={d} d={d} fill={fill} />)}</g></g>
-    </svg>
-  );
-}
+// The N bars (no dot) in the mark's own viewBox, as an image rather than inline SVG: an <img> is an LCP
+// candidate and paints with the HTML, so the page's largest paint is the mark at load, not the timed lines
+const BARS_SRC = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${ISOTYPE_VIEWBOX}" preserveAspectRatio="xMidYMin meet"><g transform="${BARS.groupTransform}"><g transform="${BARS.transform}">${BARS.subpaths.map((d) => `<path d="${d}" fill="#E6EDF3"/>`).join('')}</g></g></svg>`
+)}`;
 
 /* ---------- The dot: particles that regroup into the logo's sequence (dot → bulb → gear → rocket → robot → wifi → dot) ---------- */
 // Icon outlines on a 24-unit grid (Lucide, ISC), stroked and sampled into dots
@@ -139,7 +136,8 @@ function Mark() {
       {/* Optical centering: the dot sticks out top-right, so the N bars sat ~4% left of the axis the label and
           buttons share. Shift the mark so the bars' center lands on that axis. */}
       <div className="absolute inset-0" style={{ translate: '4.4% 0' }}>
-        <Bars fill="#E6EDF3" className="absolute inset-0 h-full w-full" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- inline data URI, nothing to optimize */}
+        <img src={BARS_SRC} alt="" aria-hidden="true" draggable={false} fetchPriority="high" className="absolute inset-0 h-full w-full" />
         <MorphDot replayRef={replayRef} />
       </div>
     </div>
@@ -151,10 +149,10 @@ export function HeroSection({ dict: h }: { dict: Dictionary['hero'] }) {
   return (
     <section id="hero" className="relative z-[1] min-h-[680px] h-svh overflow-hidden">
       {/* Solid black stage over the aurora */}
-      <div className="absolute inset-0 bg-black" />
+      <div className="stage-black absolute inset-0" />
       {/* Studio backlight behind the mark (static): lifts the black so the grain reads, and fades out before the
           bottom edge so the hand-over to the first Services door stays seamless */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(230,237,243,0.16),rgba(77,163,255,0.07)_20%,transparent_44%)] [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(230,237,243,0.16),rgba(77,163,255,0.07)_20%,transparent_44%)] max-md:bg-[radial-gradient(circle_at_50%_40%,rgba(230,237,243,0.22),rgba(77,163,255,0.1)_24%,transparent_56%)] [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]" />
 
       {/* Phones: one centered column. Desktop: [line · mark · line] on one row, aligned to the mark's middle,
           then the label and buttons centered below; the whole block centered in the screen (equal top/bottom
@@ -177,7 +175,7 @@ export function HeroSection({ dict: h }: { dict: Dictionary['hero'] }) {
         </div>
       </div>
 
-      <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="grain grain-hi pointer-events-none absolute inset-0" aria-hidden="true" />
     </section>
   );
 }

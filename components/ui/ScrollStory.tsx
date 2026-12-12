@@ -345,10 +345,11 @@ export function ScrollStory({ dict, onDone }: { dict: Urgency; onDone: (done: bo
         onTouchEnd={onSwipe}
       >
         {/* Scene light: blue while there's hope, red once it's lost. Spills 60vh past the stage and
-            fades out, so when the stage unpins the red bleeds into the next block instead of ending in a line. */}
+            fades out, so when the stage unpins the red bleeds into the next block instead of ending in a line.
+            The top fades in too, so the header above flows into the stage without a seam. */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -bottom-[60vh] pointer-events-none [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
+          className="absolute inset-x-0 top-0 -bottom-[60vh] pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_55%,transparent)]"
         >
           <div
             className="absolute inset-0 transition-opacity duration-700"

@@ -194,7 +194,8 @@ export function ServicesSection({ dict: s }: { dict: S }) {
                   <div key={it.title} className="relative grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-1 py-[3svh] md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.1fr)] md:gap-x-10">
                     <span className="absolute inset-x-0 top-0 h-px origin-left bg-white/12" style={{ transform: `scaleX(${e})` }} />
                     <span style={{ opacity: e }}><Icon name={it.icon} size={36} color={g.color} stroke={1.6} /></span>
-                    <h3 className="text-[clamp(24px,3.4vw,48px)] font-bold leading-[1.05] tracking-[-0.03em] text-[#F2F6FA]" style={{ clipPath: `inset(0 0 ${(1 - e) * 100}% 0)`, transform: `translateY(${(1 - e) * 0.5}em)` }}>{it.title}</h3>
+                    {/* Padding (offset by negative margin) keeps descenders like the "g" inside the clip */}
+                    <h3 className="-my-[0.12em] py-[0.12em] text-[clamp(24px,3.4vw,48px)] font-bold leading-[1.05] tracking-[-0.03em] text-[#F2F6FA]" style={{ clipPath: `inset(0 0 ${(1 - e) * 100}% 0)`, transform: `translateY(${(1 - e) * 0.5}em)` }}>{it.title}</h3>
                     <p className="t-body col-span-2 md:col-span-1" style={{ opacity: e }}><MarkerText text={it.desc} color={g.color} on={e > 0.9} /></p>
                   </div>
                 );
